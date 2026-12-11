@@ -62,7 +62,7 @@ async function scrapeCategoria(browser, slug) {
   return { productos: [...porId.values()], faltan };
 }
 
-// Separa "Pisos y revestimientos" en Porcelanatos / Cerámicos / Otros pisos y revestimientos.
+// Separa "Pisos y revestimientos" en Porcelanatos / Cerámicos / Revestimientos.
 // Primero manda la categoría del proveedor; si no la tiene, se decide por el tipo de producto.
 function dividirPisos(p) {
   const c = new Set(p.categorias);
@@ -71,7 +71,7 @@ function dividirPisos(p) {
   else if (c.has('Cerámicos')) sub = 'Cerámicos';
   else if (c.has('Pisos y revestimientos')) {
     const t = (p.tipo || '').trim();
-    sub = /PORCELAN/i.test(t) ? 'Porcelanatos' : /^(CERAMICOS|PISO|PISO \/ PARED)$/i.test(t) ? 'Cerámicos' : 'Otros pisos y revestimientos';
+    sub = /PORCELAN/i.test(t) ? 'Porcelanatos' : /^(CERAMICOS|PISO|PISO \/ PARED)$/i.test(t) ? 'Cerámicos' : 'Revestimientos';
   }
   if (!sub) return;
   c.delete('Pisos y revestimientos'); c.delete('Porcelanatos'); c.delete('Cerámicos'); c.delete('Otros');

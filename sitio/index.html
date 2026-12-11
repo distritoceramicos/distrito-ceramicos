@@ -356,7 +356,7 @@ new IntersectionObserver(([e]) => document.querySelector('.sticky').classList.to
 
 fetch('productos.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
   // orden al entrar: porcelanatos, cerámicos, otros pisos y revestimientos, otros por caja, y después todo lo demás
-  const PRIMERAS = ['Porcelanatos', 'Cerámicos', 'Otros pisos y revestimientos'];
+  const PRIMERAS = ['Porcelanatos', 'Cerámicos', 'Revestimientos'];
   const prio = p => { const i = PRIMERAS.findIndex(c => (p.categorias || []).includes(c)); return i >= 0 ? i : p.unidad_venta === 'CAJA' ? 3 : 4; };
   const ocultas = new Set(CFG.ocultarCategorias || []);
   // productos habilitados a mano: se muestran siempre, en la categoría indicada en config.js
