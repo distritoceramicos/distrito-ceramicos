@@ -1,0 +1,96 @@
+# Distrito Cerámicos — Notas del catálogo web
+
+Última actualización: 11/12/2026
+
+- **Vista previa:** https://claude.ai/artifact/2i87Zujhe3gRiBKscBbKg3 (privada; se comparte desde esa página)
+- **Carpeta del proyecto:** `/home/user/distrito-ceramicos` (espacio temporal de la sesión de Claude: **se borra al cerrar la sesión**)
+- **Carpeta que se sube a internet:** `/home/user/distrito-ceramicos/sitio`
+
+---
+
+## Qué hicimos
+
+### 1. Datos del proveedor
+- Recorrimos **ceramicoslaplata.com** con un navegador automático (Playwright). La página carga con JavaScript y scroll infinito.
+- Se leyeron las 265 páginas del listado general y las categorías principales: **1616 productos**.
+- Por cada producto se guarda nombre, medida, marca, precio por caja o unidad, precio por m², m² por caja, foto, tipo y categoría. Todo queda en `productos.json`.
+- Se descargaron las 1616 fotos a `sitio/fotos/`, así la página no depende de los links del proveedor.
+
+### 2. Revisión de fotos (`fotos_revision.md`)
+- Ninguna foto está rota, pero el proveedor solo las publica chicas: 263 px como máximo.
+- Se marcaron 8 con problemas. Todavía **no se reemplazó ninguna**: hay que buscarlas en páginas oficiales de los fabricantes y avisar antes de usarlas.
+
+### 3. Catálogo web (`sitio/`)
+- **Buscador** por nombre, marca, medida o código; filtro por marca; orden por precio o nombre.
+- **Botones de categoría** en este orden: Porcelanatos, Cerámicos, Revestimientos y después el resto.
+- **Tarjetas de producto vendido por m²:** el precio por m² aparece grande y abajo, en chico, el precio de la caja y cuántos m² trae.
+- **Casilla "Necesito ___ m²"** en la tarjeta. Calcula las cajas sumando un 10 % de desperdicio.
+- **Carrito ("Mi pedido")**: cantidades por caja, calculadora de m², nombre y comentario de la clienta, total estimado. Queda guardado en el navegador de la clienta.
+- **Botón "Enviar pedido por WhatsApp"**: arma el mensaje con cantidad, producto, código, m² y subtotales.
+- **WhatsApp para consultas**: ícono redondo verde arriba, y otro flotante abajo, encima de "Mi pedido".
+- **Diseño con la marca**: logo extraído del PDF, colores azul marino #1B2A41, dorado #B8945A y crema #FAF9F4, tipografías Cormorant Garamond y Jost.
+- **Franja de datos**: "Punto de retiro: San Justo, La Matanza" y "Hacemos envíos a CABA y Gran Buenos Aires".
+- **Foto de fondo en el encabezado** (tipo marca de agua): baño blanco con bañera exenta del Catálogo General Portobello Exportación, página 178.
+- Probado en computadora, celular y modo oscuro, sin errores.
+
+### 4. Actualización automática de precios (preparada, sin activar)
+- `.github/workflows/actualizar-precios.yml`: todos los días a las 6:17 (hora Argentina) vuelve a leer el proveedor, actualiza precios y productos, y publica.
+- `scraper/validar.js`: si un día se leen menos del 80 % de los productos de la vez anterior (por ejemplo, porque el proveedor está caído), no se publica nada.
+- **Solo funciona una vez subido a GitHub.**
+
+---
+
+## Decisiones tomadas
+
+| Tema | Decisión |
+|---|---|
+| Precio de venta | **Precio del proveedor + 8 %** (`margen: 8` en `config.js`). |
+| Categorías ocultas (no borradas) | Hidromasajes, Mamparas, Campanas, Muebles de baño, Complementos de instalación, Piletas y bachas, Sanitarios, Accesorios de baño, Otros. Se reactivan sacando el nombre de `ocultarCategorias` en `config.js`. |
+| Productos visibles | 1004 de 1616. |
+| Excepción: Niveladores | Se muestran 7 productos Atrim en la categoría "Niveladores": 5 autonivelantes y 2 pinzas. Los Tplast quedaron ocultos. |
+| Cerámicos y porcelanatos | Separados con la clasificación del propio proveedor. Si el proveedor no lo clasifica, se decide por tipo de producto. |
+| Tercera categoría de pisos | Se llama **"Revestimientos"**: placas PVC, piedra, murales, vinílicos y molduras. |
+| Orden al entrar | Primero porcelanatos, después cerámicos, revestimientos y el resto. |
+| WhatsApp | **Provisorio: +54 9 11 2383-3152.** |
+| Desperdicio en la calculadora | 10 %. |
+| Fotos externas | Solo de páginas oficiales de proveedores o fabricantes, y **siempre se consulta antes de usarlas**. No usamos la foto del local del proveedor en La Plata (parecería tu local) ni los banners de promociones. |
+| Foto del encabezado | Elegida la de la página 178 del catálogo Portobello. Descartadas las de la web de Vite y de la web de Portobello. |
+| Hosting definitivo | GitHub (gratis, con actualización diaria). El link de Claude es solo vista previa y **no se actualiza solo**. |
+
+Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, api.ceramicoslaplata.com.ar, viteporcellanato.com, portobello.com.br, imagens.portobello.com.br, media.portobello.com.br.
+
+---
+
+## Qué falta
+
+### Urgente
+- [ ] **Guardar los archivos fuera de esta sesión**, porque se borran al cerrarla. Dos opciones: subirlos a GitHub o descargar un .zip.
+- [ ] **Crear cuenta en GitHub** (github.com), conectarla en https://claude.ai/connect-github y pasar el usuario. Después se sube todo, se activa la publicación y se prueba la actualización diaria.
+
+### Pendiente de tu respuesta
+- [ ] **Número de WhatsApp definitivo**, para reemplazar el provisorio en `config.js`.
+- [ ] **Niveladores Tplast** (Tabiplast): ¿se habilitan junto a los Atrim?
+- [ ] **Pinzas Atrim**: confirmar si quedan en "Niveladores".
+- [ ] **Fotos con problemas que siguen visibles**: ¿se buscan reemplazos en páginas oficiales?
+  - 19863 Allpa Snow (foto casi en blanco)
+  - 20016 Vite Salina blanco natural (foto casi en blanco)
+  - 11281, 11282, 11283 Lápices Fachia Vetro (tiras muy finas)
+  - Las otras 3 marcadas (18740 TST Traful, 20779 y 20750 mesadas Campi) están en categorías ocultas.
+
+### Más adelante
+- [ ] Compartir el catálogo con clientas, una vez publicado en GitHub con dirección propia.
+- [ ] Opcional: buscar fotos en mejor resolución para las marcas principales (Vite, Portobello, Alberdi, Cañuelas…).
+- [ ] Opcional: revisar `LEEME.md`, que se escribió al principio y no menciona los cambios posteriores (categorías ocultas, niveladores, foto del encabezado).
+
+---
+
+## Dónde se cambia cada cosa (`sitio/config.js`)
+
+| Qué | Campo |
+|---|---|
+| Número de WhatsApp | `whatsapp` |
+| % de ganancia | `margen` |
+| % de desperdicio | `desperdicio` |
+| Categorías ocultas | `ocultarCategorias` |
+| Productos habilitados a mano | `habilitar` |
+| Foto del encabezado y qué parte se ve | `fotoEncabezado`, `fotoEncabezadoPosicion` |
