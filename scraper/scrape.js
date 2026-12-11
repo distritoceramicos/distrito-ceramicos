@@ -9,6 +9,8 @@ const OUT = path.join(__dirname, '..', 'productos.json');
 // Categorías principales del menú del sitio -> nombre que se muestra en el catálogo
 const CATEGORIAS = {
   pisos_y_revestimientos: 'Pisos y revestimientos',
+  ceramicos: 'Cerámicos',
+  porcelanatos: 'Porcelanatos',
   'mallas,_lapices_y_guardas': 'Mallas, lápices y guardas',
   piezas_de_terminacion: 'Piezas de terminación',
   adhesivos_y_pastina: 'Adhesivos y pastinas',
@@ -60,6 +62,22 @@ async function scrapeCategoria(browser, slug) {
   return { productos: [...porId.values()], faltan };
 }
 
+// Separa "Pisos y revestimientos" en Porcelanatos / Cerámicos / Otros pisos y revestimientos.
+// Primero manda la categoría del proveedor; si no la tiene, se decide por el tipo de producto.
+function dividirPisos(p) {
+  const c = new Set(p.categorias);
+  let sub = null;
+  if (c.has('Porcelanatos')) sub = 'Porcelanatos';
+  else if (c.has('Cerámicos')) sub = 'Cerámicos';
+  else if (c.has('Pisos y revestimientos')) {
+    const t = (p.tipo || '').trim();
+    sub = /PORCELAN/i.test(t) ? 'Porcelanatos' : /^(CERAMICOS|PISO|PISO \/ PARED)$/i.test(t) ? 'Cerámicos' : 'Otros pisos y revestimientos';
+  }
+  if (!sub) return;
+  c.delete('Pisos y revestimientos'); c.delete('Porcelanatos'); c.delete('Cerámicos'); c.delete('Otros');
+  p.categorias = [sub, ...c];
+}
+
 const limpiar = (p) => ({
   id: p.id,
   codigo: p.codigo,
@@ -107,6 +125,7 @@ const limpiar = (p) => ({
   // productos que el sitio no ubicó en ninguna categoría: se asignan por tipo
   const PISOS = /^(CERAMICOS|PORCELANATO|PORCELANICOS|PARED|PISO|MURAL|PISO \/ PARED|REVESTIMIENTO)/;
   lista.forEach((p) => { if (!p.categorias.length) p.categorias.push(PISOS.test(p.tipo || '') ? 'Pisos y revestimientos' : 'Otros'); });
+  lista.forEach(dividirPisos);
   fs.writeFileSync(OUT, JSON.stringify({ fuente: 'https://ceramicoslaplata.com', fecha: new Date().toISOString(),
     total: lista.length, paginas_faltantes: todas.faltan, productos: lista }, null, 2));
   console.log(`Listo: ${lista.length} productos en ${OUT}`);

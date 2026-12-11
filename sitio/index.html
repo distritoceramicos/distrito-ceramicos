@@ -355,8 +355,9 @@ $('#cats').addEventListener('click', e => {
 new IntersectionObserver(([e]) => document.querySelector('.sticky').classList.toggle('on', !e.isIntersecting)).observe(document.querySelector('header'));
 
 fetch('productos.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
-  // orden al entrar: porcelanatos, resto de pisos y revestimientos, otros por caja, y después todo lo demás
-  const prio = p => /PORCELAN/i.test(p.tipo || '') ? 0 : (p.categorias || []).includes('Pisos y revestimientos') ? 1 : p.unidad_venta === 'CAJA' ? 2 : 3;
+  // orden al entrar: porcelanatos, cerámicos, otros pisos y revestimientos, otros por caja, y después todo lo demás
+  const PRIMERAS = ['Porcelanatos', 'Cerámicos', 'Otros pisos y revestimientos'];
+  const prio = p => { const i = PRIMERAS.findIndex(c => (p.categorias || []).includes(c)); return i >= 0 ? i : p.unidad_venta === 'CAJA' ? 3 : 4; };
   const ocultas = new Set(CFG.ocultarCategorias || []);
   // productos habilitados a mano: se muestran siempre, en la categoría indicada en config.js
   const habil = {};
@@ -366,7 +367,9 @@ fetch('productos.json').then(r => { if (!r.ok) throw new Error(r.status); return
   productos.forEach(p => { porCodigo[p.codigo] = p; p.categorias = p.categorias || [];
     p._txt = [p.nombre, p.marca, p.medida, p.codigo, p.tipo, p.descripcion].join(' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); });
   const cuenta = {}; productos.forEach(p => p.categorias.forEach(c => cuenta[c] = (cuenta[c] || 0) + 1));
-  const cats = Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a]);
+  // primero porcelanatos y cerámicos, después el resto de mayor a menor cantidad
+  const orden = c => { const i = PRIMERAS.indexOf(c); return i >= 0 ? i : 99; };
+  const cats = Object.keys(cuenta).sort((a, b) => orden(a) - orden(b) || cuenta[b] - cuenta[a]);
   $('#cats').innerHTML = `<button class="chip" type="button" data-cat="" aria-pressed="true">Todo</button>` +
     cats.map(c => `<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="false">${esc(c)} (${cuenta[c]})</button>`).join('');
   const marcas = [...new Set(productos.map(p => p.marca).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
