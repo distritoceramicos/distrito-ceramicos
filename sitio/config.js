@@ -37,5 +37,10 @@ window.CONFIG = {
     ],
   },
 
+  // Foto de fondo del encabezado (marca de agua). Catálogo general Portobello Exportación, pág. 178.
+  // Dejá '' para no mostrar foto. La posición elige qué parte de la foto se ve.
+  fotoEncabezado: 'encabezado.jpg',
+  fotoEncabezadoPosicion: 'center 75%',
+
   nombreNegocio: 'Distrito Cerámicos',
 };

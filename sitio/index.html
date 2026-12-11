@@ -28,11 +28,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* encabezado */
 header{background:var(--cream);color:#1b2a41;border-bottom:1px solid #e8e2d4}
-.head{display:flex;align-items:center;gap:16px;padding-block:18px}
+.amb{position:absolute;inset:0 0 0 auto;width:min(50%,640px);background:center/cover no-repeat;opacity:.55;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 35%);mask-image:linear-gradient(to right,transparent,#000 35%)}
+@media(min-width:601px){header .head{padding-block:34px}}
+header{position:relative;overflow:hidden}
+.head{position:relative;display:flex;align-items:center;gap:16px;padding-block:18px}
 .brand{flex:1;display:block}
 .brand img{display:block;height:clamp(64px,9vw,96px);width:auto;max-width:100%}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.strip{background:var(--cob);color:var(--cream);font-size:15px}
+.strip{position:relative;background:var(--cob);color:var(--cream);font-size:15px}
 .strip-in{display:flex;flex-wrap:wrap;gap:6px 28px;padding-block:10px;justify-content:center}
 .strip span{display:flex;align-items:center;gap:8px}
 .strip svg{flex:none;color:var(--terra)}
@@ -115,11 +119,12 @@ aside.on{transform:none}
 .toast.on{transform:translate(-50%,0)}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding-block:22px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(max-width:600px){.head{padding-block:12px}.cartbtn.top{display:none}.sticky,.wafloat{transform:none}}
+@media(max-width:600px){.amb{width:100%;opacity:.22;-webkit-mask-image:linear-gradient(to right,transparent,#000 30%);mask-image:linear-gradient(to right,transparent,#000 30%)}.head{padding-block:12px}.cartbtn.top{display:none}.sticky,.wafloat{transform:none}}
 </style>
 </head>
 <body>
 <header>
+  <div class="amb" id="amb" aria-hidden="true" hidden></div>
   <div class="wrap head">
     <a class="brand" href="#"><img src="logo.png" alt="Distrito Cerámicos — Porcelanatos, griferías, sanitarios" width="900" height="232"></a>
     <h1 class="vh" id="negocio">Distrito Cerámicos</h1>
@@ -177,7 +182,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 <script src="config.js"></script>
 <script>
 {
-const CFG = Object.assign({whatsapp:'', margen:0, desperdicio:10, ocultarCategorias:[], habilitar:{}, nombreNegocio:'Distrito Cerámicos'}, window.CONFIG || {});
+const CFG = Object.assign({whatsapp:'', margen:0, desperdicio:10, ocultarCategorias:[], habilitar:{}, fotoEncabezado:'', nombreNegocio:'Distrito Cerámicos'}, window.CONFIG || {});
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = new Intl.NumberFormat('es-AR', {style:'currency', currency:'ARS', maximumFractionDigits:2});
@@ -200,6 +205,7 @@ const guardar = () => { try { localStorage.setItem('dc_carrito', JSON.stringify(
 
 document.title = CFG.nombreNegocio + ' — Catálogo';
 $('#negocio').textContent = CFG.nombreNegocio;
+if (CFG.fotoEncabezado) { const amb = $('#amb'); amb.style.backgroundImage = `url("${encodeURI(CFG.fotoEncabezado)}")`; if (CFG.fotoEncabezadoPosicion) amb.style.backgroundPosition = CFG.fotoEncabezadoPosicion; amb.hidden = false; }
 { // botón de WhatsApp del encabezado
   const n = String(CFG.whatsapp || '').replace(/\D/g, '');
   if (n) {
