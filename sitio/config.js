@@ -23,5 +23,19 @@ window.CONFIG = {
     'Otros',
   ],
 
+  // Productos que se muestran aunque su categoría esté oculta, agrupados con el nombre que quieras.
+  // Para agregar uno, sumá su código a la lista; para sacarlo, borralo.
+  habilitar: {
+    'Niveladores': [
+      '19224', // Atrim Espaciadores Autonivelantes Chico x150
+      '19223', // Atrim Autonivelantes Cuña chica x150
+      '19789', // Atrim Autonivelantes Arco 1 mm chico x150
+      '19668', // Atrim Autonivelante Arco 2 mm x150
+      '19570', // Atrim Autonivelantes Arco Grande x150
+      '19225', // Atrim Pinza para niveladores
+      '20131', // Atrim Pinza p/niveladores Ergo Fix
+    ],
+  },
+
   nombreNegocio: 'Distrito Cerámicos',
 };
