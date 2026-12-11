@@ -4,36 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Distrito Cerámicos — Catálogo</title>
-<meta name="claude:search" content="Catálogo web de una tienda de cerámicos, porcelanatos, sanitarios y griferías. Se buscan y filtran productos con foto, medida, precio por caja y m² por caja, se agregan a un carrito por cajas con calculadora de m², y un botón arma el pedido como mensaje de WhatsApp. Estilo de showroom de azulejos, con una franja de mosaico azul cobalto.">
+<meta name="claude:search" content="Catálogo web de una tienda de cerámicos, porcelanatos, sanitarios y griferías. Se buscan y filtran productos con foto, medida, precio por caja y m² por caja, se agregan a un carrito por cajas con calculadora de m², y un botón arma el pedido como mensaje de WhatsApp. Estilo elegante en azul marino, dorado y crema, con el logo de la marca y datos de retiro y envío arriba.">
+<link rel="icon" href="logo-icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: cálido y claro, como una vendedora de showroom que te ayuda a elegir.
-   IDEA: tablero de muestras de un showroom de cerámicos: cada producto es una muestra montada con junta blanca.
-   PICTURE: franja de mosaico de azulejos en el encabezado; luego el catálogo mismo es el protagonista.
-   COLOUR and TYPE: azul cobalto de azulejo, blanco junta, acento terracota; Young Serif para títulos, Figtree para texto.
-   LAYOUT: encabezado cobalto con nombre y carrito, buscador y filtros, grilla de muestras, carrito lateral. */
+/* VOICE: cálido y elegante, como una vendedora de showroom que te ayuda a elegir.
+   IDEA: tablero de muestras de un showroom: cada producto es una muestra montada con junta blanca.
+   PICTURE: el logo (azulejos marino y dorado) en un encabezado crema, con una franja marino de retiro y envíos.
+   COLOUR and TYPE: colores del logo: marino #1B2A41, dorado #B8945A, crema #FAF9F4; Cormorant Garamond para títulos, Jost para texto.
+   LAYOUT: encabezado con logo y carrito, franja de retiro/envíos, buscador y filtros, grilla de muestras, carrito lateral. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#f4f5f7,#0f1520);--card:light-dark(#fff,#18212f);--ink:light-dark(#16202e,#e9edf3);
-  --soft:light-dark(#5a6576,#a3aebd);--line:light-dark(#dfe3e9,#2a3546);--cob:#1b4c8c;--cob2:light-dark(#e6eef9,#1c2c44);
-  --terra:#d0563a;--terra-ink:light-dark(#b8432a,#f08a6f);--wa:#1fa855}
+  --bg:light-dark(#faf9f4,#10151e);--card:light-dark(#fff,#19212e);--ink:light-dark(#1b2a41,#ece8df);
+  --soft:light-dark(#5f6675,#a6aebb);--line:light-dark(#e8e2d4,#2b3446);--cob:#1b2a41;--cob2:light-dark(#f2ede3,#1f2939);
+  --terra:#b8945a;--terra-ink:light-dark(#8a6a35,#d8b47c);--cream:#faf9f4;--wa:#1fa855}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--terra);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
 
 /* encabezado */
-header{background:var(--cob);color:#fff;position:relative;overflow:hidden}
-.mosaic{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
-.head{position:relative;display:flex;align-items:center;gap:16px;padding-block:26px 30px}
-.brand{flex:1}
-.brand h1{font-size:clamp(32px,5vw,50px)}
-.brand p{margin:6px 0 0;color:#d7e3f5;max-width:46ch}
-.cartbtn{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#fff;color:var(--cob);font-weight:700;cursor:pointer;box-shadow:0 4px 14px #0003;white-space:nowrap}
-.cartbtn b{background:var(--terra);color:#fff;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px;padding:0 7px}
+header{background:var(--cream);color:#1b2a41;border-bottom:1px solid #e8e2d4}
+.head{display:flex;align-items:center;gap:16px;padding-block:18px}
+.brand{flex:1;display:block}
+.brand img{display:block;height:clamp(64px,9vw,96px);width:auto;max-width:100%}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.strip{background:var(--cob);color:var(--cream);font-size:15px}
+.strip-in{display:flex;flex-wrap:wrap;gap:6px 28px;padding-block:10px;justify-content:center}
+.strip span{display:flex;align-items:center;gap:8px}
+.strip svg{flex:none;color:var(--terra)}
+.strip b{color:#e3c896;font-weight:600}
+.cartbtn{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--cob);color:var(--cream);font-weight:600;cursor:pointer;box-shadow:0 4px 14px #1b2a4133;white-space:nowrap}
+.cartbtn b{background:var(--terra);color:#1b2a41;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px;padding:0 7px}
 .sticky{position:fixed;right:14px;bottom:14px;z-index:20;transform:translateY(120px);transition:transform .25s}
 .sticky.on{transform:none}
 
@@ -53,9 +58,9 @@ select{min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius
 .ph{aspect-ratio:1;background:#fff;border-bottom:6px solid #fff;outline:1px solid var(--line);display:grid;place-items:center;padding:10px;position:relative}
 .ph img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .spr{display:block;width:100%;aspect-ratio:1;background-repeat:no-repeat}
-.tag{position:absolute;left:10px;top:10px;background:var(--terra);color:#fff;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px}
+.tag{position:absolute;left:10px;top:10px;background:var(--terra);color:#1b2a41;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px}
 .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.info h3{font-size:18px}
+.info h3{font-size:21px;line-height:1.1}
 .meta{color:var(--soft);font-size:14px;margin:0}
 .price{margin-top:auto;padding-top:8px;font-size:22px;font-weight:700;white-space:nowrap}
 .price small{font-size:14px;font-weight:600;color:var(--soft)}
@@ -66,7 +71,9 @@ select{min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius
 .step input{width:44px;height:44px;border:0;text-align:center;background:transparent;font-size:16px;-moz-appearance:textfield}
 .step input::-webkit-inner-spin-button{-webkit-appearance:none}
 .btn{min-height:44px;border:0;border-radius:10px;background:var(--cob);color:#fff;font-weight:700;cursor:pointer;padding:0 14px;flex:1}
-.btn:hover{filter:brightness(1.1)}
+.btn:hover{filter:brightness(1.25)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn,:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--terra);border-color:var(--terra);color:#1b2a41}}
+:root[data-theme=dark] .btn,:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--terra);border-color:var(--terra);color:#1b2a41}
 .more{display:block;margin:0 auto 40px;min-height:48px;padding:0 28px;border-radius:999px;border:1px solid var(--cob);background:transparent;color:var(--ink);font-weight:700;cursor:pointer}
 .empty{text-align:center;padding:50px 10px;color:var(--soft)}
 
@@ -76,7 +83,7 @@ select{min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius
 aside{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--card);z-index:31;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s;box-shadow:-8px 0 30px #0004}
 aside.on{transform:none}
 .ah{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
-.ah h2{font-size:28px}
+.ah h2{font-size:32px}
 .x{width:44px;height:44px;border:0;border-radius:10px;background:var(--cob2);cursor:pointer;font-size:22px}
 .items{flex:1;overflow-y:auto;padding:8px 20px}
 .it{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -100,32 +107,20 @@ aside.on{transform:none}
 .toast.on{transform:translate(-50%,0)}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding-block:22px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(max-width:600px){.head{flex-wrap:wrap;padding-block:20px 22px}.cartbtn.top{display:none}.sticky{transform:none}}
+@media(max-width:600px){.head{padding-block:12px}.cartbtn.top{display:none}.sticky{transform:none}}
 </style>
 </head>
 <body>
 <header>
-  <svg class="mosaic" aria-hidden="true" preserveAspectRatio="xMaxYMid slice" viewBox="0 0 1200 200">
-    <defs>
-      <pattern id="az" width="50" height="50" patternUnits="userSpaceOnUse">
-        <rect width="50" height="50" fill="#1b4c8c"/>
-        <rect x="2" y="2" width="46" height="46" rx="3" fill="#24599e"/>
-        <path d="M25 6 L44 25 L25 44 L6 25Z" fill="none" stroke="#8fb3e3" stroke-width="2"/>
-        <circle cx="25" cy="25" r="6" fill="#d0563a"/>
-        <path d="M2 2h10M2 2v10M48 2h-10M48 2v10M2 48h10M2 48v-10M48 48h-10M48 48v-10" stroke="#cfe0f6" stroke-width="2"/>
-      </pattern>
-      <linearGradient id="fade" x1="0" x2="1"><stop offset=".38" stop-color="#1b4c8c"/><stop offset=".75" stop-color="#1b4c8c" stop-opacity="0"/></linearGradient>
-    </defs>
-    <rect width="1200" height="200" fill="url(#az)"/>
-    <rect width="1200" height="200" fill="url(#fade)"/>
-  </svg>
   <div class="wrap head">
-    <div class="brand">
-      <h1 id="negocio">Distrito Cerámicos</h1>
-      <p>Pisos, revestimientos, sanitarios y griferías. Armá tu pedido por cajas y envialo por WhatsApp.</p>
-    </div>
+    <a class="brand" href="#"><img src="logo.png" alt="Distrito Cerámicos — Porcelanatos, griferías, sanitarios" width="900" height="232"></a>
+    <h1 class="vh" id="negocio">Distrito Cerámicos</h1>
     <button class="cartbtn top" type="button" data-open>Mi pedido <b class="ncart">0</b></button>
   </div>
+  <div class="strip"><div class="wrap strip-in">
+    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Punto de retiro: <b>San Justo, La Matanza</b></span>
+    <span><svg width="20" height="18" viewBox="0 0 26 20" fill="currentColor" aria-hidden="true"><path d="M1 2h14v11H1zM16 6h5l4 4v3h-9zM6 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm15 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></svg>Hacemos envíos a <b>CABA y Gran Buenos Aires</b></span>
+  </div></div>
 </header>
 
 <main class="wrap">
