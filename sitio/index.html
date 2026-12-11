@@ -66,6 +66,10 @@ select{min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius
 .price small{font-size:14px;font-weight:600;color:var(--soft)}
 .sub{font-size:14px;color:var(--soft);margin:0}
 .add{display:flex;gap:8px;margin-top:10px}
+.m2in{margin-top:10px;font-size:14px;color:var(--soft);display:grid;gap:4px}
+.m2in label{display:flex;align-items:center;gap:8px}
+.m2in input{width:90px;height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);font-size:16px}
+.m2res{color:var(--terra-ink);font-weight:500;min-height:1em}
 .step{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
 .step button{width:40px;height:44px;border:0;background:transparent;cursor:pointer;font-size:20px}
 .step input{width:44px;height:44px;border:0;text-align:center;background:transparent;font-size:16px;-moz-appearance:textfield}
@@ -206,8 +210,9 @@ function tarjeta(p) {
       <p class="meta">${meta}</p>
       <div class="price">${grande}</div>
       ${m2}
+      ${porM2 ? `<div class="m2in"><label>Necesito <input type="number" min="0" step="0.1" inputmode="decimal" placeholder="0" data-cm2="${esc(p.codigo)}" aria-label="m² que necesitás"> m²</label><span class="m2res"></span></div>` : ''}
       <div class="add">
-        <div class="step"><button type="button" data-d="-1" aria-label="Menos">−</button><input type="number" min="1" value="1" inputmode="numeric" aria-label="Cantidad de ${esc(uni(p,2))}"><button type="button" data-d="1" aria-label="Más">+</button></div>
+        <div class="step"><button type="button" data-d="-1" aria-label="Menos">−</button><input class="qty" type="number" min="1" value="1" inputmode="numeric" aria-label="Cantidad de ${esc(uni(p,2))}"><button type="button" data-d="1" aria-label="Más">+</button></div>
         <button class="btn" type="button" data-add="${esc(p.codigo)}">Agregar</button>
       </div>
     </div></article>`;
@@ -278,14 +283,30 @@ function abrir(on) { $('#cart').classList.toggle('on', on); $('#veil').classList
 // eventos
 $('#grid').addEventListener('click', e => {
   const d = e.target.closest('[data-d]');
-  if (d) { const inp = d.parentElement.querySelector('input'); inp.value = Math.max(1, (+inp.value || 1) + +d.dataset.d); return; }
+  if (d) { const inp = d.parentElement.querySelector('input'); inp.value = Math.max(1, (+inp.value || 1) + +d.dataset.d); limpiarM2(d.closest('.card')); return; }
   const a = e.target.closest('[data-add]');
   if (a) {
-    const c = a.dataset.add, inp = a.closest('.add').querySelector('input'), n = Math.max(1, Math.floor(+inp.value || 1));
+    const card = a.closest('.card'), c = a.dataset.add, inp = card.querySelector('.qty'), n = Math.max(1, Math.floor(+inp.value || 1));
+    const m2inp = card.querySelector('[data-cm2]'), m2 = m2inp ? parseFloat(String(m2inp.value).replace(',', '.')) : 0;
+    // si pidió por m² y no tenía este producto en el carrito, se recuerda cuántos m² necesita
+    if (m2 > 0 && !carrito[c]) m2pedidos[c] = m2; else delete m2pedidos[c];
     carrito[c] = (carrito[c] || 0) + n; guardar(); pintarCarrito();
-    aviso(`Agregaste ${n} ${uni(porCodigo[c], n)} de ${porCodigo[c].nombre}`);
-    inp.value = 1;
+    aviso(`Agregaste ${n} ${uni(porCodigo[c], n)} de ${porCodigo[c].nombre}${m2 > 0 ? ` (para ${num.format(m2)} m²)` : ''}`);
+    inp.value = 1; limpiarM2(card);
   }
+});
+// m² en la tarjeta: calcula las cajas necesarias (con desperdicio) y las pone en la cantidad
+function limpiarM2(card) { const i = card && card.querySelector('[data-cm2]'); if (i) { i.value = ''; card.querySelector('.m2res').textContent = ''; } }
+$('#grid').addEventListener('input', e => {
+  const t = e.target;
+  if (t.classList.contains('qty')) { limpiarM2(t.closest('.card')); return; }
+  if (!t.dataset.cm2) return;
+  const card = t.closest('.card'), p = porCodigo[t.dataset.cm2], v = parseFloat(String(t.value).replace(',', '.'));
+  const res = card.querySelector('.m2res'), qty = card.querySelector('.qty');
+  if (!(v > 0)) { res.textContent = ''; qty.value = 1; return; }
+  const n = cajasPara(p, v);
+  qty.value = n;
+  res.textContent = `= ${n} ${uni(p, n)} (${num.format(n * p.m2_por_caja)} m², incluye ${CFG.desperdicio}% de desperdicio)`;
 });
 $('#items').addEventListener('click', e => {
   const d = e.target.closest('[data-cd]');
