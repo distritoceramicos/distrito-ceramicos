@@ -19,6 +19,8 @@ window.CONFIG = {
     'Complementos de instalación',
     'Piletas y bachas',
     'Sanitarios',
+    'Accesorios de baño',
+    'Otros',
   ],
 
   nombreNegocio: 'Distrito Cerámicos',
