@@ -1,0 +1,53 @@
+# Todos los días: vuelve a leer ceramicoslaplata.com, actualiza productos y fotos, y publica el catálogo.
+name: Actualizar precios y publicar catálogo
+
+on:
+  schedule:
+    - cron: '17 9 * * *'   # todos los días 6:17 (hora Argentina)
+  workflow_dispatch:        # botón "Run workflow" para actualizar a mano
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: catalogo
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Instalar herramientas
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          pip install pillow
+      - name: Leer productos del proveedor
+        if: github.event_name != 'push'
+        run: |
+          cp productos.json /tmp/anterior.json
+          node scraper/scrape.js
+          node scraper/validar.js /tmp/anterior.json productos.json
+      - name: Preparar sitio (fotos nuevas)
+        run: python3 scraper/preparar_sitio.py
+      - name: Guardar cambios
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "actualizador-catalogo"
+          git config user.email "actions@users.noreply.github.com"
+          git add productos.json sitio/
+          git diff --cached --quiet || git commit -m "Precios actualizados $(date +%F)"
+          git push
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: sitio }
+      - id: deploy
+        uses: actions/deploy-pages@v4

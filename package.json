@@ -1,0 +1,6 @@
+{
+  "name": "distrito-ceramicos-catalogo",
+  "private": true,
+  "scripts": { "scrape": "node scraper/scrape.js" },
+  "dependencies": { "playwright": "1.49.1" }
+}
