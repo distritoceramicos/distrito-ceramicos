@@ -320,8 +320,8 @@ $('#cats').addEventListener('click', e => {
 new IntersectionObserver(([e]) => document.querySelector('.sticky').classList.toggle('on', !e.isIntersecting)).observe(document.querySelector('header'));
 
 fetch('productos.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
-  // pisos y revestimientos primero, después el resto en el orden del archivo
-  const prio = p => (p.categorias || []).includes('Pisos y revestimientos') ? 0 : p.unidad_venta === 'CAJA' ? 1 : 2;
+  // orden al entrar: porcelanatos, resto de pisos y revestimientos, otros por caja, y después todo lo demás
+  const prio = p => /PORCELAN/i.test(p.tipo || '') ? 0 : (p.categorias || []).includes('Pisos y revestimientos') ? 1 : p.unidad_venta === 'CAJA' ? 2 : 3;
   const ocultas = new Set(CFG.ocultarCategorias || []);
   productos = d.productos.filter(p => p.precio > 0 && !(p.categorias || []).some(c => ocultas.has(c))).map((p, i) => (p._i = i, p)).sort((a, b) => prio(a) - prio(b) || a._i - b._i);
   productos.forEach(p => { porCodigo[p.codigo] = p; p.categorias = p.categorias || [];
