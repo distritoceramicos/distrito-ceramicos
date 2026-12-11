@@ -4,7 +4,7 @@ from PIL import Image
 BASE = pathlib.Path(__file__).resolve().parent.parent
 S, P = BASE / 'sitio', BASE / 'preview'
 shutil.rmtree(P, ignore_errors=True); (P / 'sprites').mkdir(parents=True)
-for f in ['index.html', 'config.js']: shutil.copy(S / f, P / f)
+for f in ['index.html', 'config.js', 'logo.png', 'logo-icono.png']: shutil.copy(S / f, P / f)
 d = json.load(open(S / 'productos.json'))
 CELDA, COLS, FILAS = 220, 10, 10
 prods = d['productos']
