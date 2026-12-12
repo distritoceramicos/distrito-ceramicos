@@ -1,0 +1,17 @@
+# Manda un WhatsApp de prueba al número de avisos (whatsappAvisos en sitio/config.js).
+name: Probar aviso de WhatsApp
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Mandar mensaje de prueba
+        env:
+          WHATSAPP_APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
+        run: node scraper/avisar_cambios.js --prueba

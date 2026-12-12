@@ -2,6 +2,7 @@
 // y lo manda por WhatsApp al número de avisos de config.js, usando CallMeBot.
 //
 // Uso:  node scraper/avisar_cambios.js anterior.json productos.json
+//       node scraper/avisar_cambios.js --prueba                (manda un mensaje de prueba)
 //       node scraper/avisar_cambios.js --error "texto"     (avisa que la actualización falló)
 // La clave de CallMeBot se lee de la variable WHATSAPP_APIKEY (secreto de GitHub).
 // Sin clave, solo muestra el mensaje en pantalla (sirve para probar).
@@ -93,6 +94,10 @@ async function enviar(texto) {
 
 (async () => {
   const args = process.argv.slice(2);
+  if (args[0] === '--prueba') {
+    await enviar('*Distrito Cerámicos*\n✅ Prueba del aviso diario: si te llegó este mensaje, los avisos de cambios de precios ya están funcionando.');
+    return;
+  }
   if (args[0] === '--error') {
     await enviar(`*Distrito Cerámicos*\n⚠️ Hoy no se pudieron actualizar los precios: ${args[1] || 'falló la lectura del proveedor'}.\nLa página sigue con los precios de ayer. Mañana se vuelve a intentar solo.`);
     return;
