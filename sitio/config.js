@@ -6,7 +6,7 @@ window.CONFIG = {
 
   // Número que recibe el aviso diario de cambios de precios/productos, y link que va en el aviso.
   whatsappAvisos: '5491123833152',   // a este número llegan los avisos diarios de cambios (provisorio)
-  urlCatalogo: 'https://distritoceramicos.github.io/distrito-ceramicos/',
+  urlCatalogo: 'https://www.distritoceramicos.com.ar/',
 
   // Porcentaje que se suma a los precios del proveedor (0 = mismo precio). Ej: 15 suma un 15 %.
   margen: 8,
