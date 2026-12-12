@@ -69,7 +69,7 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 ## Qué falta
 
 ### En curso
-- [ ] **Dominio www.distritoceramicos.com.ar**: Cloudflare (registros CNAME www → distritoceramicos.github.io y A @ → 185.199.108–111.153, nube gris), delegar en nic.ar a los nameservers de Cloudflare, y después cargar el dominio en GitHub → Settings → Pages → Custom domain + Enforce HTTPS. Al terminar, cambiar `urlCatalogo` en `config.js`.
+- [x] **Dominio www.distritoceramicos.com.ar**: funcionando. DNS en Cloudflare (CNAME www → distritoceramicos.github.io y A @ → 185.199.108–111.153, nube gris; nameservers chase/liz.ns.cloudflare.com delegados en nic.ar). Cargado en GitHub → Settings → Pages con "Enforce HTTPS".
 - [ ] **Activar el aviso de WhatsApp**: obtener la clave de CallMeBot desde el celular de avisos y cargarla como secreto `WHATSAPP_APIKEY` en GitHub.
 
 ### Pendiente de tu respuesta
@@ -83,6 +83,8 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
   - Las otras 3 marcadas (18740 TST Traful, 20779 y 20750 mesadas Campi) están en categorías ocultas.
 
 ### Más adelante
+- [ ] **distritoceramicos.ar** (también es tuyo, vence 03/07/2027): agregarlo en Cloudflare con registros A @ 192.0.2.1 y CNAME www (nube naranja) y una Redirect Rule 301 a https://www.distritoceramicos.com.ar. Si Cloudflare da otros nameservers, cambiarlos en nic.ar.
+- [ ] **distritoceramicos.com**: no está comprado. Si se quiere, comprarlo en Cloudflare (Domain Registration) y hacer la misma redirección.
 - [ ] Compartir el catálogo con clientas, una vez publicado en GitHub con dirección propia.
 - [ ] Opcional: buscar fotos en mejor resolución para las marcas principales (Vite, Portobello, Alberdi, Cañuelas…).
 - [ ] Opcional: revisar `LEEME.md`, que se escribió al principio y no menciona los cambios posteriores (categorías ocultas, niveladores, foto del encabezado).
