@@ -33,10 +33,15 @@
 - **Foto de fondo en el encabezado** (tipo marca de agua): baño blanco con bañera exenta del Catálogo General Portobello Exportación, página 178.
 - Probado en computadora, celular y modo oscuro, sin errores.
 
-### 4. Actualización automática de precios (preparada, sin activar)
+### 4. Actualización automática de precios (activa en GitHub)
 - `.github/workflows/actualizar-precios.yml`: todos los días a las 6:17 (hora Argentina) vuelve a leer el proveedor, actualiza precios y productos, y publica.
 - `scraper/validar.js`: si un día se leen menos del 80 % de los productos de la vez anterior (por ejemplo, porque el proveedor está caído), no se publica nada.
-- **Solo funciona una vez subido a GitHub.**
+- Está en GitHub: https://github.com/distritoceramicos/distrito-ceramicos. La página se publica en https://distritoceramicos.github.io/distrito-ceramicos/ y cada cambio subido se publica solo en 1 o 2 minutos.
+- Primera prueba completa (12/12/2026): leyó 1615 productos sin problemas desde GitHub.
+
+### 5. Aviso diario por WhatsApp
+- `scraper/avisar_cambios.js`: después de la actualización diaria, manda un resumen al número `whatsappAvisos` de `config.js` (provisorio +54 9 11 2383-3152). Incluye subas, bajas, productos nuevos y productos que ya no están; solo detalla productos visibles, con el precio de venta (+8 %). Si no hubo cambios, no manda nada. Si la actualización falla, avisa.
+- Envía por CallMeBot (servicio gratuito). La clave va como secreto `WHATSAPP_APIKEY` en GitHub (Settings → Secrets and variables → Actions).
 
 ---
 
@@ -63,9 +68,9 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 
 ## Qué falta
 
-### Urgente
-- [ ] **Guardar los archivos fuera de esta sesión**, porque se borran al cerrarla. Dos opciones: subirlos a GitHub o descargar un .zip.
-- [ ] **Crear cuenta en GitHub** (github.com), conectarla en https://claude.ai/connect-github y pasar el usuario. Después se sube todo, se activa la publicación y se prueba la actualización diaria.
+### En curso
+- [ ] **Dominio www.distritoceramicos.com.ar**: Cloudflare (registros CNAME www → distritoceramicos.github.io y A @ → 185.199.108–111.153, nube gris), delegar en nic.ar a los nameservers de Cloudflare, y después cargar el dominio en GitHub → Settings → Pages → Custom domain + Enforce HTTPS. Al terminar, cambiar `urlCatalogo` en `config.js`.
+- [ ] **Activar el aviso de WhatsApp**: obtener la clave de CallMeBot desde el celular de avisos y cargarla como secreto `WHATSAPP_APIKEY` en GitHub.
 
 ### Pendiente de tu respuesta
 - [ ] **Número de WhatsApp definitivo**, para reemplazar el provisorio en `config.js`.
@@ -89,6 +94,8 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 | Qué | Campo |
 |---|---|
 | Número de WhatsApp | `whatsapp` |
+| Número que recibe el aviso diario de cambios | `whatsappAvisos` |
+| Link que va en el aviso | `urlCatalogo` |
 | % de ganancia | `margen` |
 | % de desperdicio | `desperdicio` |
 | Categorías ocultas | `ocultarCategorias` |

@@ -4,6 +4,10 @@ window.CONFIG = {
   // Ejemplo Argentina (La Plata): 5492215551234  (54 + 9 + característica sin 0 + número sin 15)
   whatsapp: '5491123833152',   // provisorio
 
+  // Número que recibe el aviso diario de cambios de precios/productos, y link que va en el aviso.
+  whatsappAvisos: '5491123833152',   // a este número llegan los avisos diarios de cambios (provisorio)
+  urlCatalogo: 'https://distritoceramicos.github.io/distrito-ceramicos/',
+
   // Porcentaje que se suma a los precios del proveedor (0 = mismo precio). Ej: 15 suma un 15 %.
   margen: 8,
 

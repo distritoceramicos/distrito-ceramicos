@@ -37,6 +37,12 @@ jobs:
           cp productos.json /tmp/anterior.json
           node scraper/scrape.js
           node scraper/validar.js /tmp/anterior.json productos.json
+      - name: Avisar cambios por WhatsApp
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          WHATSAPP_APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
+        run: node scraper/avisar_cambios.js /tmp/anterior.json productos.json
       - name: Preparar sitio (fotos nuevas)
         run: python3 scraper/preparar_sitio.py
       - name: Guardar cambios
@@ -51,3 +57,9 @@ jobs:
         with: { path: sitio }
       - id: deploy
         uses: actions/deploy-pages@v4
+      - name: Avisar si la actualización falló
+        if: failure() && github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          WHATSAPP_APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
+        run: node scraper/avisar_cambios.js --error "revisá la pestaña Actions en GitHub"
