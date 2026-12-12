@@ -58,6 +58,7 @@
 | Orden al entrar | Primero porcelanatos, después cerámicos, revestimientos y el resto. |
 | WhatsApp | **Provisorio: +54 9 11 2383-3152.** |
 | Desperdicio en la calculadora | 10 %. |
+| Orden al entrar, cada día | Cambia todos los días (igual para todas durante el día), siempre dentro de cada grupo: primero porcelanatos, después cerámicos, etc. Se apaga con `mezclarCadaDia: false`. |
 | Fotos externas | Solo de páginas oficiales de proveedores o fabricantes, y **siempre se consulta antes de usarlas**. No usamos la foto del local del proveedor en La Plata (parecería tu local) ni los banners de promociones. |
 | Foto del encabezado | Elegida la de la página 178 del catálogo Portobello. Descartadas las de la web de Vite y de la web de Portobello. |
 | Hosting definitivo | GitHub (gratis, con actualización diaria). El link de Claude es solo vista previa y **no se actualiza solo**. |
@@ -100,6 +101,7 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 | Link que va en el aviso | `urlCatalogo` |
 | % de ganancia | `margen` |
 | % de desperdicio | `desperdicio` |
+| Orden que cambia cada día | `mezclarCadaDia` |
 | Categorías ocultas | `ocultarCategorias` |
 | Productos habilitados a mano | `habilitar` |
 | Foto del encabezado y qué parte se ve | `fotoEncabezado`, `fotoEncabezadoPosicion` |

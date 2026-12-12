@@ -11,6 +11,9 @@ window.CONFIG = {
   // Porcentaje que se suma a los precios del proveedor (0 = mismo precio). Ej: 15 suma un 15 %.
   margen: 8,
 
+  // Cambiar cada día el orden de los productos (siempre primero porcelanatos, después cerámicos...). false = orden fijo.
+  mezclarCadaDia: true,
+
   // Desperdicio sugerido al calcular cajas por m² (10 = 10 %)
   desperdicio: 10,
 
