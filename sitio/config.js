@@ -21,6 +21,9 @@ window.CONFIG = {
   // false = no se muestran (vuelve a como estaba antes)
   fotosFabricante: false,
 
+  // Panel de filtros a la izquierda (uso, estilo, color, textura, tránsito, medida...). false = no se muestra
+  mostrarFiltros: true,
+
   // Cambiar cada día el orden de los productos (siempre primero porcelanatos, después cerámicos...). false = orden fijo.
   mezclarCadaDia: true,
 

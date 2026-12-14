@@ -26,7 +26,9 @@ async function nuevaPagina(browser) {
         if (!d || !d.detalles) return;
         // después de elegir un filtro, se descarta todo hasta que llega su primera página
         if (st.esperar0) { if (d.pagina_actual !== 0) return; st.esperar0 = false; }
+        // cantidad_paginas no cuenta la última página incompleta: se sigue hasta que llega una con menos de 6
         st.total = Math.max(1, d.cantidad_paginas || 0); st.paginas.add(d.pagina_actual);
+        if (d.detalles.length < 6) st.fin = true;
         d.detalles.forEach((p) => p.codigo && st.codigos.add(String(p.codigo)));
       } else if (u.includes('motivo_traer_nested')) {
         const t = await r.text();
@@ -39,7 +41,7 @@ async function nuevaPagina(browser) {
 
 async function leerTodo(page, st) {
   let sinCambios = 0, antes = -1;
-  for (let i = 0; i < 400 && !(st.total != null && st.paginas.size >= st.total) && sinCambios < 12; i++) {
+  for (let i = 0; i < 400 && !st.fin && !(st.total != null && st.paginas.size > st.total) && sinCambios < 8; i++) {
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(1200);
     await page.evaluate(() => window.scrollBy(0, -400));
@@ -63,7 +65,7 @@ async function tarea(browser, t) {
         if (!val) throw new Error('no está el filtro en la lista');
         t.token = val.token;
         await page.waitForTimeout(1500);
-        st.codigos.clear(); st.paginas.clear(); st.total = null; st.esperar0 = true;
+        st.codigos.clear(); st.paginas.clear(); st.total = null; st.fin = false; st.esperar0 = true;
         const hay = await page.evaluate((tk) => { const l = document.querySelector(`label[for="${tk}"]`); if (l) l.click(); return !!l; }, t.token);
         if (!hay) throw new Error('no está el filtro en la página');
         for (let i = 0; i < 80 && st.total == null; i++) await page.waitForTimeout(250);
@@ -105,6 +107,9 @@ async function tarea(browser, t) {
     }
   }));
   await browser.close();
+  // si esta vez se leyó mucho menos que la anterior (página del proveedor caída o cambiada), se deja la anterior
+  let antes = 0; try { antes = Object.keys(JSON.parse(fs.readFileSync(OUT, 'utf8')).productos).length; } catch {}
+  if (!process.env.SOLO && Object.keys(res).length < antes * 0.8) { console.log(`Se leyeron pocos productos (${Object.keys(res).length} contra ${antes}): se deja la lista anterior.`); process.exitCode = 1; return; }
   fs.writeFileSync(OUT, JSON.stringify({ fecha: new Date().toISOString(), fallas, productos: res }));
   console.log(`${Object.keys(res).length} productos con filtros; fallas: ${fallas.join(', ') || 'ninguna'}; ${Math.round((Date.now() - t0) / 1000)} s`);
 })();

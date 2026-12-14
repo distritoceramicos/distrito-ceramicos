@@ -158,8 +158,8 @@ select{min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius
 /* carrito */
 .veil{position:fixed;inset:0;background:#0007;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
 .veil.on{opacity:1;pointer-events:auto}
-aside{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--card);z-index:31;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s;box-shadow:-8px 0 30px #0004}
-aside.on{transform:none}
+#cart{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--card);z-index:31;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s;box-shadow:-8px 0 30px #0004}
+#cart.on{transform:none}
 .ah{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
 .ah h2{font-size:32px}
 .x{width:44px;height:44px;border:0;border-radius:10px;background:var(--cob2);cursor:pointer;font-size:22px}
@@ -262,7 +262,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 <script src="config.js?v=VERSION"></script>
 <script>
 {
-const CFG = Object.assign({mostrarDescripcion:true, fotosFabricante:false, instagram:'', mezclarCadaDia:false, whatsapp:'', margen:0, desperdicio:10, ocultarCategorias:[], habilitar:{}, habilitarPorNombre:{}, fotoEncabezado:'', nombreNegocio:'Distrito Cerámicos'}, window.CONFIG || {});
+const CFG = Object.assign({mostrarDescripcion:true, fotosFabricante:false, mostrarFiltros:true, instagram:'', mezclarCadaDia:false, whatsapp:'', margen:0, desperdicio:10, ocultarCategorias:[], habilitar:{}, habilitarPorNombre:{}, fotoEncabezado:'', nombreNegocio:'Distrito Cerámicos'}, window.CONFIG || {});
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = new Intl.NumberFormat('es-AR', {style:'currency', currency:'ARS', maximumFractionDigits:2});
@@ -401,7 +401,7 @@ function pasa(p, sin) {
 function pintarFiltros(base) {
   const caja = $('#filtros'), n = Object.values(elegidos).reduce((a, v) => a + v.size, 0);
   const html = [];
-  for (const g of GRUPOS_F) {
+  for (const g of CFG.mostrarFiltros ? GRUPOS_F : []) {
     const cuenta = {};
     base.forEach(p => { if (p._f[g] && pasa(p, g)) p._f[g].forEach(v => cuenta[v] = (cuenta[v] || 0) + 1); });
     const sel = elegidos[g] || new Set();

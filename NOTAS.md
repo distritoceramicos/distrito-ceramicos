@@ -116,3 +116,11 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - Solo fotos de las páginas oficiales, revisadas una por una: producto exacto y mismo acabado (se sacaron las pulidas para productos naturales y al revés, y las que mostraban otro producto).
 - OCULTO desde el 14/12 (no le gustó cómo quedaba). Las fotos quedan guardadas. Para volver a mostrarlo: en config.js poner `fotosFabricante: true`.
 - Si gusta: seguir con otros fabricantes (hay que habilitar sus páginas en la red).
+
+## Filtros al costado (14/12)
+- Panel "Filtrar" a la izquierda (en el celular, botón "Filtros"): Uso, Estilo, Color, Textura, Tránsito, Medida, y para griferías/sanitarios Tipo, Mecanismo, Material.
+- Estilo, Color, Textura, Tránsito, Tipo, Mecanismo y Material salen de los filtros de la página del proveedor (scraper/filtros.js, todos los días; guarda filtros.json).
+- Uso (piso/pared/patio-exterior/interior) sale de lo que dice el proveedor en el tipo y la descripción. "Patio / exterior" = productos que el proveedor describe como exterior/ext/fachada/piscina.
+- La sección "Ambientaciones" del proveedor (Patio, Baño, etc.) no filtra nada: muestra lo mismo en todas.
+- El buscador también encuentra por esos filtros (ej. "patio", "madera", "gris").
+- Para sacarlo: en config.js `mostrarFiltros: false`.
