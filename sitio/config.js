@@ -17,6 +17,10 @@ window.CONFIG = {
   // Mostrar en cada producto la descripción que pone el proveedor (true = sí, false = no)
   mostrarDescripcion: true,
 
+  // Fotos de ambientes de la página oficial del fabricante (por ahora Vite y Portobello), botón "Ver ambientes".
+  // false = no se muestran (vuelve a como estaba antes)
+  fotosFabricante: true,
+
   // Cambiar cada día el orden de los productos (siempre primero porcelanatos, después cerámicos...). false = orden fijo.
   mezclarCadaDia: true,
 
