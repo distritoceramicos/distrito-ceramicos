@@ -90,7 +90,8 @@ select{min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius
 .tipo{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px;font-size:13px}
 .tipo b{font-weight:600;color:var(--terra-ink);text-transform:uppercase;letter-spacing:.06em;align-self:center;margin-right:2px}
 .tipo span{padding:2px 9px;border-radius:999px;background:var(--cob2);color:var(--ink)}
-.desc{color:var(--soft);font-size:13px;line-height:1.45;margin:6px 0 0}
+.desc{color:var(--soft);font-size:13px;line-height:1.45;margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.desc.open{-webkit-line-clamp:unset}
 .price{margin-top:auto;padding-top:8px;font-size:22px;font-weight:700;white-space:nowrap}
 .price small{font-size:14px;font-weight:600;color:var(--soft)}
 .sub{font-size:14px;color:var(--soft);margin:0}
@@ -292,7 +293,7 @@ function tarjeta(p) {
       <h3>${esc(p.nombre)}</h3>
       ${tipoUso(p)}
       <p class="meta">${meta}</p>
-      ${CFG.mostrarDescripcion && p.descripcion ? `<p class="desc">${esc(p.descripcion)}</p>` : ''}
+      ${CFG.mostrarDescripcion && p.descripcion ? `<p class="desc" title="Tocá para ver todo" onclick="this.classList.toggle('open')">${esc(p.descripcion)}</p>` : ''}
       <div class="price">${grande}</div>
       ${m2}
       ${porM2 ? `<div class="m2in"><label>Necesito <input type="number" min="0" step="0.1" inputmode="decimal" placeholder="0" data-cm2="${esc(p.codigo)}" aria-label="m² que necesitás"> m²</label><span class="m2res"></span></div>` : ''}

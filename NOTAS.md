@@ -63,6 +63,7 @@
 | Fotos externas | Solo de páginas oficiales de proveedores o fabricantes, y **siempre se consulta antes de usarlas**. No usamos la foto del local del proveedor en La Plata (parecería tu local) ni los banners de promociones. |
 | Foto del encabezado | Elegida la de la página 178 del catálogo Portobello. Descartadas las de la web de Vite y de la web de Portobello. |
 | Google | Título, descripción, datos del negocio (schema.org), robots.txt, sitemap.xml e imagen para compartir (compartir.jpg). Falta: Search Console y Perfil de Empresa de Google. |
+| Info de cada producto | Debajo del nombre: tipo (Porcelanato, Cerámico, Grifería lavatorio…) y, solo si el proveedor lo dice, Piso / Pared / Piso y pared e Interior / Exterior. Abajo, la descripción del proveedor (`mostrarDescripcion`). Solo 114 de 423 pisos y revestimientos aclaran piso o pared; no se deduce. |
 | Hosting definitivo | GitHub (gratis, con actualización diaria). El link de Claude es solo vista previa y **no se actualiza solo**. |
 
 Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, api.ceramicoslaplata.com.ar, viteporcellanato.com, portobello.com.br, imagens.portobello.com.br, media.portobello.com.br.
