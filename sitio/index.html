@@ -41,6 +41,13 @@ header{position:relative;overflow:hidden}
 .strip span{display:flex;align-items:center;gap:8px}
 .strip svg{flex:none;color:var(--terra)}
 .strip b{color:#e3c896;font-weight:600}
+.igbtn{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;color:#fff;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%);box-shadow:0 4px 14px #d6249f44;transition:transform .15s}
+.igbtn:hover{transform:scale(1.06)}.igbtn[hidden],.igband[hidden]{display:none}
+.igband{background:var(--cob);color:var(--cream);text-align:center;padding:34px 16px;margin-top:30px}
+.igband h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;margin:0 0 6px}
+.igband p{margin:0 0 16px;opacity:.85}
+.igband a{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;color:#fff;text-decoration:none;font-weight:600;background:linear-gradient(45deg,#fd5949,#d6249f,#285aeb)}
+.igband a:hover{filter:brightness(1.08)}
 .wabtn{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:var(--wa);color:#fff;box-shadow:0 4px 14px #1fa85544;transition:transform .15s}
 .wabtn:hover{transform:scale(1.06)}.wabtn[hidden]{display:none}
 .wafloat{position:fixed;right:14px;bottom:74px;z-index:20;width:52px;height:52px;transform:translateY(160px);transition:transform .25s}
@@ -128,6 +135,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   <div class="wrap head">
     <a class="brand" href="#"><img src="logo.png" alt="Distrito Cerámicos — Porcelanatos, griferías, sanitarios" width="900" height="232"></a>
     <h1 class="vh" id="negocio">Distrito Cerámicos</h1>
+    <a class="igbtn" id="ighead" href="#" target="_blank" rel="noopener" aria-label="Seguinos en Instagram" title="Seguinos en Instagram" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>
     <a class="wabtn" id="wahead" href="#" target="_blank" rel="noopener" aria-label="Consultanos por WhatsApp" title="Consultanos por WhatsApp" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
     <button class="cartbtn top" type="button" data-open>Mi pedido <b class="ncart">0</b></button>
   </div>
@@ -156,6 +164,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   <button class="more" id="more" type="button" hidden>Ver más productos</button>
 </main>
 
+<section class="igband" id="igband" hidden><h2>Inspirate con nuestros trabajos</h2><p>Ideas, obras terminadas y novedades todas las semanas</p><a id="iglink" href="#" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg> <span>Seguinos en Instagram <b id="igusr"></b></span></a></section>
 <footer><div class="wrap" id="pie">Precios sujetos a confirmación de stock. El pedido se confirma por WhatsApp.</div></footer>
 
 <a class="wabtn wafloat" id="wafloat" href="#" target="_blank" rel="noopener" aria-label="Consultanos por WhatsApp" title="Consultanos por WhatsApp" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
@@ -182,7 +191,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 <script src="config.js"></script>
 <script>
 {
-const CFG = Object.assign({mezclarCadaDia:false, whatsapp:'', margen:0, desperdicio:10, ocultarCategorias:[], habilitar:{}, fotoEncabezado:'', nombreNegocio:'Distrito Cerámicos'}, window.CONFIG || {});
+const CFG = Object.assign({instagram:'', mezclarCadaDia:false, whatsapp:'', margen:0, desperdicio:10, ocultarCategorias:[], habilitar:{}, fotoEncabezado:'', nombreNegocio:'Distrito Cerámicos'}, window.CONFIG || {});
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = new Intl.NumberFormat('es-AR', {style:'currency', currency:'ARS', maximumFractionDigits:2});
@@ -214,6 +223,18 @@ if (CFG.fotoEncabezado) { const amb = $('#amb'); amb.style.backgroundImage = `ur
     const m = n.match(/^54(9)?(11|\d{3,4})(\d+)(\d{4})$/);
     const legible = m ? `+54 ${m[1] ? '9 ' : ''}${m[2]} ${m[3]}-${m[4]}` : '+' + n;
     for (const a of [$('#wahead'), $('#wafloat')]) { a.href = $('#wahead').href; a.title = `Consultanos por WhatsApp: ${legible}`; a.hidden = false; }
+  }
+}
+
+// Instagram: ícono arriba y franja al final (se muestran solo si hay usuario en config.js)
+{
+  const u = String(CFG.instagram || '').trim().replace(/^@/, '');
+  if (u) {
+    const url = 'https://www.instagram.com/' + encodeURIComponent(u) + '/';
+    $('#ighead').href = $('#iglink').href = url;
+    $('#ighead').title = `Seguinos en Instagram: @${u}`;
+    $('#igusr').textContent = '@' + u;
+    $('#ighead').hidden = $('#igband').hidden = false;
   }
 }
 

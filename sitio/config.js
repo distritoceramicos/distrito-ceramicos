@@ -4,6 +4,9 @@ window.CONFIG = {
   // Ejemplo Argentina (La Plata): 5492215551234  (54 + 9 + característica sin 0 + número sin 15)
   whatsapp: '5491123833152',   // provisorio
 
+  // Usuario de Instagram del negocio (sin @). Dejá '' para no mostrarlo.
+  instagram: 'distrito_ceramicos',
+
   // Número que recibe el aviso diario de cambios de precios/productos, y link que va en el aviso.
   whatsappAvisos: '5491123833152',   // a este número llegan los avisos diarios de cambios (provisorio)
   urlCatalogo: 'https://www.distritoceramicos.com.ar/',

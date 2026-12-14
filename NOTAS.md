@@ -97,6 +97,7 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 | Qué | Campo |
 |---|---|
 | Número de WhatsApp | `whatsapp` |
+| Usuario de Instagram (ícono arriba y franja al final) | `instagram` |
 | Número que recibe el aviso diario de cambios | `whatsappAvisos` |
 | Link que va en el aviso | `urlCatalogo` |
 | % de ganancia | `margen` |
