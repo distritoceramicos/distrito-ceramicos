@@ -87,6 +87,10 @@ select{min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius
 .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .info h3{font-size:21px;line-height:1.1}
 .meta{color:var(--soft);font-size:14px;margin:0}
+.tipo{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px;font-size:13px}
+.tipo b{font-weight:600;color:var(--terra-ink);text-transform:uppercase;letter-spacing:.06em;align-self:center;margin-right:2px}
+.tipo span{padding:2px 9px;border-radius:999px;background:var(--cob2);color:var(--ink)}
+.desc{color:var(--soft);font-size:13px;line-height:1.45;margin:6px 0 0}
 .price{margin-top:auto;padding-top:8px;font-size:22px;font-weight:700;white-space:nowrap}
 .price small{font-size:14px;font-weight:600;color:var(--soft)}
 .sub{font-size:14px;color:var(--soft);margin:0}
@@ -201,7 +205,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 <script src="config.js"></script>
 <script>
 {
-const CFG = Object.assign({instagram:'', mezclarCadaDia:false, whatsapp:'', margen:0, desperdicio:10, ocultarCategorias:[], habilitar:{}, habilitarPorNombre:{}, fotoEncabezado:'', nombreNegocio:'Distrito Cerámicos'}, window.CONFIG || {});
+const CFG = Object.assign({mostrarDescripcion:false, instagram:'', mezclarCadaDia:false, whatsapp:'', margen:0, desperdicio:10, ocultarCategorias:[], habilitar:{}, habilitarPorNombre:{}, fotoEncabezado:'', nombreNegocio:'Distrito Cerámicos'}, window.CONFIG || {});
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = new Intl.NumberFormat('es-AR', {style:'currency', currency:'ARS', maximumFractionDigits:2});
@@ -248,6 +252,32 @@ if (CFG.fotoEncabezado) { const amb = $('#amb'); amb.style.backgroundImage = `ur
   }
 }
 
+// Qué es y para qué sirve: solo con lo que dice el proveedor (tipo, categoría y descripción)
+const ARREGLOS = {griferia:'grifería', griferias:'griferías', baño:'baño', banera:'bañera', vinilicos:'vinílicos', plasticos:'plásticos', atermicos:'atérmicos', ceramicos:'cerámicos', porcelanicos:'porcelánicos', zocalos:'zócalos', desagues:'desagües', lapices:'lápices', 'rev':'revestimiento', 'pvc':'PVC', 'c/transferencia':'con transferencia'};
+function tipoDe(p) {
+  const c = p.categorias || [];
+  if (c.includes('Porcelanatos')) return 'Porcelanato';
+  if (c.includes('Cerámicos')) return 'Cerámico';
+  const t = String(p.tipo || '').trim().toLowerCase();
+  if (!t || /^(piso|pared|piso \/ pared)$/.test(t)) return '';
+  const r = t.split(/\s+/).map(w => ARREGLOS[w] || w).join(' ');
+  return r.charAt(0).toUpperCase() + r.slice(1);
+}
+function usoDe(p) {
+  const d = String(p.descripcion || '').toLowerCase(), t = String(p.tipo || '').toUpperCase().trim(), u = [];
+  if (t === 'PISO / PARED' || /pisos? y pared|pisos? y revestimiento|piso\/pared|piso o pared|paredes y pisos|pared y piso/.test(d)) u.push('Piso y pared');
+  else if (t === 'PARED' || /pared/.test(t) || /s[oó]lo (para )?pared|para pared|uso en pared|revestimiento de pared|exclusivo (para )?pared/.test(d)) u.push('Pared');
+  else if (t === 'PISO' || /para pisos?\b|s[oó]lo pisos?/.test(d)) u.push('Piso');
+  const ext = /\bexteriores?\b|fachada/.test(d), int = /\binteriores?\b/.test(d);
+  if (ext && int) u.push('Interior y exterior'); else if (ext) u.push('Exterior'); else if (int) u.push('Interior');
+  return u;
+}
+
+function tipoUso(p) {
+  const t = tipoDe(p), u = usoDe(p);
+  if (!t && !u.length) return '';
+  return `<p class="tipo">${t ? `<b>${esc(t)}</b>` : ''}${u.map(x => `<span>${esc(x)}</span>`).join('')}</p>`;
+}
 function tarjeta(p) {
   const precio = conMargen(p.precio);
   // venta por caja con m²: grande el precio por m², chico el precio de la caja y lo que trae
@@ -260,7 +290,9 @@ function tarjeta(p) {
     <div class="ph">${promo}${foto(p, p.nombre)}</div>
     <div class="info">
       <h3>${esc(p.nombre)}</h3>
+      ${tipoUso(p)}
       <p class="meta">${meta}</p>
+      ${CFG.mostrarDescripcion && p.descripcion ? `<p class="desc">${esc(p.descripcion)}</p>` : ''}
       <div class="price">${grande}</div>
       ${m2}
       ${porM2 ? `<div class="m2in"><label>Necesito <input type="number" min="0" step="0.1" inputmode="decimal" placeholder="0" data-cm2="${esc(p.codigo)}" aria-label="m² que necesitás"> m²</label><span class="m2res"></span></div>` : ''}
