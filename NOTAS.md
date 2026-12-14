@@ -53,6 +53,7 @@
 | Categorías ocultas (no borradas) | Hidromasajes, Mamparas, Campanas, Muebles de baño, Complementos de instalación, Piletas y bachas, Sanitarios, Accesorios de baño, Otros. Se reactivan sacando el nombre de `ocultarCategorias` en `config.js`. |
 | Productos visibles | 1004 de 1616. |
 | Excepción: Niveladores | Se muestran 7 productos Atrim en la categoría "Niveladores": 5 autonivelantes y 2 pinzas. Los Tplast quedaron ocultos. |
+| Excepción: líneas de sanitarios y piletas | Se muestran por nombre (`habilitarPorNombre`): **Sanitarios** = Roca Capea Italiana + Capea kit + tapas Ariel (16); **Piletas y bachas** = Fango + Mi Pileta (24). Los productos nuevos de esas líneas aparecen solos. No se incluyó "Capea Dux accesorios" (es un set de accesorios de baño). |
 | Cerámicos y porcelanatos | Separados con la clasificación del propio proveedor. Si el proveedor no lo clasifica, se decide por tipo de producto. |
 | Tercera categoría de pisos | Se llama **"Revestimientos"**: placas PVC, piedra, murales, vinílicos y molduras. |
 | Orden al entrar | Primero porcelanatos, después cerámicos, revestimientos y el resto. |
@@ -104,5 +105,5 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 | % de desperdicio | `desperdicio` |
 | Orden que cambia cada día | `mezclarCadaDia` |
 | Categorías ocultas | `ocultarCategorias` |
-| Productos habilitados a mano | `habilitar` |
+| Productos habilitados a mano | `habilitar` (por código), `habilitarPorNombre` (por comienzo del nombre) |
 | Foto del encabezado y qué parte se ve | `fotoEncabezado`, `fotoEncabezadoPosicion` |

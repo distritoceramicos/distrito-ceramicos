@@ -47,6 +47,13 @@ window.CONFIG = {
     ],
   },
 
+  // Líneas completas que se muestran aunque su categoría esté oculta: todo producto cuyo nombre
+  // empiece con alguno de estos textos (los productos nuevos de la línea también aparecen solos).
+  habilitarPorNombre: {
+    'Sanitarios': ['Capea Italiana', 'Capea kit', 'Ariel'],   // Roca Capea y tapas Ariel
+    'Piletas y bachas': ['Fango', 'Mi Pileta'],
+  },
+
   // Foto de fondo del encabezado (marca de agua). Catálogo general Portobello Exportación, pág. 178.
   // Dejá '' para no mostrar foto. La posición elige qué parte de la foto se ve.
   fotoEncabezado: 'encabezado.jpg',

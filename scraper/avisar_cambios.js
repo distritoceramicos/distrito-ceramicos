@@ -24,7 +24,9 @@ const pesos = (v) => '$ ' + v.toLocaleString('es-AR', { minimumFractionDigits: 0
 const ocultas = new Set(CFG.ocultarCategorias || []);
 const habil = {};
 Object.entries(CFG.habilitar || {}).forEach(([cat, cods]) => (cods || []).forEach((c) => (habil[String(c)] = cat)));
-const visible = (p) => p.precio > 0 && (habil[p.codigo] || !(p.categorias || []).some((c) => ocultas.has(c)));
+const porNombre = Object.entries(CFG.habilitarPorNombre || {}).flatMap(([cat, ini]) => (ini || []).map((t) => String(t).toLowerCase()));
+const habilPorNombre = (p) => porNombre.some((t) => (p.nombre || '').toLowerCase().trim().startsWith(t));
+const visible = (p) => p.precio > 0 && (habil[p.codigo] || habilPorNombre(p) || !(p.categorias || []).some((c) => ocultas.has(c)));
 
 const nombre = (p) => `${p.nombre}${p.medida && p.medida !== '-' ? ' ' + p.medida : ''} (cód. ${p.codigo})`;
 const precioDe = (p) =>
