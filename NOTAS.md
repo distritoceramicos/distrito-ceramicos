@@ -127,3 +127,9 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 
 ## Sanitarios Roca (14/12)
 - Habilitados todos los sanitarios de la marca Roca (incluye Capea) con `habilitarMarca` en config.js. Los nuevos que agregue el proveedor aparecen solos.
+
+## Dominio distritoceramicos.ar (14/12)
+- Agregado a Cloudflare (nameservers rajeev / rita, delegados en nic.ar). El .com.ar sigue con chase / liz.
+- DNS: A @ y A www -> 192.0.2.1 con nube naranja (dirección de relleno, solo para que funcione la redirección).
+- Regla "Ir a la página principal": todas las visitas -> https://www.distritoceramicos.com.ar (301).
+- Pendiente: comprar distritoceramicos.com (sugerido: Cloudflare Registrar) y hacer lo mismo.
