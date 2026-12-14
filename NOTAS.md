@@ -110,3 +110,9 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 | Categorías ocultas | `ocultarCategorias` |
 | Productos habilitados a mano | `habilitar` (por código), `habilitarPorNombre` (por comienzo del nombre) |
 | Foto del encabezado y qué parte se ve | `fotoEncabezado`, `fotoEncabezadoPosicion` |
+
+## Fotos de ambientes del fabricante (prueba, 14/12)
+- Vite y Portobello: 51 porcelanatos con botón "Ver ambientes" (120 fotos, en sitio/amb/, lista en sitio/ambientes.json).
+- Solo fotos de las páginas oficiales, revisadas una por una: producto exacto y mismo acabado (se sacaron las pulidas para productos naturales y al revés, y las que mostraban otro producto).
+- Para apagarlo: en config.js poner `fotosFabricante: false`.
+- Si gusta: seguir con otros fabricantes (hay que habilitar sus páginas en la red).
