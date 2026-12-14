@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
   pages: write
   id-token: write
 
@@ -42,7 +43,14 @@ jobs:
         continue-on-error: true
         env:
           WHATSAPP_APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
+          NOTA_MD: /tmp/nota.md
         run: node scraper/avisar_cambios.js /tmp/anterior.json productos.json
+      - name: Avisar cambios por mail
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scraper/publicar_nota.sh /tmp/nota.md "Cambios del proveedor — $(TZ=America/Argentina/Buenos_Aires date +%d/%m/%Y)"
       - name: Preparar sitio (fotos nuevas)
         run: python3 scraper/preparar_sitio.py
       - name: Guardar cambios
@@ -64,4 +72,8 @@ jobs:
         continue-on-error: true
         env:
           WHATSAPP_APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
-        run: node scraper/avisar_cambios.js --error "revisá la pestaña Actions en GitHub"
+          NOTA_MD: /tmp/nota_error.md
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scraper/avisar_cambios.js --error "revisá la pestaña Actions en GitHub"
+          scraper/publicar_nota.sh /tmp/nota_error.md "⚠️ No se pudieron actualizar los precios — $(TZ=America/Argentina/Buenos_Aires date +%d/%m/%Y)"

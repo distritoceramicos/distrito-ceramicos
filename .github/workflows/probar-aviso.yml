@@ -1,8 +1,12 @@
-# Manda un WhatsApp de prueba al número de avisos (whatsappAvisos en sitio/config.js).
-name: Probar aviso de WhatsApp
+# Manda un aviso de prueba: WhatsApp (si está la clave de CallMeBot) y mail (nota en GitHub).
+name: Probar avisos (WhatsApp y mail)
 
 on:
   workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
 
 jobs:
   probar:
@@ -14,4 +18,9 @@ jobs:
       - name: Mandar mensaje de prueba
         env:
           WHATSAPP_APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
+          NOTA_MD: /tmp/nota.md
         run: node scraper/avisar_cambios.js --prueba
+      - name: Mandar mail de prueba
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scraper/publicar_nota.sh /tmp/nota.md "Prueba del aviso por mail"

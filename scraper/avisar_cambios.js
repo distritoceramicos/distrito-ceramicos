@@ -15,7 +15,7 @@ new Function('window', fs.readFileSync(path.join(__dirname, '..', 'sitio', 'conf
 const CFG = window.CONFIG || {};
 const TELEFONO = String(CFG.whatsappAvisos || CFG.whatsapp || '').replace(/\D/g, '');
 const URL_CATALOGO = CFG.urlCatalogo || '';
-const MAX_POR_LISTA = 20;
+const MAX_POR_LISTA = 20;   // en WhatsApp; en el mail van todos
 
 const conMargen = (v) => Math.round(v * (1 + (+CFG.margen || 0) / 100) * 100) / 100;
 const pesos = (v) => '$ ' + v.toLocaleString('es-AR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
@@ -32,13 +32,13 @@ const nombre = (p) => `${p.nombre}${p.medida && p.medida !== '-' ? ' ' + p.medid
 const precioDe = (p) =>
   p.m2_por_caja && p.precio_por_m2 ? `${pesos(conMargen(p.precio_por_m2))} x m²` : pesos(conMargen(p.precio));
 
-function lista(titulo, items) {
+function lista(titulo, items, max = MAX_POR_LISTA) {
   if (!items.length) return '';
-  const extra = items.length > MAX_POR_LISTA ? `\n…y ${items.length - MAX_POR_LISTA} más` : '';
-  return `\n\n*${titulo} (${items.length})*\n` + items.slice(0, MAX_POR_LISTA).join('\n') + extra;
+  const extra = items.length > max ? `\n…y ${items.length - max} más` : '';
+  return `\n\n*${titulo} (${items.length})*\n` + items.slice(0, max).join('\n') + extra;
 }
 
-function armarMensaje(anterior, nuevo) {
+function armarMensaje(anterior, nuevo, max = MAX_POR_LISTA) {
   const viejo = Object.fromEntries(anterior.map((p) => [p.codigo, p]));
   const actual = Object.fromEntries(nuevo.map((p) => [p.codigo, p]));
   const subas = [], bajas = [], nuevos = [], quitados = [];
@@ -62,13 +62,22 @@ function armarMensaje(anterior, nuevo) {
 
   const hoy = new Date().toLocaleDateString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires' });
   let m = `*Distrito Cerámicos — cambios del ${hoy}*\nYa están actualizados en la página (precios con tu ${CFG.margen || 0}%).`;
-  m += lista('Subieron de precio', subas);
-  m += lista('Bajaron de precio', bajas);
-  m += lista('Productos nuevos', nuevos);
-  m += lista('Ya no están en el proveedor', quitados);
+  m += lista('Subieron de precio', subas, max);
+  m += lista('Bajaron de precio', bajas, max);
+  m += lista('Productos nuevos', nuevos, max);
+  m += lista('Ya no están en el proveedor', quitados, max);
   if (ocultosCambiados) m += `\n\n(Además hubo ${ocultosCambiados} cambios en categorías ocultas.)`;
   if (URL_CATALOGO) m += `\n\n${URL_CATALOGO}`;
   return m;
+}
+
+// Mail: guarda el texto en formato de nota de GitHub (NOTA_MD); el workflow la publica y GitHub te manda el mail
+function guardarNota(texto) {
+  const archivo = process.env.NOTA_MD;
+  if (!archivo) return;
+  const md = texto.replace(/\*([^*\n]+)\*/g, '**$1**').replace(/^• /gm, '- ');
+  fs.writeFileSync(archivo, md + '\n');
+  console.log('Nota para el mail guardada en ' + archivo);
 }
 
 async function enviar(texto) {
@@ -97,15 +106,18 @@ async function enviar(texto) {
 (async () => {
   const args = process.argv.slice(2);
   if (args[0] === '--prueba') {
+    guardarNota('*Distrito Cerámicos*\n✅ Prueba del aviso por mail: si te llegó este mail, los avisos de cambios del proveedor ya están funcionando.');
     await enviar('*Distrito Cerámicos*\n✅ Prueba del aviso diario: si te llegó este mensaje, los avisos de cambios de precios ya están funcionando.');
     return;
   }
   if (args[0] === '--error') {
+    guardarNota(`*Distrito Cerámicos*\n⚠️ Hoy no se pudieron actualizar los precios: ${args[1] || 'falló la lectura del proveedor'}.\nLa página sigue con los precios de ayer. Mañana se vuelve a intentar solo.`);
     await enviar(`*Distrito Cerámicos*\n⚠️ Hoy no se pudieron actualizar los precios: ${args[1] || 'falló la lectura del proveedor'}.\nLa página sigue con los precios de ayer. Mañana se vuelve a intentar solo.`);
     return;
   }
   const leer = (f) => JSON.parse(fs.readFileSync(f, 'utf8')).productos;
   const mensaje = armarMensaje(leer(args[0]), leer(args[1]));
   if (!mensaje) { console.log('Sin cambios hoy: no se manda aviso.'); return; }
+  guardarNota(armarMensaje(leer(args[0]), leer(args[1]), Infinity));
   await enviar(mensaje);
 })().catch((e) => { console.error('No se pudo mandar el aviso:', e.message); });
