@@ -88,8 +88,8 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
   - Las otras 3 marcadas (18740 TST Traful, 20779 y 20750 mesadas Campi) están en categorías ocultas.
 
 ### Más adelante
-- [ ] **distritoceramicos.ar** (también es tuyo, vence 03/07/2027): agregarlo en Cloudflare con registros A @ 192.0.2.1 y CNAME www (nube naranja) y una Redirect Rule 301 a https://www.distritoceramicos.com.ar. Si Cloudflare da otros nameservers, cambiarlos en nic.ar.
-- [ ] **distritoceramicos.com**: no está comprado. Si se quiere, comprarlo en Cloudflare (Domain Registration) y hacer la misma redirección.
+- [x] **distritoceramicos.ar** (vence 03/07/2027 en nic.ar): en Cloudflare, redirige al .com.ar (ver sección al final).
+- [x] **distritoceramicos.com**: comprado en Cloudflare (se renueva solo), redirige al .com.ar (ver sección al final).
 - [ ] Compartir el catálogo con clientas, una vez publicado en GitHub con dirección propia.
 - [ ] Opcional: buscar fotos en mejor resolución para las marcas principales (Vite, Portobello, Alberdi, Cañuelas…).
 - [ ] Opcional: revisar `LEEME.md`, que se escribió al principio y no menciona los cambios posteriores (categorías ocultas, niveladores, foto del encabezado).

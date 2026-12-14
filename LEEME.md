@@ -1,5 +1,8 @@
 # Catálogo web de Distrito Cerámicos
 
+> Para el detalle de todo lo hecho y las decisiones: **NOTAS.md**. Para copias y cómo recuperar todo: **COPIA_DE_SEGURIDAD.md**.
+> Página publicada: https://www.distritoceramicos.com.ar (se publica sola con GitHub Pages; los precios se actualizan todos los días).
+
 ## Qué hay en esta carpeta
 
 | Archivo / carpeta | Para qué sirve |
