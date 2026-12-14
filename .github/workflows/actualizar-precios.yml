@@ -53,6 +53,8 @@ jobs:
           git add productos.json sitio/
           git diff --cached --quiet || git commit -m "Precios actualizados $(date +%F)"
           git push
+      - name: Marcar la versión (para que los navegadores no usen una configuración vieja)
+        run: sed -i "s/config.js?v=VERSION/config.js?v=${GITHUB_SHA::7}-${GITHUB_RUN_ID}/" sitio/index.html
       - uses: actions/upload-pages-artifact@v3
         with: { path: sitio }
       - id: deploy

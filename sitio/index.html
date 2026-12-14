@@ -203,10 +203,10 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 </aside>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="config.js"></script>
+<script src="config.js?v=VERSION"></script>
 <script>
 {
-const CFG = Object.assign({mostrarDescripcion:false, instagram:'', mezclarCadaDia:false, whatsapp:'', margen:0, desperdicio:10, ocultarCategorias:[], habilitar:{}, habilitarPorNombre:{}, fotoEncabezado:'', nombreNegocio:'Distrito Cerámicos'}, window.CONFIG || {});
+const CFG = Object.assign({mostrarDescripcion:true, instagram:'', mezclarCadaDia:false, whatsapp:'', margen:0, desperdicio:10, ocultarCategorias:[], habilitar:{}, habilitarPorNombre:{}, fotoEncabezado:'', nombreNegocio:'Distrito Cerámicos'}, window.CONFIG || {});
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = new Intl.NumberFormat('es-AR', {style:'currency', currency:'ARS', maximumFractionDigits:2});
@@ -426,7 +426,7 @@ $('#cats').addEventListener('click', e => {
 });
 new IntersectionObserver(([e]) => document.querySelectorAll('.sticky,.wafloat').forEach(el => el.classList.toggle('on', !e.isIntersecting))).observe(document.querySelector('header'));
 
-fetch('productos.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
   // orden al entrar: porcelanatos, cerámicos, otros pisos y revestimientos, otros por caja, y después todo lo demás
   const PRIMERAS = ['Porcelanatos', 'Cerámicos', 'Revestimientos'];
   const prio = p => { const i = PRIMERAS.findIndex(c => (p.categorias || []).includes(c)); return i >= 0 ? i : p.unidad_venta === 'CAJA' ? 3 : 4; };
