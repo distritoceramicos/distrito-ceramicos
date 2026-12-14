@@ -79,6 +79,16 @@ select{min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius
 .chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--cob);border-color:var(--cob);color:#fff}
 .count{color:var(--soft);font-size:14px;margin:0}
+/* buscador: franja dorada, lupa y botón Buscar azul */
+.tools .row:first-child{background:var(--terra);padding:14px;border-radius:16px}
+.tools .row:first-child select,.tools .row:first-child .btnfiltros{border:0;min-height:54px;background:#fff;color:#1b2a41}
+.sbox{position:relative;flex:2 1 300px;display:flex}
+.sbox .search{flex:1;width:100%;min-width:0;padding:0 112px 0 50px;border:0;background:#fff;color:#1b2a41;min-height:54px;font-size:17px}
+.sbox .search:focus{outline:3px solid var(--cob);outline-offset:0}
+.sbox .lupa{position:absolute;left:16px;top:50%;transform:translateY(-50%);display:grid;color:#8a6a35;pointer-events:none}
+.sbox .bbtn{position:absolute;right:6px;top:6px;bottom:6px;border:0;border-radius:9px;background:var(--cob);color:#faf9f4;font-weight:700;font-size:15px;padding:0 18px;cursor:pointer}
+.sbox .bbtn:hover{background:#26395a}
+.sbox .search::-webkit-search-cancel-button{margin-right:4px}
 /* panel de filtros (izquierda) */
 .cuerpo{display:grid;gap:22px;align-items:start}
 .cuerpo.confiltros{grid-template-columns:230px minmax(0,1fr)}
@@ -210,7 +220,11 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 <main class="wrap">
   <section class="tools" aria-label="Buscar y filtrar">
     <div class="row">
-      <input id="q" class="search" type="search" placeholder="Buscar por nombre, marca, medida o código" aria-label="Buscar">
+      <form class="sbox" id="sform" role="search" onsubmit="return false">
+        <span class="lupa" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
+        <input id="q" class="search" type="search" enterkeyhint="search" placeholder="Buscar por nombre, marca, medida o código" aria-label="Buscar">
+        <button class="bbtn" type="submit">Buscar</button>
+      </form>
       <button class="btnfiltros" id="btnfiltros" type="button" hidden>Filtros <b id="nfil" hidden></b></button>
       <select id="marca" aria-label="Marca"><option value="">Todas las marcas</option></select>
       <select id="orden" aria-label="Ordenar">
@@ -575,6 +589,9 @@ $('#filtros').addEventListener('click', e => {
 });
 $('#filtros').addEventListener('toggle', e => { const g = e.target.dataset && e.target.dataset.g; if (g) e.target.open ? abiertos.add(g) : abiertos.delete(g); }, true);
 $('#btnfiltros').addEventListener('click', () => abrirFiltros(true));
+// botón Buscar (o Enter): busca, cierra el teclado del celular y baja a los resultados
+$('#sform').addEventListener('submit', () => { clearTimeout(deb); filtrar(); $('#q').blur(); $('#count').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+if (matchMedia('(max-width: 600px)').matches) $('#q').placeholder = 'Buscar productos…';
 // flecha para volver arriba: aparece al bajar
 const flecha = $('#arriba');
 addEventListener('scroll', () => flecha.classList.toggle('on', scrollY > 700), { passive: true });
