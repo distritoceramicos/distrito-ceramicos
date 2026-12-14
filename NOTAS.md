@@ -124,3 +124,6 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - La sección "Ambientaciones" del proveedor (Patio, Baño, etc.) no filtra nada: muestra lo mismo en todas.
 - El buscador también encuentra por esos filtros (ej. "patio", "madera", "gris").
 - Para sacarlo: en config.js `mostrarFiltros: false`.
+
+## Sanitarios Roca (14/12)
+- Habilitados todos los sanitarios de la marca Roca (incluye Capea) con `habilitarMarca` en config.js. Los nuevos que agregue el proveedor aparecen solos.

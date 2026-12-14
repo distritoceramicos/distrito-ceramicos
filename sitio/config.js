@@ -64,6 +64,11 @@ window.CONFIG = {
     'Piletas y bachas': ['Fango', 'Mi Pileta'],
   },
 
+  // Habilitar todos los productos de una marca dentro de una categoría oculta (incluye los nuevos que agregue el proveedor)
+  habilitarMarca: {
+    'Sanitarios': ['Roca'],
+  },
+
   // Foto de fondo del encabezado (marca de agua). Catálogo general Portobello Exportación, pág. 178.
   // Dejá '' para no mostrar foto. La posición elige qué parte de la foto se ve.
   fotoEncabezado: 'encabezado.jpg',

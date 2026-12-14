@@ -26,7 +26,9 @@ const habil = {};
 Object.entries(CFG.habilitar || {}).forEach(([cat, cods]) => (cods || []).forEach((c) => (habil[String(c)] = cat)));
 const porNombre = Object.entries(CFG.habilitarPorNombre || {}).flatMap(([cat, ini]) => (ini || []).map((t) => String(t).toLowerCase()));
 const habilPorNombre = (p) => porNombre.some((t) => (p.nombre || '').toLowerCase().trim().startsWith(t));
-const visible = (p) => p.precio > 0 && (habil[p.codigo] || habilPorNombre(p) || !(p.categorias || []).some((c) => ocultas.has(c)));
+const porMarca = Object.entries(CFG.habilitarMarca || {}).map(([cat, ms]) => [cat, (ms || []).map((m) => String(m).toLowerCase().trim())]);
+const habilPorMarca = (p) => porMarca.some(([cat, ms]) => (p.categorias || []).includes(cat) && ms.includes(String(p.marca || '').toLowerCase().trim()));
+const visible = (p) => p.precio > 0 && (habil[p.codigo] || habilPorNombre(p) || habilPorMarca(p) || !(p.categorias || []).some((c) => ocultas.has(c)));
 
 const nombre = (p) => `${p.nombre}${p.medida && p.medida !== '-' ? ' ' + p.medida : ''} (cód. ${p.codigo})`;
 const precioDe = (p) =>

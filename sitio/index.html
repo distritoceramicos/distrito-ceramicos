@@ -262,7 +262,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 <script src="config.js?v=VERSION"></script>
 <script>
 {
-const CFG = Object.assign({mostrarDescripcion:true, fotosFabricante:false, mostrarFiltros:true, instagram:'', mezclarCadaDia:false, whatsapp:'', margen:0, desperdicio:10, ocultarCategorias:[], habilitar:{}, habilitarPorNombre:{}, fotoEncabezado:'', nombreNegocio:'Distrito Cerámicos'}, window.CONFIG || {});
+const CFG = Object.assign({mostrarDescripcion:true, fotosFabricante:false, mostrarFiltros:true, instagram:'', mezclarCadaDia:false, whatsapp:'', margen:0, desperdicio:10, ocultarCategorias:[], habilitar:{}, habilitarPorNombre:{}, habilitarMarca:{}, fotoEncabezado:'', nombreNegocio:'Distrito Cerámicos'}, window.CONFIG || {});
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = new Intl.NumberFormat('es-AR', {style:'currency', currency:'ARS', maximumFractionDigits:2});
@@ -593,6 +593,9 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
   // productos habilitados por cómo empieza su nombre (sirve también para los productos nuevos de esa línea)
   const porNombre = Object.entries(CFG.habilitarPorNombre || {}).flatMap(([cat, ini]) => (ini || []).map(t => [String(t).toLowerCase(), cat]));
   d.productos.forEach(p => { const n = (p.nombre || '').toLowerCase().trim(); const r = porNombre.find(([t]) => n.startsWith(t)); if (r && !habil[p.codigo]) habil[p.codigo] = r[1]; });
+  // productos de una marca habilitados dentro de una categoría (ej. todos los sanitarios Roca)
+  Object.entries(CFG.habilitarMarca || {}).forEach(([cat, ms]) => { const set = (ms || []).map(m => String(m).toLowerCase().trim());
+    d.productos.forEach(p => { if (!habil[p.codigo] && (p.categorias || []).includes(cat) && set.includes(String(p.marca || '').toLowerCase().trim())) habil[p.codigo] = cat; }); });
   d.productos.forEach(p => { if (habil[p.codigo]) p.categorias = [habil[p.codigo]]; });
   productos = d.productos.filter(p => p.precio > 0 && (habil[p.codigo] || !(p.categorias || []).some(c => ocultas.has(c)))).map((p, i) => (p._i = i, p));
   // cada día cambia el orden dentro de cada grupo (siempre primero porcelanatos): igual para todos durante el día
