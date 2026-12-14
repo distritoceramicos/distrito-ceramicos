@@ -132,4 +132,8 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - Agregado a Cloudflare (nameservers rajeev / rita, delegados en nic.ar). El .com.ar sigue con chase / liz.
 - DNS: A @ y A www -> 192.0.2.1 con nube naranja (dirección de relleno, solo para que funcione la redirección).
 - Regla "Ir a la página principal": todas las visitas -> https://www.distritoceramicos.com.ar (301).
-- Pendiente: comprar distritoceramicos.com (sugerido: Cloudflare Registrar) y hacer lo mismo.
+
+## Dominio distritoceramicos.com (14/12)
+- Comprado en Cloudflare Registrar, renovación automática encendida (vence 14/12/2027, se renueva solo).
+- Misma configuración que el .ar: A @ y A www -> 192.0.2.1 con nube naranja + regla "Ir a la página principal" (301 a https://www.distritoceramicos.com.ar).
+- La dirección principal sigue siendo www.distritoceramicos.com.ar (la que usa GitHub Pages); .com y .ar solo redirigen.
