@@ -315,7 +315,7 @@ function tarjeta(p) {
       ${CFG.mostrarDescripcion && p.descripcion ? `<p class="desc" title="Tocá para ver todo" onclick="this.classList.toggle('open')">${esc(p.descripcion)}</p>` : ''}
       <div class="price">${grande}</div>
       ${m2}
-      ${porM2 ? `<div class="m2in"><label>Necesito <input type="number" min="0" step="0.1" inputmode="decimal" placeholder="0" data-cm2="${esc(p.codigo)}" aria-label="m² que necesitás"> m²</label><span class="m2res"></span></div>` : ''}
+      ${porM2 ? `<div class="m2in"><label>Necesito <input type="number" min="0" step="0.1" inputmode="decimal" placeholder="0" data-cm2="${esc(p.codigo)}" data-auto="1" value="${redM2(p.m2_por_caja)}" aria-label="m² que necesitás"> m²</label><span class="m2res">= 1 ${uni(p, 1)} (${num.format(p.m2_por_caja)} m²)</span></div>` : ''}
       <div class="add">
         <div class="step"><button type="button" data-d="-1" aria-label="Menos">−</button><input class="qty" type="number" min="1" value="1" inputmode="numeric" aria-label="Cantidad de ${esc(uni(p,2))}"><button type="button" data-d="1" aria-label="Más">+</button></div>
         <button class="btn" type="button" data-add="${esc(p.codigo)}">Agregar</button>
@@ -346,6 +346,7 @@ function pintarMas() {
   $('#more').hidden = mostrando >= vista.length;
 }
 
+const redM2 = v => Math.round(v * 100) / 100;
 function cajasPara(p, m2) { return Math.max(1, Math.ceil(m2 * (1 + (+CFG.desperdicio || 0) / 100) / p.m2_por_caja - 1e-9)); }
 
 function pintarCarrito() {
@@ -354,7 +355,7 @@ function pintarCarrito() {
   $('#items').innerHTML = cods.length ? cods.map(c => {
     const p = porCodigo[c], n = carrito[c], sub = conMargen(p.precio) * n;
     total += sub; unidades += n;
-    const m2 = p.m2_por_caja ? `<span class="calc">Necesito <input type="number" min="0" step="0.1" inputmode="decimal" data-m2="${esc(c)}" value="${esc(m2pedidos[c] ?? '')}" aria-label="m² que necesitás"> m²</span>` : '';
+    const m2 = p.m2_por_caja ? `<span class="calc">Necesito <input type="number" min="0" step="0.1" inputmode="decimal" data-m2="${esc(c)}" value="${esc(m2pedidos[c] ?? redM2(n * p.m2_por_caja))}" aria-label="m² que necesitás"> m²</span>` : '';
     const cubre = p.m2_por_caja ? ` · cubre ${num.format(n * p.m2_por_caja)} m²` : '';
     return `<div class="it">${foto(p, '')}
       <div><h4>${esc(p.nombre)}</h4><p class="meta">${esc([p.marca, p.medida].filter(Boolean).join(' · '))}${cubre}</p>
@@ -390,24 +391,31 @@ $('#grid').addEventListener('click', e => {
   const g = e.target.closest('[data-amb]');
   if (g) { verAmbientes(porCodigo[g.dataset.amb], 0); return; }
   const d = e.target.closest('[data-d]');
-  if (d) { const inp = d.parentElement.querySelector('input'); inp.value = Math.max(1, (+inp.value || 1) + +d.dataset.d); limpiarM2(d.closest('.card')); return; }
+  if (d) { const inp = d.parentElement.querySelector('input'); inp.value = Math.max(1, (+inp.value || 1) + +d.dataset.d); m2deCajas(d.closest('.card')); return; }
   const a = e.target.closest('[data-add]');
   if (a) {
     const card = a.closest('.card'), c = a.dataset.add, inp = card.querySelector('.qty'), n = Math.max(1, Math.floor(+inp.value || 1));
-    const m2inp = card.querySelector('[data-cm2]'), m2 = m2inp ? parseFloat(String(m2inp.value).replace(',', '.')) : 0;
+    const m2inp = card.querySelector('[data-cm2]'), m2 = m2inp && !m2inp.dataset.auto ? parseFloat(String(m2inp.value).replace(',', '.')) : 0;
     // si pidió por m² y no tenía este producto en el carrito, se recuerda cuántos m² necesita
     if (m2 > 0 && !carrito[c]) m2pedidos[c] = m2; else delete m2pedidos[c];
     carrito[c] = (carrito[c] || 0) + n; guardar(); pintarCarrito();
     aviso(`Agregaste ${n} ${uni(porCodigo[c], n)} de ${porCodigo[c].nombre}${m2 > 0 ? ` (para ${num.format(m2)} m²)` : ''}`);
-    inp.value = 1; limpiarM2(card);
+    inp.value = 1; m2deCajas(card);
   }
 });
 // m² en la tarjeta: calcula las cajas necesarias (con desperdicio) y las pone en la cantidad
-function limpiarM2(card) { const i = card && card.querySelector('[data-cm2]'); if (i) { i.value = ''; card.querySelector('.m2res').textContent = ''; } }
+// cantidad de cajas en la tarjeta: muestra cuántos m² son
+function m2deCajas(card) {
+  const i = card && card.querySelector('[data-cm2]'); if (!i) return;
+  const p = porCodigo[i.dataset.cm2], n = Math.max(1, Math.floor(+card.querySelector('.qty').value || 1)), m = n * p.m2_por_caja;
+  i.value = redM2(m); i.dataset.auto = '1';
+  card.querySelector('.m2res').textContent = `= ${n} ${uni(p, n)} (${num.format(m)} m²)`;
+}
 $('#grid').addEventListener('input', e => {
   const t = e.target;
-  if (t.classList.contains('qty')) { limpiarM2(t.closest('.card')); return; }
+  if (t.classList.contains('qty')) { m2deCajas(t.closest('.card')); return; }
   if (!t.dataset.cm2) return;
+  delete t.dataset.auto;
   const card = t.closest('.card'), p = porCodigo[t.dataset.cm2], v = parseFloat(String(t.value).replace(',', '.'));
   const res = card.querySelector('.m2res'), qty = card.querySelector('.qty');
   if (!(v > 0)) { res.textContent = ''; qty.value = 1; return; }
