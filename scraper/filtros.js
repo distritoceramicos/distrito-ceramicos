@@ -17,14 +17,16 @@ async function nuevaPagina(browser) {
   const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 } });
   await ctx.route(/(facebook|google-analytics|tawk|mlstatic|decidir|fontawesome)/, (r) => r.abort());
   const page = await ctx.newPage();
-  const st = { codigos: new Set(), paginas: new Set(), total: null, filtros: null };
+  const st = { codigos: new Set(), paginas: new Set(), total: null, filtros: null, esperar0: false };
   page.on('response', async (r) => {
     const u = r.url();
     try {
       if (u.includes('articulo_traer')) {
         const d = JSON.parse(await r.text()).datos;
         if (!d || !d.detalles) return;
-        st.total = d.cantidad_paginas; st.paginas.add(d.pagina_actual);
+        // después de elegir un filtro, se descarta todo hasta que llega su primera página
+        if (st.esperar0) { if (d.pagina_actual !== 0) return; st.esperar0 = false; }
+        st.total = Math.max(1, d.cantidad_paginas || 0); st.paginas.add(d.pagina_actual);
         d.detalles.forEach((p) => p.codigo && st.codigos.add(String(p.codigo)));
       } else if (u.includes('motivo_traer_nested')) {
         const t = await r.text();
@@ -53,17 +55,25 @@ async function tarea(browser, t) {
     try {
       await page.goto(`https://ceramicoslaplata.com/categoria/${encodeURIComponent(t.slug)}`, { waitUntil: 'networkidle', timeout: 90000 });
       if (t.valor) {
-        st.codigos.clear(); st.paginas.clear(); st.total = null;
-        await page.locator('a, div, span, h4, h5, p').filter({ hasText: new RegExp(`^\\s*${t.grupo}\\s*$`) }).first().click();
-        await page.waitForTimeout(500);
-        await page.locator('label').filter({ hasText: new RegExp(`^\\s*${t.valor.trim().replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}\\s*$`) }).first().click();
-        for (let i = 0; i < 40 && st.total == null; i++) await page.waitForTimeout(250);
+        // el código interno de cada filtro puede cambiar en cada visita: se busca en esta misma página
+        for (let i = 0; i < 40 && !st.filtros; i++) await page.waitForTimeout(250);
+        const nodo = (st.filtros || []).find((n) => n.slug === t.slug);
+        const at = nodo && nodo.filtros.atributos.find((x) => x.nombre === t.grupo);
+        const val = at && at.valores.find((x) => x.nombre === t.valor);
+        if (!val) throw new Error('no está el filtro en la lista');
+        t.token = val.token;
+        await page.waitForTimeout(1500);
+        st.codigos.clear(); st.paginas.clear(); st.total = null; st.esperar0 = true;
+        const hay = await page.evaluate((tk) => { const l = document.querySelector(`label[for="${tk}"]`); if (l) l.click(); return !!l; }, t.token);
+        if (!hay) throw new Error('no está el filtro en la página');
+        for (let i = 0; i < 80 && st.total == null; i++) await page.waitForTimeout(250);
+        if (st.total == null) throw new Error('el filtro no respondió');
       }
       const ok = await leerTodo(page, st);
       await ctx.close();
       if (ok) return [...st.codigos];
-      console.log(`  reintento ${t.grupo}/${t.valor || t.slug} (${st.paginas.size}/${st.total})`);
-    } catch (e) { console.log(`  error ${t.grupo}/${t.valor || t.slug}: ${e.message.split('\n')[0]}`); await ctx.close().catch(() => {}); }
+      console.log(`  reintento ${t.grupo}/${t.nombre} (${st.paginas.size}/${st.total})`);
+    } catch (e) { console.log(`  error ${t.grupo}/${t.nombre}: ${e.message.split('\n')[0]}`); await ctx.close().catch(() => {}); }
   }
   return null;
 }
@@ -81,6 +91,7 @@ async function tarea(browser, t) {
   const tareas = Object.entries(SUBCATS).map(([slug, nombre]) => ({ slug, grupo: 'Estilo', nombre }));
   for (const a of todas.filtros.atributos) if (GRUPOS.includes(a.nombre))
     for (const v of a.valores) tareas.push({ slug: 'todas', grupo: a.nombre, valor: v.nombre, nombre: v.nombre.trim() });
+  if (process.env.SOLO) tareas.splice(0, tareas.length, ...tareas.filter((t) => process.env.SOLO.split(',').includes(t.nombre)));
   console.log(`${tareas.length} filtros para leer`);
   const res = {}, fallas = [];
   let i = 0;
