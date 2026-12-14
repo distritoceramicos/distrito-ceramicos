@@ -71,6 +71,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with: { path: sitio }
       - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      # a veces GitHub falla al publicar por un problema suyo: se espera un minuto y se intenta otra vez
+      - name: Esperar para reintentar la publicación
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
       - name: Avisar si la actualización falló
         if: failure() && github.event_name == 'schedule'
