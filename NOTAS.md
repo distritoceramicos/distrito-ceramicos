@@ -62,6 +62,7 @@
 | Orden al entrar, cada día | Cambia todos los días (igual para todas durante el día), siempre dentro de cada grupo: primero porcelanatos, después cerámicos, etc. Se apaga con `mezclarCadaDia: false`. |
 | Fotos externas | Solo de páginas oficiales de proveedores o fabricantes, y **siempre se consulta antes de usarlas**. No usamos la foto del local del proveedor en La Plata (parecería tu local) ni los banners de promociones. |
 | Foto del encabezado | Elegida la de la página 178 del catálogo Portobello. Descartadas las de la web de Vite y de la web de Portobello. |
+| Google | Título, descripción, datos del negocio (schema.org), robots.txt, sitemap.xml e imagen para compartir (compartir.jpg). Falta: Search Console y Perfil de Empresa de Google. |
 | Hosting definitivo | GitHub (gratis, con actualización diaria). El link de Claude es solo vista previa y **no se actualiza solo**. |
 
 Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, api.ceramicoslaplata.com.ar, viteporcellanato.com, portobello.com.br, imagens.portobello.com.br, media.portobello.com.br.
