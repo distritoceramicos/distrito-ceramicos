@@ -40,7 +40,7 @@
 - Primera prueba completa (12/12/2026): leyó 1615 productos sin problemas desde GitHub.
 
 ### 5. Aviso diario por mail y WhatsApp
-- **Mail (activo):** si hubo cambios, la tarea diaria crea una nota ("issue") en GitHub con la lista completa y menciona a la cuenta; GitHub manda el mail. Script `scraper/publicar_nota.sh`. Si la actualización falla, también avisa. Botón de prueba: Actions → "Probar avisos (WhatsApp y mail)".
+- **Mail (activo):** si hubo cambios, la tarea diaria crea una nota ("issue") en GitHub con la lista completa y menciona a la cuenta; GitHub manda el mail al correo elegido en github.com/settings/notifications ("Default notifications email"; probado y funcionando). Script `scraper/publicar_nota.sh`. Si la actualización falla, también avisa. Botón de prueba: Actions → "Probar avisos (WhatsApp y mail)".
 - `scraper/avisar_cambios.js`: después de la actualización diaria, manda un resumen al número `whatsappAvisos` de `config.js` (provisorio +54 9 11 2383-3152). Incluye subas, bajas, productos nuevos y productos que ya no están; solo detalla productos visibles, con el precio de venta (+8 %). Si no hubo cambios, no manda nada. Si la actualización falla, avisa.
 - Envía por CallMeBot (servicio gratuito). La clave va como secreto `WHATSAPP_APIKEY` en GitHub (Settings → Secrets and variables → Actions).
 
