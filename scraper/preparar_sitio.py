@@ -34,9 +34,13 @@ with cf.ThreadPoolExecutor(12) as ex:
 
 campos = ['codigo', 'nombre', 'descripcion', 'tipo', 'marca', 'medida', 'calidad', 'unidad_venta',
           'm2_por_caja', 'unidad_medida', 'cantidad_por_unidad', 'precio', 'precio_por_m2', 'promocion_porcentaje', 'categorias']
+# Filtros del proveedor (estilo, color, textura, tránsito...), leídos por scraper/filtros.js
+filtros_f = BASE / 'filtros.json'
+filtros = json.load(open(filtros_f))['productos'] if filtros_f.exists() else {}
 salida = []
 for p in datos['productos']:
     r = {k: p.get(k) for k in campos}
+    if filtros.get(p['codigo']): r['filtros'] = filtros[p['codigo']]
     r['foto'] = f"fotos/{p['codigo']}.jpg"
     salida.append(r)
 json.dump({'fecha': datos['fecha'], 'productos': salida}, open(SITIO / 'productos.json', 'w'), ensure_ascii=False, separators=(',', ':'))
