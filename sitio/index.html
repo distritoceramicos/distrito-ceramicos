@@ -390,7 +390,7 @@ function linkFab(p) {
   if (!CFG.enlaceFabricante || !p.fab || !/^https:\/\//.test(p.fab.url)) return `<h3>${esc(p.nombre)}</h3>`;
   const a = `href="${esc(p.fab.url)}" target="_blank" rel="noopener"`;
   return `<h3><a ${a} title="Ver en la página de ${esc(p.fab.fabricante)}">${esc(p.nombre)}<span class="ext">↗</span></a></h3>
-      <a class="verfab" ${a}>Ver fotos en la web de ${esc(p.fab.fabricante)} ↗</a>`;
+      <a class="verfab" ${a}>Ver en ${esc(p.fab.fabricante)} ↗</a>`;
 }
 function fotosNav(p) {
   const n = p._fotos ? p._fotos.length : 0;
