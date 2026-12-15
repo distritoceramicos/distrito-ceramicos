@@ -99,9 +99,12 @@ filtros = json.load(open(filtros_f))['productos'] if filtros_f.exists() else {}
 # Enlaces a la página oficial del fabricante (enlaces_fabricante.json, revisados a mano)
 enl_f = BASE / 'enlaces_fabricante.json'
 enlaces = json.load(open(enl_f))['productos'] if enl_f.exists() else {}
+# nombres de marca mal escritos en el catálogo del proveedor
+MARCAS_CORREGIDAS = {'Embraco': 'Embramaco'}
 salida = []
 for p in datos['productos']:
     r = {k: p.get(k) for k in campos}
+    if (r.get('marca') or '').strip() in MARCAS_CORREGIDAS: r['marca'] = MARCAS_CORREGIDAS[r['marca'].strip()]
     if filtros.get(p['codigo']): r['filtros'] = filtros[p['codigo']]
     if fotos_extra.get(p['codigo']): r['fotos_extra'] = fotos_extra[p['codigo']]
     if enlaces.get(p['codigo']): r['fab'] = enlaces[p['codigo']]
