@@ -143,4 +143,8 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - Mejorar fotos con programa (agrandar con IA): probado y DESCARTADO, en porcelanatos cambia la textura ("parece otro producto").
 - Fotos de Vite: no sirven (paños de varias piezas, cada pieza más chica que la actual). Fotos de Portobello: sí sirven (ficha exacta por código, ~2x resolución) pero falta buscarlas; su web frena búsquedas seguidas.
 - Botón "Ver en <fabricante>" (el nombre no es enlace) a la página OFICIAL del fabricante (NUNCA al proveedor). Lista: enlaces_fabricante.json (79: 62 Vite por línea, 17 Portobello ficha exacta). Para apagarlo: config.js `enlaceFabricante: false`.
-- Pendiente: sumar los demás Portobello y otros fabricantes (hay que habilitar sus páginas en la red de este entorno).
+- 15/12: sumados FV (129), Roca (52, sin griferías), Atrim (27) y San Lorenzo (9). Total 296 productos con botón.
+  Cada uno verificado: misma línea/código, tipo, agujeros, versión y medida, y foto comparada.
+- Pendiente: resto de Portobello (su web bloquea búsquedas automáticas), griferías Roca, Pamesa,
+  y marcas sin web oficial confirmada (Alberdi, Cañuelas, Tinax, Weber, Porcelux, Ribesalbes, Cortines,
+  Grespania, Incepa, Angelgres, Piú).
