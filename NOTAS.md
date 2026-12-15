@@ -145,6 +145,7 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - Botón "Ver en <fabricante>" (el nombre no es enlace) a la página OFICIAL del fabricante (NUNCA al proveedor). Lista: enlaces_fabricante.json (79: 62 Vite por línea, 17 Portobello ficha exacta). Para apagarlo: config.js `enlaceFabricante: false`.
 - 15/12: sumados FV (129), Roca (52, sin griferías), Atrim (27) y San Lorenzo (9). Total 296 productos con botón.
   Cada uno verificado: misma línea/código, tipo, agujeros, versión y medida, y foto comparada.
-- Pendiente: resto de Portobello (su web bloquea búsquedas automáticas), griferías Roca, Pamesa,
+- 15/12: +57 Portobello (total 74). Los 15 restantes no están en la web de Portobello o son dudosos: se dejan sin botón.
+- Pendiente: griferías Roca, Pamesa,
   y marcas sin web oficial confirmada (Alberdi, Cañuelas, Tinax, Weber, Porcelux, Ribesalbes, Cortines,
   Grespania, Incepa, Angelgres, Piú).
