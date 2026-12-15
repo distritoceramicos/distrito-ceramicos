@@ -146,6 +146,9 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - 15/12: sumados FV (129), Roca (52, sin griferías), Atrim (27) y San Lorenzo (9). Total 296 productos con botón.
   Cada uno verificado: misma línea/código, tipo, agujeros, versión y medida, y foto comparada.
 - 15/12: +57 Portobello (total 74). Los 15 restantes no están en la web de Portobello o son dudosos: se dejan sin botón.
-- Pendiente: griferías Roca, Pamesa,
+- 15/12 (2): +183 enlaces: Weber 50, Alberdi/Allpa 42, Ribesalbes 25, Cortines 20, Cañuelas 17, Angelgres 12,
+  Grespania 10, griferías Roca 6, Incepa 1. Total 536. Tinax: el dueño NO quiere botón.
+  Sin botón: Pamesa y Piú (sus webs bloquean el acceso automático), Porcelux y Acuarela (sin web oficial).
+- Pendiente (viejo):
   y marcas sin web oficial confirmada (Alberdi, Cañuelas, Tinax, Weber, Porcelux, Ribesalbes, Cortines,
   Grespania, Incepa, Angelgres, Piú).
