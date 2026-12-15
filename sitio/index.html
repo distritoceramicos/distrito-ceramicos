@@ -389,7 +389,7 @@ const FLE = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" st
 function linkFab(p) {
   if (!CFG.enlaceFabricante || !p.fab || !/^https:\/\//.test(p.fab.url)) return `<h3>${esc(p.nombre)}</h3>`;
   const a = `href="${esc(p.fab.url)}" target="_blank" rel="noopener"`;
-  return `<h3><a ${a} title="Ver en la página de ${esc(p.fab.fabricante)}">${esc(p.nombre)}<span class="ext">↗</span></a></h3>
+  return `<h3>${esc(p.nombre)}</h3>
       <a class="verfab" ${a}>Ver en ${esc(p.fab.fabricante)} ↗</a>`;
 }
 function fotosNav(p) {
