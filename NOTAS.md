@@ -142,5 +142,5 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - Fotos extra de la ficha del proveedor (flechas y puntitos en cada producto; tocando se agranda). scraper/fotos_extra.js todos los días (nuevos) y semanal (todos). Publicidades y logos fuera: scraper/fotos_descartadas.json + regla "misma imagen en 10 productos o más".
 - Mejorar fotos con programa (agrandar con IA): probado y DESCARTADO, en porcelanatos cambia la textura ("parece otro producto").
 - Fotos de Vite: no sirven (paños de varias piezas, cada pieza más chica que la actual). Fotos de Portobello: sí sirven (ficha exacta por código, ~2x resolución) pero falta buscarlas; su web frena búsquedas seguidas.
-- Enlace "Ver fotos en la web de …" a la página OFICIAL del fabricante (NUNCA al proveedor). Lista: enlaces_fabricante.json (79: 62 Vite por línea, 17 Portobello ficha exacta). Para apagarlo: config.js `enlaceFabricante: false`.
+- Botón "Ver en <fabricante>" (el nombre no es enlace) a la página OFICIAL del fabricante (NUNCA al proveedor). Lista: enlaces_fabricante.json (79: 62 Vite por línea, 17 Portobello ficha exacta). Para apagarlo: config.js `enlaceFabricante: false`.
 - Pendiente: sumar los demás Portobello y otros fabricantes (hay que habilitar sus páginas en la red de este entorno).
