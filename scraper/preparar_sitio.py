@@ -99,8 +99,10 @@ filtros = json.load(open(filtros_f))['productos'] if filtros_f.exists() else {}
 # Enlaces a la página oficial del fabricante (enlaces_fabricante.json, revisados a mano)
 enl_f = BASE / 'enlaces_fabricante.json'
 enlaces = json.load(open(enl_f))['productos'] if enl_f.exists() else {}
-# nombres de marca mal escritos en el catálogo del proveedor
-MARCAS_CORREGIDAS = {'Embraco': 'Embramaco'}
+# Nombres de marca mal escritos en el catálogo del proveedor. Se corrigen SOLO en lo que ve el cliente
+# (sitio/productos.json). El productos.json de la raíz queda tal cual lo escribe el proveedor, y los precios
+# y artículos nuevos se siguen por el código del producto, así que la corrección no los afecta.
+MARCAS_CORREGIDAS = {'Embraco': 'Embramaco', 'Cerámica Albedi / Cerámica Paz': 'Cerámica Alberdi / Cerámica Paz'}
 salida = []
 for p in datos['productos']:
     r = {k: p.get(k) for k in campos}
