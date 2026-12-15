@@ -162,6 +162,10 @@ select{min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius
 .tag{position:absolute;left:10px;top:10px;background:var(--terra);color:#1b2a41;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px}
 .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .info h3{font-size:21px;line-height:1.1}
+.info h3 a{color:inherit;text-decoration:underline;text-decoration-color:#c9a36a;text-underline-offset:4px;text-decoration-thickness:2px}
+.info h3 a .ext{font-size:.7em;color:#b08a4f;margin-left:4px}
+.verfab{display:inline-flex;align-items:center;gap:6px;margin:4px 0 2px;font:600 14px Jost,system-ui,sans-serif;color:#8a6a35;text-decoration:none;border:1px solid #e4d3b4;border-radius:999px;padding:5px 12px;background:#fbf6ee;align-self:flex-start;white-space:nowrap}
+.verfab:hover{background:#f4ead8}
 .meta{color:var(--soft);font-size:14px;margin:0}
 .tipo{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px;font-size:13px}
 .tipo b{font-weight:600;color:var(--terra-ink);text-transform:uppercase;letter-spacing:.06em;align-self:center;margin-right:2px}
@@ -306,7 +310,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 <script src="config.js?v=VERSION"></script>
 <script>
 {
-const CFG = Object.assign({mostrarDescripcion:true, fotosFabricante:false, fotosExtra:true, mostrarFiltros:true, instagram:'', mezclarCadaDia:false, whatsapp:'', margen:0, desperdicio:10, ocultarCategorias:[], habilitar:{}, habilitarPorNombre:{}, habilitarMarca:{}, fotoEncabezado:'', nombreNegocio:'Distrito Cerámicos'}, window.CONFIG || {});
+const CFG = Object.assign({mostrarDescripcion:true, fotosFabricante:false, fotosExtra:true, enlaceFabricante:true, mostrarFiltros:true, instagram:'', mezclarCadaDia:false, whatsapp:'', margen:0, desperdicio:10, ocultarCategorias:[], habilitar:{}, habilitarPorNombre:{}, habilitarMarca:{}, fotoEncabezado:'', nombreNegocio:'Distrito Cerámicos'}, window.CONFIG || {});
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = new Intl.NumberFormat('es-AR', {style:'currency', currency:'ARS', maximumFractionDigits:2});
@@ -381,6 +385,13 @@ function tipoUso(p) {
 }
 // flechas y puntitos cuando el producto tiene más de una foto
 const FLE = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+// enlace a la página oficial del fabricante (nunca al proveedor)
+function linkFab(p) {
+  if (!CFG.enlaceFabricante || !p.fab || !/^https:\/\//.test(p.fab.url)) return `<h3>${esc(p.nombre)}</h3>`;
+  const a = `href="${esc(p.fab.url)}" target="_blank" rel="noopener"`;
+  return `<h3><a ${a} title="Ver en la página de ${esc(p.fab.fabricante)}">${esc(p.nombre)}<span class="ext">↗</span></a></h3>
+      <a class="verfab" ${a}>Ver fotos en la web de ${esc(p.fab.fabricante)} ↗</a>`;
+}
 function fotosNav(p) {
   const n = p._fotos ? p._fotos.length : 0;
   if (n < 2) return '';
@@ -403,7 +414,7 @@ function tarjeta(p) {
   return `<article class="card">
     <div class="ph${p._fotos && p._fotos.length > 1 ? ' multi' : p.sprite ? '' : ' zoom'}" data-ph="${esc(p.codigo)}" data-i="0">${promo}${foto(p, p.nombre)}${fotosNav(p)}${p._amb ? `<button class="ambbtn" type="button" data-amb="${esc(p.codigo)}"><img src="${esc(p._amb.fotos[0])}" alt="" loading="lazy">Ver ambientes (${p._amb.fotos.length})</button>` : ''}</div>
     <div class="info">
-      <h3>${esc(p.nombre)}</h3>
+      ${linkFab(p)}
       ${tipoUso(p)}
       <p class="meta">${meta}</p>
       ${CFG.mostrarDescripcion && p.descripcion ? `<p class="desc" title="Tocá para ver todo" onclick="this.classList.toggle('open')">${esc(p.descripcion)}</p>` : ''}

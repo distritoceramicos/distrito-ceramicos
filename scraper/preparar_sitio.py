@@ -96,11 +96,15 @@ print(f"Fotos extra: {sum(map(len, fotos_extra.values()))} en {len(fotos_extra)}
 # Filtros del proveedor (estilo, color, textura, tránsito...), leídos por scraper/filtros.js
 filtros_f = BASE / 'filtros.json'
 filtros = json.load(open(filtros_f))['productos'] if filtros_f.exists() else {}
+# Enlaces a la página oficial del fabricante (enlaces_fabricante.json, revisados a mano)
+enl_f = BASE / 'enlaces_fabricante.json'
+enlaces = json.load(open(enl_f))['productos'] if enl_f.exists() else {}
 salida = []
 for p in datos['productos']:
     r = {k: p.get(k) for k in campos}
     if filtros.get(p['codigo']): r['filtros'] = filtros[p['codigo']]
     if fotos_extra.get(p['codigo']): r['fotos_extra'] = fotos_extra[p['codigo']]
+    if enlaces.get(p['codigo']): r['fab'] = enlaces[p['codigo']]
     r['foto'] = f"fotos/{p['codigo']}.jpg"
     salida.append(r)
 json.dump({'fecha': datos['fecha'], 'productos': salida}, open(SITIO / 'productos.json', 'w'), ensure_ascii=False, separators=(',', ':'))

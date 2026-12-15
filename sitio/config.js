@@ -23,6 +23,8 @@ window.CONFIG = {
 
   // Fotos extra de cada producto (las que tiene la ficha del proveedor): flechas sobre la foto y verlas grandes. false = solo la foto principal
   fotosExtra: true,
+  // enlace "Ver más fotos en la página de …" a la web OFICIAL del fabricante (lista en enlaces_fabricante.json)
+  enlaceFabricante: true,
 
   // Panel de filtros a la izquierda (uso, estilo, color, textura, tránsito, medida...). false = no se muestra
   mostrarFiltros: true,
