@@ -21,6 +21,9 @@ window.CONFIG = {
   // false = no se muestran (vuelve a como estaba antes)
   fotosFabricante: false,
 
+  // Fotos extra de cada producto (las que tiene la ficha del proveedor): flechas sobre la foto y verlas grandes. false = solo la foto principal
+  fotosExtra: true,
+
   // Panel de filtros a la izquierda (uso, estilo, color, textura, tránsito, medida...). false = no se muestra
   mostrarFiltros: true,
 

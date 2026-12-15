@@ -1,6 +1,7 @@
 # Prepara la carpeta sitio/: copia los productos (campos necesarios) y descarga las fotos a sitio/fotos/
 # Uso: python3 scraper/preparar_sitio.py
 import json, pathlib, urllib.request, concurrent.futures as cf, io
+from pathlib import Path as Path_
 from PIL import Image
 
 BASE = pathlib.Path(__file__).resolve().parent.parent
@@ -34,6 +35,64 @@ with cf.ThreadPoolExecutor(12) as ex:
 
 campos = ['codigo', 'nombre', 'descripcion', 'tipo', 'marca', 'medida', 'calidad', 'unidad_venta',
           'm2_por_caja', 'unidad_medida', 'cantidad_por_unidad', 'precio', 'precio_por_m2', 'promocion_porcentaje', 'categorias']
+# Fotos extra de la ficha de cada producto (scraper/fotos_extra.js): se bajan achicadas a sitio/fotos/extra/
+# y se descartan las muy chicas y los logos de marca (la misma imagen repetida en muchos productos).
+EXTRA = FOTOS / 'extra'
+EXTRA.mkdir(exist_ok=True)
+extra_f = BASE / 'fotos_extra.json'
+extras = json.load(open(extra_f))['productos'] if extra_f.exists() else {}
+MIN_LADO, MAX_LADO, LOGO_MIN_PRODUCTOS = 200, 1000, 10
+# publicidades y logos revisados a mano (se reconocen por su huella)
+DESCARTADAS = set(json.load(open(BASE / 'scraper' / 'fotos_descartadas.json'))['huellas'])
+
+def huella(im):
+    g = im.convert('L').resize((9, 8))
+    px = list(g.tobytes())
+    return ''.join('1' if px[r * 9 + c] > px[r * 9 + c + 1] else '0' for r in range(8) for c in range(8))
+
+def bajar_extra(url):
+    nombre = url.rstrip('/').split('/')[-1].split('?')[0].rsplit('.', 1)[0] + '.jpg'
+    destino = EXTRA / nombre
+    try:
+        if not destino.exists():
+            with urllib.request.urlopen(url, timeout=30) as r: b = r.read()
+            im = Image.open(io.BytesIO(b)).convert('RGB')
+            if max(im.size) < MIN_LADO:
+                return url, None, None
+            im.thumbnail((MAX_LADO, MAX_LADO))
+            im.save(destino, 'JPEG', quality=82, optimize=True, progressive=True)
+        im = Image.open(destino)
+        if max(im.size) < MIN_LADO:
+            return url, None, None
+        return url, f'fotos/extra/{nombre}', huella(im)
+    except Exception as e:
+        return url, None, None
+
+urls = sorted({u for l in extras.values() for u in l})
+with cf.ThreadPoolExecutor(12) as ex:
+    bajadas = {u: (ruta, h) for u, ruta, h in ex.map(bajar_extra, urls)}
+# logos/publicidades: los de la lista, o la misma imagen en 10 productos o más (casi siempre una publicidad)
+from collections import defaultdict
+prods_por_huella = defaultdict(set)
+for c, l in extras.items():
+    for u in l:
+        ruta, h = bajadas.get(u, (None, None))
+        if h: prods_por_huella[h].add(c)
+logos = {h for h, cs in prods_por_huella.items() if len(cs) >= LOGO_MIN_PRODUCTOS or h in DESCARTADAS}
+fotos_extra = {}
+for c, l in extras.items():
+    vistas, lista = set(), []
+    for u in l:
+        ruta, h = bajadas.get(u, (None, None))
+        if ruta and h not in logos and h not in vistas:
+            vistas.add(h); lista.append(ruta)
+    if lista: fotos_extra[c] = lista
+# se borran las fotos extra que ya no usa ningún producto
+usadas = {Path_(r).name for r, h in bajadas.values() if r}  # (los logos se guardan para no bajarlos de nuevo cada día)
+for f_ in EXTRA.glob('*.jpg'):
+    if f_.name not in usadas: f_.unlink()
+print(f"Fotos extra: {sum(map(len, fotos_extra.values()))} en {len(fotos_extra)} productos; descartados {len(logos)} logos")
+
 # Filtros del proveedor (estilo, color, textura, tránsito...), leídos por scraper/filtros.js
 filtros_f = BASE / 'filtros.json'
 filtros = json.load(open(filtros_f))['productos'] if filtros_f.exists() else {}
@@ -41,6 +100,7 @@ salida = []
 for p in datos['productos']:
     r = {k: p.get(k) for k in campos}
     if filtros.get(p['codigo']): r['filtros'] = filtros[p['codigo']]
+    if fotos_extra.get(p['codigo']): r['fotos_extra'] = fotos_extra[p['codigo']]
     r['foto'] = f"fotos/{p['codigo']}.jpg"
     salida.append(r)
 json.dump({'fecha': datos['fecha'], 'productos': salida}, open(SITIO / 'productos.json', 'w'), ensure_ascii=False, separators=(',', ':'))

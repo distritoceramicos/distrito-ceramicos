@@ -137,6 +137,13 @@ select{min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius
 .card{background:var(--card);border-radius:14px;border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
 .ph{aspect-ratio:1;background:#fff;border-bottom:6px solid #fff;outline:1px solid var(--line);display:grid;place-items:center;padding:10px;position:relative}
 .ph img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+/* varias fotos por producto: flechas, puntitos y zoom */
+.ph.multi img,.ph.zoom img{cursor:zoom-in}
+.ph .fnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(27,42,65,.78);color:#faf9f4;display:grid;place-items:center;cursor:pointer;padding:0}
+.ph .fprev{left:6px}.ph .fnext{right:6px}
+.ph .dots{position:absolute;left:0;right:0;bottom:-2px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.ph .dots i{width:7px;height:7px;border-radius:50%;background:#d9d2c3}.ph .dots i.on{background:var(--terra)}
+@media(hover:hover){.ph .fnav{opacity:0;transition:opacity .2s}.card:hover .fnav,.ph .fnav:focus-visible{opacity:1}}
 .spr{display:block;width:100%;aspect-ratio:1;background-repeat:no-repeat}
 .ambbtn{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;background:rgba(27,42,65,.88);color:#faf9f4;font:600 13px/1 system-ui,sans-serif;padding:7px 11px;cursor:pointer}
 .ambbtn img{width:30px;height:22px;object-fit:cover;border-radius:4px}
@@ -144,7 +151,7 @@ select{min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius
 #galeria{border:0;padding:0;background:transparent;max-width:min(1100px,96vw);width:96vw;color:#faf9f4}
 #galeria::backdrop{background:rgba(10,14,22,.9)}
 #galeria .gimg{position:relative;display:grid;place-items:center}
-#galeria .gimg img{max-width:100%;max-height:78vh;border-radius:10px;display:block}
+#galeria .gimg img{max-width:100%;max-height:78vh;border-radius:10px;display:block;background:#fff}
 #galeria .gnav{position:absolute;top:50%;transform:translateY(-50%);border:0;width:44px;height:44px;border-radius:50%;background:rgba(250,249,244,.9);color:#1b2a41;font-size:26px;cursor:pointer}
 #galeria .gprev{left:6px} #galeria .gnext{right:6px}
 #galeria .gtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
@@ -299,7 +306,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 <script src="config.js?v=VERSION"></script>
 <script>
 {
-const CFG = Object.assign({mostrarDescripcion:true, fotosFabricante:false, mostrarFiltros:true, instagram:'', mezclarCadaDia:false, whatsapp:'', margen:0, desperdicio:10, ocultarCategorias:[], habilitar:{}, habilitarPorNombre:{}, habilitarMarca:{}, fotoEncabezado:'', nombreNegocio:'Distrito Cerámicos'}, window.CONFIG || {});
+const CFG = Object.assign({mostrarDescripcion:true, fotosFabricante:false, fotosExtra:true, mostrarFiltros:true, instagram:'', mezclarCadaDia:false, whatsapp:'', margen:0, desperdicio:10, ocultarCategorias:[], habilitar:{}, habilitarPorNombre:{}, habilitarMarca:{}, fotoEncabezado:'', nombreNegocio:'Distrito Cerámicos'}, window.CONFIG || {});
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = new Intl.NumberFormat('es-AR', {style:'currency', currency:'ARS', maximumFractionDigits:2});
@@ -372,6 +379,19 @@ function tipoUso(p) {
   if (!t && !u.length) return '';
   return `<p class="tipo">${t ? `<b>${esc(t)}</b>` : ''}${u.map(x => `<span>${esc(x)}</span>`).join('')}</p>`;
 }
+// flechas y puntitos cuando el producto tiene más de una foto
+const FLE = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+function fotosNav(p) {
+  const n = p._fotos ? p._fotos.length : 0;
+  if (n < 2) return '';
+  return `<button class="fnav fprev" type="button" data-fn="-1" aria-label="Foto anterior">${FLE('M15 18l-6-6 6-6')}</button><button class="fnav fnext" type="button" data-fn="1" aria-label="Foto siguiente">${FLE('M9 18l6-6-6-6')}</button>` +
+    `<span class="dots" aria-hidden="true">${p._fotos.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</span>`;
+}
+function mostrarFoto(ph, i) {
+  const p = porCodigo[ph.dataset.ph], n = p._fotos.length; i = (i + n) % n;
+  ph.dataset.i = i; const img = ph.querySelector('img'); img.src = p._fotos[i]; img.alt = `${p.nombre} (foto ${i + 1} de ${n})`;
+  ph.querySelectorAll('.dots i').forEach((d, k) => d.classList.toggle('on', k === i));
+}
 function tarjeta(p) {
   const precio = conMargen(p.precio);
   // venta por caja con m²: grande el precio por m², chico el precio de la caja y lo que trae
@@ -381,7 +401,7 @@ function tarjeta(p) {
   const promo = p.promocion_porcentaje ? `<span class="tag">-${esc(p.promocion_porcentaje)}%</span>` : '';
   const meta = [p.marca, p.medida && p.medida !== '-' ? p.medida : '', p.calidad].filter(Boolean).map(esc).join(' · ');
   return `<article class="card">
-    <div class="ph">${promo}${foto(p, p.nombre)}${p._amb ? `<button class="ambbtn" type="button" data-amb="${esc(p.codigo)}"><img src="${esc(p._amb.fotos[0])}" alt="" loading="lazy">Ver ambientes (${p._amb.fotos.length})</button>` : ''}</div>
+    <div class="ph${p._fotos && p._fotos.length > 1 ? ' multi' : p.sprite ? '' : ' zoom'}" data-ph="${esc(p.codigo)}" data-i="0">${promo}${foto(p, p.nombre)}${fotosNav(p)}${p._amb ? `<button class="ambbtn" type="button" data-amb="${esc(p.codigo)}"><img src="${esc(p._amb.fotos[0])}" alt="" loading="lazy">Ver ambientes (${p._amb.fotos.length})</button>` : ''}</div>
     <div class="info">
       <h3>${esc(p.nombre)}</h3>
       ${tipoUso(p)}
@@ -522,6 +542,10 @@ function abrir(on) { $('#cart').classList.toggle('on', on); $('#veil').classList
 $('#grid').addEventListener('click', e => {
   const g = e.target.closest('[data-amb]');
   if (g) { verAmbientes(porCodigo[g.dataset.amb], 0); return; }
+  const fn = e.target.closest('[data-fn]');
+  if (fn) { const ph = fn.closest('.ph'); mostrarFoto(ph, +ph.dataset.i + +fn.dataset.fn); return; }
+  const z = e.target.closest('.ph.multi img, .ph.zoom img');
+  if (z) { const ph = z.closest('.ph'); verFotos(porCodigo[ph.dataset.ph], +ph.dataset.i); return; }
   const d = e.target.closest('[data-d]');
   if (d) { const inp = d.parentElement.querySelector('input'); inp.value = Math.max(1, (+inp.value || 1) + +d.dataset.d); m2deCajas(d.closest('.card')); return; }
   const a = e.target.closest('[data-add]');
@@ -577,24 +601,45 @@ $('#veil').addEventListener('click', () => abrir(false));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') abrir(false); });
 $('#more').addEventListener('click', pintarMas);
 // galería de fotos de ambientes del fabricante
-let gp = null, gi = 0;
+// la misma ventana sirve para las fotos del producto y para las de ambientes del fabricante
+let gl = [], gi = 0, gpie = null, gcard = null;
+function abrirGaleria(lista, i, titulo, pie, card) {
+  const n = lista.length; if (!n) return;
+  gl = lista; gi = (i + n) % n; gpie = pie; gcard = card || null;
+  $('#gfoto').src = gl[gi]; $('#gfoto').alt = `${titulo} (foto ${gi + 1} de ${n})`;
+  $('#gtit').textContent = titulo;
+  $('#gcap').innerHTML = pie(gi, n);
+  document.querySelectorAll('#galeria .gnav').forEach(b => b.hidden = n < 2);
+  if (gcard) mostrarFoto(gcard, gi);
+  if (!$('#galeria').open) $('#galeria').showModal();
+}
+const moverGaleria = d => abrirGaleria(gl, gi + d, $('#gtit').textContent, gpie, gcard);
+function verFotos(p, i) {
+  if (!p) return;
+  const lista = p._fotos && p._fotos.length ? p._fotos : [p.foto];
+  const card = document.querySelector(`.ph[data-ph="${CSS.escape(p.codigo)}"]`);
+  abrirGaleria(lista, i, p.nombre, (k, n) => n > 1 ? `Foto ${k + 1} de ${n}` : '', lista.length > 1 ? card : null);
+}
 function verAmbientes(p, i) {
   if (!p || !p._amb) return;
-  const n = p._amb.fotos.length; gp = p; gi = (i + n) % n;
-  $('#gfoto').src = p._amb.fotos[gi]; $('#gfoto').alt = 'Ambiente con ' + p.nombre;
-  $('#gtit').textContent = p.nombre;
-  $('#gcap').innerHTML = `Foto ${gi + 1} de ${n} · Foto del fabricante (${esc(p._amb.fabricante)}). Puede mostrar otra medida de la misma línea.`;
-  document.querySelectorAll('#galeria .gnav').forEach(b => b.hidden = n < 2);
-  if (!$('#galeria').open) $('#galeria').showModal();
+  abrirGaleria(p._amb.fotos, i, p.nombre, (k, n) => `Foto ${k + 1} de ${n} · Foto del fabricante (${esc(p._amb.fabricante)}). Puede mostrar otra medida de la misma línea.`);
 }
 $('#galeria').addEventListener('click', e => {
   const b = e.target.closest('[data-g]');
-  if (b) verAmbientes(gp, gi + +b.dataset.g);
+  if (b) moverGaleria(+b.dataset.g);
   else if (e.target.id === 'galeria' || e.target.closest('#gx')) $('#galeria').close();
 });
-document.addEventListener('keydown', e => { if (!$('#galeria').open) return; if (e.key === 'ArrowRight') verAmbientes(gp, gi + 1); if (e.key === 'ArrowLeft') verAmbientes(gp, gi - 1); });
+document.addEventListener('keydown', e => { if (!$('#galeria').open) return; if (e.key === 'ArrowRight') moverGaleria(1); if (e.key === 'ArrowLeft') moverGaleria(-1); });
 let tx = 0; $('#galeria').addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
-$('#galeria').addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) verAmbientes(gp, gi + (d < 0 ? 1 : -1)); });
+$('#galeria').addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) moverGaleria(d < 0 ? 1 : -1); });
+// deslizar el dedo sobre la foto de la tarjeta para ver las otras
+let sx = 0, sy = 0;
+$('#grid').addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+$('#grid').addEventListener('touchend', e => {
+  const ph = e.target.closest('.ph.multi'); if (!ph) return;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) mostrarFoto(ph, +ph.dataset.i + (dx < 0 ? 1 : -1));
+});
 let deb; $('#q').addEventListener('input', () => { clearTimeout(deb); deb = setTimeout(filtrar, 180); });
 $('#marca').addEventListener('change', filtrar);
 $('#orden').addEventListener('change', filtrar);
@@ -634,7 +679,7 @@ new IntersectionObserver(([e]) => document.querySelectorAll('.sticky,.wafloat').
 
 const ambientes = CFG.fotosFabricante ? fetch('ambientes.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({})) : Promise.resolve({});
 fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => ambientes.then(amb => {
-  d.productos.forEach(p => { if (amb[p.codigo]) p._amb = amb[p.codigo]; });
+  d.productos.forEach(p => { if (amb[p.codigo]) p._amb = amb[p.codigo]; if (CFG.fotosExtra && !p.sprite) p._fotos = [p.foto, ...(p.fotos_extra || [])]; });
   // orden al entrar: porcelanatos, cerámicos, otros pisos y revestimientos, otros por caja, y después todo lo demás
   const PRIMERAS = ['Porcelanatos', 'Cerámicos', 'Revestimientos'];
   const prio = p => { const i = PRIMERAS.findIndex(c => (p.categorias || []).includes(c)); return i >= 0 ? i : p.unidad_venta === 'CAJA' ? 3 : 4; };
