@@ -90,6 +90,8 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 ### Más adelante
 - [x] **distritoceramicos.ar** (vence 03/07/2027 en nic.ar): en Cloudflare, redirige al .com.ar (ver sección al final).
 - [x] **distritoceramicos.com**: comprado en Cloudflare (se renueva solo), redirige al .com.ar (ver sección al final).
+- [ ] **Vista previa de WhatsApp con la foto del producto**: hoy, al mandar un enlace de producto (?p=código), el cuadrito de WhatsApp muestra la imagen general de Distrito Cerámicos. Para que muestre la foto y el nombre del producto hay que generar una página chica por producto (p/<código>.html con su imagen y título) que lleve a ?p=código. Ojo: no generar páginas de productos de categorías ocultas.
+- [ ] **"Ver en" para las marcas que quedaron pendientes** (Johnson, Mi Pileta, Rubi, Faravelli, Cordenons, TST, Siro Conte, Piú, etc.): preguntar una por una.
 - [ ] Compartir el catálogo con clientas, una vez publicado en GitHub con dirección propia.
 - [ ] Opcional: buscar fotos en mejor resolución para las marcas principales (Vite, Portobello, Alberdi, Cañuelas…).
 - [ ] Opcional: revisar `LEEME.md`, que se escribió al principio y no menciona los cambios posteriores (categorías ocultas, niveladores, foto del encabezado).
@@ -158,3 +160,5 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - Atrim: casillero "Necesito __ ML" en 88 productos por tira (largo de cada tira según el proveedor; si la medida dice menos, se usa el menor). Redondea para arriba, sin desperdicio. Se configura en MARCAS_METRO_LINEAL (scraper/preparar_sitio.py).
 - Atrim: 57 botones "Ver en Atrim" más (84 en total) y SKU de Atrim en el detalle de esos 84 (sacado de la página oficial). El SKU también sirve para buscar.
 - Atrim sin botón (no seguro): Arco 9 mm, Qfix (medida distinta), Quadra carbón 12x10, Arco PVC (en Atrim "Plus"), tira LED cálida, cuña chica, toalleros Medium/Small/IRAM, juntas, protectores de escalón, etc.
+- Ventana de producto: tocar el nombre o la foto abre el producto grande con dirección propia (?p=código), botones "Enviar por WhatsApp" y "Copiar enlace". Se cierra con la X, tocando afuera o con Atrás.
+- Los filtros (categoría, búsqueda, marca, orden, color, estilo, etc.) quedan en la dirección (ej. ?cat=Porcelanatos&color=Gris); botón "Copiar enlace de esta búsqueda".
