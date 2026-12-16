@@ -152,3 +152,9 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - Pendiente (viejo):
   y marcas sin web oficial confirmada (Alberdi, Cañuelas, Tinax, Weber, Porcelux, Ribesalbes, Cortines,
   Grespania, Incepa, Angelgres, Piú).
+
+## 16/12
+- Filtro por marca: el proveedor escribe "Roca " y "F.V. " con espacio al final; ahora se limpian (solo en lo que ve el cliente).
+- Atrim: casillero "Necesito __ ML" en 88 productos por tira (largo de cada tira según el proveedor; si la medida dice menos, se usa el menor). Redondea para arriba, sin desperdicio. Se configura en MARCAS_METRO_LINEAL (scraper/preparar_sitio.py).
+- Atrim: 57 botones "Ver en Atrim" más (84 en total) y SKU de Atrim en el detalle de esos 84 (sacado de la página oficial). El SKU también sirve para buscar.
+- Atrim sin botón (no seguro): Arco 9 mm, Qfix (medida distinta), Quadra carbón 12x10, Arco PVC (en Atrim "Plus"), tira LED cálida, cuña chica, toalleros Medium/Small/IRAM, juntas, protectores de escalón, etc.
