@@ -148,6 +148,33 @@ select{min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius
 .ambbtn{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;background:rgba(27,42,65,.88);color:#faf9f4;font:600 13px/1 system-ui,sans-serif;padding:7px 11px;cursor:pointer}
 .ambbtn img{width:30px;height:22px;object-fit:cover;border-radius:4px}
 .ambbtn:hover{background:#1b2a41}
+/* ventana de detalle de un producto (con dirección propia: ?p=código) */
+.card:not(.det) .info h3{cursor:pointer}
+.card:not(.det) .info h3:hover{color:#8a6a35}
+.card:not(.det) .ph img{cursor:pointer}
+#detalle{border:0;padding:0;border-radius:16px;width:min(1040px,96vw);max-width:96vw;max-height:94vh;background:var(--card);color:var(--ink);overflow:auto}
+#detalle::backdrop{background:rgba(10,14,22,.62)}
+#detalle .dx{position:absolute;top:10px;right:10px;z-index:5;border:0;width:40px;height:40px;border-radius:50%;background:var(--cob);color:#faf9f4;font-size:26px;line-height:1;cursor:pointer}
+.card.det{border:0;border-radius:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.card.det .ph{aspect-ratio:1;border-bottom:0;outline:0;border-right:1px solid var(--line);padding:24px}
+.card.det .info{padding:26px 28px 24px}
+.card.det .info h3{font-size:34px;padding-right:40px}
+.card.det .meta{font-size:15px}
+.card.det .desc{-webkit-line-clamp:unset;font-size:15px;line-height:1.55;cursor:auto;margin-top:10px}
+.card.det .price{font-size:28px;margin-top:14px}
+.card.det .ph .fnav{width:44px;height:44px}
+.dshare{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.dshare p{flex-basis:100%;margin:0;font-size:13px;color:var(--soft)}
+.dshare a,.dshare button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Jost,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.dshare a.wa{background:#1fa855;border-color:#1fa855;color:#fff}
+@media (max-width:760px){
+  #detalle{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}
+  .card.det{grid-template-columns:1fr}
+  .card.det .ph{border-right:0;border-bottom:1px solid var(--line);padding:14px}
+  .card.det .info{padding:16px 18px 90px}
+  .card.det .info h3{font-size:28px}
+}
+.compbus{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:500 13px Jost,system-ui,sans-serif;cursor:pointer;margin-left:10px}
 #galeria{border:0;padding:0;background:transparent;max-width:min(1100px,96vw);width:96vw;color:#faf9f4}
 #galeria::backdrop{background:rgba(10,14,22,.9)}
 #galeria .gimg{position:relative;display:grid;place-items:center}
@@ -264,7 +291,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
     </div>
     <div class="chips" id="cats" role="group" aria-label="Categorías"></div>
     <div class="activos" id="activos"></div>
-    <p class="count" id="count">Cargando productos…</p>
+    <p class="count"><span id="count">Cargando productos…</span><button class="compbus" id="compbus" type="button" hidden>🔗 Copiar enlace de esta búsqueda</button></p>
   </section>
   <div class="cuerpo" id="cuerpo">
     <aside id="filtros" aria-label="Filtros" hidden>
@@ -288,6 +315,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 <button class="arriba" id="arriba" type="button" aria-label="Volver arriba" title="Volver arriba"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <button class="filflot" id="filflot" type="button" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtros <b id="nfil2" hidden></b></button>
 <button class="cartbtn sticky" type="button" data-open>Mi pedido <b class="ncart">0</b></button>
+<dialog id="detalle" aria-label="Detalle del producto"><button class="dx" type="button" id="dx" aria-label="Cerrar">×</button><div id="detbody"></div></dialog>
 <dialog id="galeria" aria-label="Fotos de ambientes">
   <div class="gtop"><h3 id="gtit"></h3><button class="gx" type="button" id="gx" aria-label="Cerrar">×</button></div>
   <div class="gimg"><img id="gfoto" alt=""><button class="gnav gprev" type="button" data-g="-1" aria-label="Anterior">‹</button><button class="gnav gnext" type="button" data-g="1" aria-label="Siguiente">›</button></div>
@@ -409,7 +437,7 @@ function mostrarFoto(ph, i) {
   ph.dataset.i = i; const img = ph.querySelector('img'); img.src = p._fotos[i]; img.alt = `${p.nombre} (foto ${i + 1} de ${n})`;
   ph.querySelectorAll('.dots i').forEach((d, k) => d.classList.toggle('on', k === i));
 }
-function tarjeta(p) {
+function tarjeta(p, det) {
   const precio = conMargen(p.precio);
   // venta por caja con m²: grande el precio por m², chico el precio de la caja y lo que trae
   const porM2 = p.m2_por_caja && p.precio_por_m2;
@@ -419,13 +447,13 @@ function tarjeta(p) {
   const promo = p.promocion_porcentaje ? `<span class="tag">-${esc(p.promocion_porcentaje)}%</span>` : '';
   const meta = [p.marca, p.medida && p.medida !== '-' ? p.medida : '', p.calidad].filter(Boolean).map(esc).join(' · ')
     + (p.fab && p.fab.sku && CFG.skuPosicion === 'detalle' ? ` · <span class="skud">SKU ${esc(p.fab.fabricante)}: <b>${esc(p.fab.sku)}</b></span>` : '');
-  return `<article class="card">
+  return `<article class="card${det ? ' det' : ''}" data-cod="${esc(p.codigo)}">
     <div class="ph${p._fotos && p._fotos.length > 1 ? ' multi' : p.sprite ? '' : ' zoom'}" data-ph="${esc(p.codigo)}" data-i="0">${promo}${foto(p, p.nombre)}${fotosNav(p)}${p._amb ? `<button class="ambbtn" type="button" data-amb="${esc(p.codigo)}"><img src="${esc(p._amb.fotos[0])}" alt="" loading="lazy">Ver ambientes (${p._amb.fotos.length})</button>` : ''}</div>
     <div class="info">
       ${linkFab(p)}
       ${tipoUso(p)}
       <p class="meta">${meta}</p>
-      ${CFG.mostrarDescripcion && p.descripcion ? `<p class="desc" title="Tocá para ver todo" onclick="this.classList.toggle('open')">${esc(p.descripcion)}</p>` : ''}
+      ${CFG.mostrarDescripcion && p.descripcion ? (det ? `<p class="desc">${esc(p.descripcion)}</p>` : `<p class="desc" title="Tocá para ver todo" onclick="this.classList.toggle('open')">${esc(p.descripcion)}</p>`) : ''}
       <div class="price">${grande}</div>
       ${m2}
       ${porM2 ? `<div class="m2in"><label>Necesito <input type="number" min="0" step="0.1" inputmode="decimal" placeholder="0" data-cm2="${esc(p.codigo)}" data-auto="1" value="${redM2(p.m2_por_caja)}" aria-label="m² que necesitás"> m²</label><span class="m2res">= 1 ${uni(p, 1)} (${num.format(p.m2_por_caja)} m²)</span></div>`
@@ -434,6 +462,7 @@ function tarjeta(p) {
         <div class="step"><button type="button" data-d="-1" aria-label="Menos">−</button><input class="qty" type="number" min="1" value="1" inputmode="numeric" aria-label="Cantidad de ${esc(uni(p,2))}"><button type="button" data-d="1" aria-label="Más">+</button></div>
         <button class="btn" type="button" data-add="${esc(p.codigo)}">Agregar</button>
       </div>
+      ${det ? compartir(p) : ''}
     </div></article>`;
 }
 
@@ -451,6 +480,7 @@ function filtrar() {
   mostrando = 0;
   $('#grid').innerHTML = '';
   pintarMas();
+  ponerDireccion(false);
 }
 
 // filtros del costado: dentro de un grupo alcanza con uno (o), entre grupos tienen que cumplirse todos (y)
@@ -512,7 +542,7 @@ function abrirFiltros(si) {
 function pintarMas() {
   const lote = vista.slice(mostrando, mostrando + POR_PAGINA);
   mostrando += lote.length;
-  $('#grid').insertAdjacentHTML('beforeend', lote.map(tarjeta).join(''));
+  $('#grid').insertAdjacentHTML('beforeend', lote.map(p => tarjeta(p)).join(''));
   if (!vista.length) $('#grid').innerHTML = '<p class="empty">No encontramos productos con esos filtros.</p>';
   $('#count').textContent = `${vista.length.toLocaleString('es-AR')} productos${vista.length ? ` · mostrando ${mostrando}` : ''}`;
   $('#more').hidden = mostrando >= vista.length;
@@ -555,17 +585,22 @@ function mensaje(cods, total) {
 }
 
 let tt;
-function aviso(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2000); }
+function aviso(t) { const el = $('#toast'); const d = $('#detalle'); (d.open ? d : document.body).append(el); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2000); }
 function abrir(on) { $('#cart').classList.toggle('on', on); $('#veil').classList.toggle('on', on); $('#cart').setAttribute('aria-hidden', on ? 'false' : 'true'); if (on) $('#close').focus(); }
 
 // eventos
-$('#grid').addEventListener('click', e => {
+function clicTarjeta(e) {
   const g = e.target.closest('[data-amb]');
   if (g) { verAmbientes(porCodigo[g.dataset.amb], 0); return; }
   const fn = e.target.closest('[data-fn]');
   if (fn) { const ph = fn.closest('.ph'); mostrarFoto(ph, +ph.dataset.i + +fn.dataset.fn); return; }
+  // en el listado, tocar la foto o el nombre abre la ventana del producto; dentro de la ventana, la foto se agranda
+  const fuera = e.target.closest('.card:not(.det)');
+  if (fuera && (e.target.closest('.info h3') || e.target.closest('.ph img'))) { abrirDetalle(fuera.dataset.cod, true); return; }
   const z = e.target.closest('.ph.multi img, .ph.zoom img');
-  if (z) { const ph = z.closest('.ph'); verFotos(porCodigo[ph.dataset.ph], +ph.dataset.i); return; }
+  if (z) { const ph = z.closest('.ph'); verFotos(porCodigo[ph.dataset.ph], +ph.dataset.i, ph); return; }
+  const cp = e.target.closest('[data-copiar]');
+  if (cp) { copiar(cp.dataset.copiar, 'Enlace del producto copiado'); return; }
   const d = e.target.closest('[data-d]');
   if (d) { const inp = d.parentElement.querySelector('input'); inp.value = Math.max(1, (+inp.value || 1) + +d.dataset.d); m2deCajas(d.closest('.card')); return; }
   const a = e.target.closest('[data-add]');
@@ -579,7 +614,9 @@ $('#grid').addEventListener('click', e => {
     aviso(`Agregaste ${n} ${uni(porCodigo[c], n)} de ${porCodigo[c].nombre}${m2 > 0 ? ` (para ${num.format(m2)} m²)` : ml > 0 ? ` (para ${num.format(ml)} m)` : ''}`);
     inp.value = 1; m2deCajas(card);
   }
-});
+}
+$('#grid').addEventListener('click', clicTarjeta);
+$('#detbody').addEventListener('click', clicTarjeta);
 // m² en la tarjeta: calcula las cajas necesarias (con desperdicio) y las pone en la cantidad
 // cantidad de cajas en la tarjeta: muestra cuántos m² son
 function m2deCajas(card) {
@@ -591,7 +628,7 @@ function m2deCajas(card) {
   i.value = redM2(m); i.dataset.auto = '1';
   card.querySelector('.m2res').textContent = `= ${n} ${uni(p, n)} (${num.format(m)} m²)`;
 }
-$('#grid').addEventListener('input', e => {
+function entradaTarjeta(e) {
   const t = e.target;
   if (t.classList.contains('qty')) { m2deCajas(t.closest('.card')); return; }
   if (t.dataset.cml) { // metros lineales -> cuántas tiras (siempre redondea para arriba)
@@ -609,7 +646,9 @@ $('#grid').addEventListener('input', e => {
   const n = cajasPara(p, v);
   qty.value = n;
   res.textContent = `= ${n} ${uni(p, n)} (${num.format(n * p.m2_por_caja)} m², incluye ${CFG.desperdicio}% de desperdicio)`;
-});
+}
+$('#grid').addEventListener('input', entradaTarjeta);
+$('#detbody').addEventListener('input', entradaTarjeta);
 $('#items').addEventListener('click', e => {
   const d = e.target.closest('[data-cd]');
   if (d) { const c = d.dataset.c; carrito[c] = Math.max(1, carrito[c] + +d.dataset.cd); delete m2pedidos[c]; guardar(); pintarCarrito(); return; }
@@ -633,6 +672,83 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') abrir(false)
 $('#more').addEventListener('click', pintarMas);
 // galería de fotos de ambientes del fabricante
 // la misma ventana sirve para las fotos del producto y para las de ambientes del fabricante
+// ===== Dirección propia: filtros (?cat=…&color=…) y producto (?p=código) =====
+const CLAVE_F = {Uso:'uso', Estilo:'estilo', Color:'color', Textura:'textura', 'Tránsito':'transito', Medida:'medida', Tipo:'tipo', Mecanismo:'mecanismo', Material:'material'};
+let detCod = '', listo = false;
+function paramsFiltros() {
+  const u = new URLSearchParams();
+  if (cat) u.set('cat', cat);
+  const q = $('#q').value.trim(); if (q) u.set('q', q);
+  if ($('#marca').value) u.set('marca', $('#marca').value);
+  if ($('#orden').value && $('#orden').value !== 'rel') u.set('orden', $('#orden').value);
+  for (const g of GRUPOS_F) for (const v of (elegidos[g] || [])) u.append(CLAVE_F[g], v);
+  return u;
+}
+function direccion(conProducto) {
+  const u = paramsFiltros(); if (conProducto) u.set('p', conProducto);
+  const t = u.toString(); return location.pathname + (t ? '?' + t : '');
+}
+function ponerDireccion(push) {
+  if (!listo) return;
+  const url = direccion(detCod);
+  if (url !== location.pathname + location.search) history[push ? 'pushState' : 'replaceState']({ det: !!(push && detCod) }, '', url);
+  $('#compbus').hidden = !paramsFiltros().toString();
+}
+function leerDireccion() {
+  const u = new URLSearchParams(location.search);
+  const c = u.get('cat') || '';
+  cat = [...document.querySelectorAll('.chip')].some(x => x.dataset.cat === c) ? c : '';
+  document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.cat === cat ? 'true' : 'false'));
+  $('#q').value = $('#fq').value = u.get('q') || '';
+  const m = u.get('marca') || ''; $('#marca').value = [...$('#marca').options].some(o => o.value === m) ? m : '';
+  const o = u.get('orden') || 'rel'; $('#orden').value = [...$('#orden').options].some(x => x.value === o) ? o : 'rel';
+  elegidos = {};
+  for (const g of GRUPOS_F) { const vs = u.getAll(CLAVE_F[g]); if (vs.length) elegidos[g] = new Set(vs); }
+  return u.get('p') || '';
+}
+const enlaceDe = cod => location.origin + location.pathname + '?p=' + encodeURIComponent(cod);
+function compartir(p) {
+  const url = enlaceDe(p.codigo);
+  const texto = `${p.nombre}${p.medida && p.medida !== '-' ? ' ' + p.medida : ''} — ${CFG.nombreNegocio}\n${url}`;
+  return `<div class="dshare"><p>Compartir este producto</p>
+    <a class="wa" href="https://wa.me/?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    <button type="button" data-copiar="${esc(url)}">🔗 Copiar enlace</button></div>`;
+}
+function copiar(t, msj) {
+  const ok = () => aviso(msj);
+  if (navigator.clipboard && isSecureContext) navigator.clipboard.writeText(t).then(ok, () => prompt('Copiá el enlace:', t));
+  else prompt('Copiá el enlace:', t);
+}
+const tituloBase = document.title;
+let cerrandoPorAtras = false;
+function abrirDetalle(cod, push) {
+  const p = porCodigo[cod]; if (!p) return;
+  detCod = cod;
+  $('#detbody').innerHTML = tarjeta(p, true);
+  m2deCajas($('#detbody .card'));
+  const d = $('#detalle'); if (!d.open) d.showModal();
+  d.scrollTop = 0;
+  document.title = `${p.nombre} — ${CFG.nombreNegocio}`;
+  ponerDireccion(push);
+}
+$('#dx').addEventListener('click', () => $('#detalle').close());
+$('#detalle').addEventListener('click', e => { if (e.target.id === 'detalle') $('#detalle').close(); });
+$('#detalle').addEventListener('close', () => {
+  detCod = ''; document.title = tituloBase;
+  if (cerrandoPorAtras) { cerrandoPorAtras = false; return; }
+  if (history.state && history.state.det) history.back(); else ponerDireccion(false);
+});
+// botones Atrás / Adelante del navegador
+addEventListener('popstate', () => {
+  if (!listo) return;
+  const antes = paramsFiltros().toString();
+  const p = leerDireccion();
+  if (paramsFiltros().toString() !== antes) filtrar();
+  if (p && porCodigo[p]) abrirDetalle(p, false);
+  else if ($('#detalle').open) { cerrandoPorAtras = true; $('#detalle').close(); }
+});
+$('#compbus').addEventListener('click', () => copiar(location.origin + direccion(''), 'Enlace de la búsqueda copiado'));
+
 let gl = [], gi = 0, gpie = null, gcard = null;
 function abrirGaleria(lista, i, titulo, pie, card) {
   const n = lista.length; if (!n) return;
@@ -645,10 +761,10 @@ function abrirGaleria(lista, i, titulo, pie, card) {
   if (!$('#galeria').open) $('#galeria').showModal();
 }
 const moverGaleria = d => abrirGaleria(gl, gi + d, $('#gtit').textContent, gpie, gcard);
-function verFotos(p, i) {
+function verFotos(p, i, card) {
   if (!p) return;
   const lista = p._fotos && p._fotos.length ? p._fotos : [p.foto];
-  const card = document.querySelector(`.ph[data-ph="${CSS.escape(p.codigo)}"]`);
+  card = card || document.querySelector(`.ph[data-ph="${CSS.escape(p.codigo)}"]`);
   abrirGaleria(lista, i, p.nombre, (k, n) => n > 1 ? `Foto ${k + 1} de ${n}` : '', lista.length > 1 ? card : null);
 }
 function verAmbientes(p, i) {
@@ -749,7 +865,9 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
   const marcas = [...new Set(productos.map(p => p.marca).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
   $('#marca').insertAdjacentHTML('beforeend', marcas.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join(''));
   if (d.fecha) $('#pie').textContent = `Precios actualizados al ${new Date(d.fecha).toLocaleDateString('es-AR')}. Sujetos a confirmación de stock; el pedido se confirma por WhatsApp.`;
+  const pInicial = leerDireccion(); listo = true;
   filtrar(); pintarCarrito();
+  if (pInicial && porCodigo[pInicial]) abrirDetalle(pInicial, false);
 })).catch(() => { $('#count').textContent = 'No se pudo cargar productos.json. Abrí el catálogo desde un servidor web (no como archivo local).'; });
 }
 </script>
