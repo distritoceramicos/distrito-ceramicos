@@ -426,7 +426,7 @@ function tarjeta(p) {
       <div class="price">${grande}</div>
       ${m2}
       ${porM2 ? `<div class="m2in"><label>Necesito <input type="number" min="0" step="0.1" inputmode="decimal" placeholder="0" data-cm2="${esc(p.codigo)}" data-auto="1" value="${redM2(p.m2_por_caja)}" aria-label="m² que necesitás"> m²</label><span class="m2res">= 1 ${uni(p, 1)} (${num.format(p.m2_por_caja)} m²)</span></div>`
-        : p.ml ? `<div class="m2in"><label>Necesito <input type="number" min="0" step="0.1" inputmode="decimal" placeholder="0" data-cml="${esc(p.codigo)}" data-auto="1" value="${redM2(p.ml)}" aria-label="metros lineales que necesitás"> metros</label><span class="m2res">= 1 ${uni(p, 1)} (${num.format(p.ml)} m)</span></div>` : ''}
+        : p.ml ? `<div class="m2in"><label>Necesito <input type="number" min="0" step="0.1" inputmode="decimal" placeholder="0" data-cml="${esc(p.codigo)}" data-auto="1" value="${redM2(p.ml)}" aria-label="metros lineales que necesitás"> ML</label><span class="m2res">= 1 ${uni(p, 1)} (${num.format(p.ml)} m)</span></div>` : ''}
       <div class="add">
         <div class="step"><button type="button" data-d="-1" aria-label="Menos">−</button><input class="qty" type="number" min="1" value="1" inputmode="numeric" aria-label="Cantidad de ${esc(uni(p,2))}"><button type="button" data-d="1" aria-label="Más">+</button></div>
         <button class="btn" type="button" data-add="${esc(p.codigo)}">Agregar</button>
