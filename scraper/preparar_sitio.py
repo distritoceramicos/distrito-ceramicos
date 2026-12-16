@@ -1,6 +1,6 @@
 # Prepara la carpeta sitio/: copia los productos (campos necesarios) y descarga las fotos a sitio/fotos/
 # Uso: python3 scraper/preparar_sitio.py
-import json, pathlib, urllib.request, concurrent.futures as cf, io
+import json, re, pathlib, urllib.request, concurrent.futures as cf, io
 from pathlib import Path as Path_
 from PIL import Image
 
@@ -103,12 +103,35 @@ enlaces = json.load(open(enl_f))['productos'] if enl_f.exists() else {}
 # (sitio/productos.json). El productos.json de la raíz queda tal cual lo escribe el proveedor, y los precios
 # y artículos nuevos se siguen por el código del producto, así que la corrección no los afecta.
 MARCAS_CORREGIDAS = {'Embraco': 'Embramaco', 'Cerámica Albedi / Cerámica Paz': 'Cerámica Alberdi / Cerámica Paz'}
+# Venta por metro lineal: marcas cuyas varillas/zócalos el cliente pide en metros y la página calcula cuántas tiras son.
+MARCAS_METRO_LINEAL = {'Atrim'}
+def largo_tira(r):
+    """Largo en metros de cada tira, según el proveedor (unidad ML y largo por pieza). Si la medida dice un largo
+    menor (ej. 2450 mm contra 2,5 m), se usa el menor para no quedarse corto. None si no se vende por metro."""
+    if r.get('marca') not in MARCAS_METRO_LINEAL: return None
+    med = (r.get('medida') or '').upper().replace(',', '.')
+    nums = [float(x) for x in re.findall(r'\d+(?:\.\d+)?', med)]
+    del_medida = None
+    if nums and max(nums) >= 900: del_medida = max(nums) / 1000          # milímetros (2440, 2500, 1000)
+    elif re.fullmatch(r'[\d.]+X275X[\d.]+', med) and re.search(r'\b(inicio|final)\b', (r.get('nombre') or '').lower()):
+        del_medida = 2.75                                                  # molduras Epsilon Wide: 275 cm
+    prov = None
+    if (r.get('unidad_medida') or '').upper().startswith('ML'):
+        try: prov = float(r.get('cantidad_por_unidad') or 0) or None
+        except ValueError: prov = None
+    largos = [x for x in (prov, del_medida) if x]
+    if not largos: return None
+    if 'led' in (r.get('nombre') or '').lower() and 'tira' in (r.get('nombre') or '').lower(): return None  # rollo de luz, no varilla
+    return round(min(largos), 3)
+
 salida = []
 for p in datos['productos']:
     r = {k: p.get(k) for k in campos}
     # Se quitan espacios de más (el proveedor escribe "Roca " y "F.V. "), si no el filtro por marca no los encuentra.
     if r.get('marca'): r['marca'] = ' '.join(r['marca'].split())
     if r.get('marca') in MARCAS_CORREGIDAS: r['marca'] = MARCAS_CORREGIDAS[r['marca']]
+    ml = largo_tira(r)
+    if ml: r['ml'] = ml
     if filtros.get(p['codigo']): r['filtros'] = filtros[p['codigo']]
     if fotos_extra.get(p['codigo']): r['fotos_extra'] = fotos_extra[p['codigo']]
     if enlaces.get(p['codigo']): r['fab'] = enlaces[p['codigo']]
