@@ -713,7 +713,7 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
     productos.forEach(p => p._i = azar(p.codigo));
   }
   productos.sort((a, b) => prio(a) - prio(b) || a._i - b._i);
-  productos.forEach(p => { porCodigo[p.codigo] = p; p.categorias = p.categorias || [];
+  productos.forEach(p => { porCodigo[p.codigo] = p; p.categorias = p.categorias || []; p.marca = String(p.marca || '').replace(/\s+/g, ' ').trim();
     p._f = facetas(p);
     const extra = Object.values(p._f).flat();
     if ((p._f.Uso || []).includes('Patio / exterior')) extra.push('patio exterior afuera');
@@ -727,7 +727,7 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
   $('#cats').innerHTML = `<button class="chip" type="button" data-cat="" aria-pressed="true">Todo</button>` +
     cats.map(c => `<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="false">${esc(c)} (${cuenta[c]})</button>`).join('');
   const marcas = [...new Set(productos.map(p => p.marca).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
-  $('#marca').insertAdjacentHTML('beforeend', marcas.map(m => `<option>${esc(m)}</option>`).join(''));
+  $('#marca').insertAdjacentHTML('beforeend', marcas.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join(''));
   if (d.fecha) $('#pie').textContent = `Precios actualizados al ${new Date(d.fecha).toLocaleDateString('es-AR')}. Sujetos a confirmación de stock; el pedido se confirma por WhatsApp.`;
   filtrar(); pintarCarrito();
 })).catch(() => { $('#count').textContent = 'No se pudo cargar productos.json. Abrí el catálogo desde un servidor web (no como archivo local).'; });

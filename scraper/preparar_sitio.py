@@ -106,7 +106,9 @@ MARCAS_CORREGIDAS = {'Embraco': 'Embramaco', 'Cerámica Albedi / Cerámica Paz':
 salida = []
 for p in datos['productos']:
     r = {k: p.get(k) for k in campos}
-    if (r.get('marca') or '').strip() in MARCAS_CORREGIDAS: r['marca'] = MARCAS_CORREGIDAS[r['marca'].strip()]
+    # Se quitan espacios de más (el proveedor escribe "Roca " y "F.V. "), si no el filtro por marca no los encuentra.
+    if r.get('marca'): r['marca'] = ' '.join(r['marca'].split())
+    if r.get('marca') in MARCAS_CORREGIDAS: r['marca'] = MARCAS_CORREGIDAS[r['marca']]
     if filtros.get(p['codigo']): r['filtros'] = filtros[p['codigo']]
     if fotos_extra.get(p['codigo']): r['fotos_extra'] = fotos_extra[p['codigo']]
     if enlaces.get(p['codigo']): r['fab'] = enlaces[p['codigo']]
