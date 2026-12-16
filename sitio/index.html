@@ -86,6 +86,10 @@ select{min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
 .chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--cob);border-color:var(--cob);color:#fff}
+/* botón "Ver Todo": borde azul, letra en negrita y una rayita dorada que lo separa de las categorías */
+.chip[data-cat=""]{font-weight:700;padding:0 18px;border:2px solid var(--cob);color:var(--cob);margin-right:10px;position:relative}
+.chip[data-cat=""][aria-pressed=true]{color:#d8b47c}
+.chip[data-cat=""]::after{content:"";position:absolute;right:-11px;top:8px;bottom:8px;width:2px;background:var(--terra);border-radius:2px}
 .count{color:var(--soft);font-size:14px;margin:0}
 /* buscador: franja dorada, lupa y botón Buscar azul */
 .tools .row:first-child{background:var(--terra);padding:14px;border-radius:16px}
@@ -860,7 +864,7 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
   // primero porcelanatos y cerámicos, después el resto de mayor a menor cantidad
   const orden = c => { const i = PRIMERAS.indexOf(c); return i >= 0 ? i : 99; };
   const cats = Object.keys(cuenta).sort((a, b) => orden(a) - orden(b) || cuenta[b] - cuenta[a]);
-  $('#cats').innerHTML = `<button class="chip" type="button" data-cat="" aria-pressed="true">Todo</button>` +
+  $('#cats').innerHTML = `<button class="chip" type="button" data-cat="" aria-pressed="true">Ver Todo</button>` +
     cats.map(c => `<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="false">${esc(c)} (${cuenta[c]})</button>`).join('');
   const marcas = [...new Set(productos.map(p => p.marca).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
   $('#marca').insertAdjacentHTML('beforeend', marcas.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join(''));
