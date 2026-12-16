@@ -162,3 +162,4 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - Atrim sin botón (no seguro): Arco 9 mm, Qfix (medida distinta), Quadra carbón 12x10, Arco PVC (en Atrim "Plus"), tira LED cálida, cuña chica, toalleros Medium/Small/IRAM, juntas, protectores de escalón, etc.
 - Ventana de producto: tocar el nombre o la foto abre el producto grande con dirección propia (?p=código), botones "Enviar por WhatsApp" y "Copiar enlace". Se cierra con la X, tocando afuera o con Atrás.
 - Los filtros (categoría, búsqueda, marca, orden, color, estilo, etc.) quedan en la dirección (ej. ?cat=Porcelanatos&color=Gris); botón "Copiar enlace de esta búsqueda".
+- SKU Atrim revisado con fotos (proveedor vs. foto oficial): se sacaron botón y SKU a 9 donde el color no coincide seguro (20806, 20822, 19803, 19802, 00951, 01264, 18370, 20821, 02475). Quedan 75 con SKU. La dueña los está revisando.
