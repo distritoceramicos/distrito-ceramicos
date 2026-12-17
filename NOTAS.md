@@ -163,3 +163,15 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - Ventana de producto: tocar el nombre o la foto abre el producto grande con dirección propia (?p=código), botones "Enviar por WhatsApp" y "Copiar enlace". Se cierra con la X, tocando afuera o con Atrás.
 - Los filtros (categoría, búsqueda, marca, orden, color, estilo, etc.) quedan en la dirección (ej. ?cat=Porcelanatos&color=Gris); botón "Copiar enlace de esta búsqueda".
 - SKU Atrim revisado con fotos (proveedor vs. foto oficial): se sacaron botón y SKU a 9 donde el color no coincide seguro (20806, 20822, 19803, 19802, 00951, 01264, 18370, 20821, 02475). Quedan 75 con SKU. La dueña los está revisando.
+
+## 17/12 — Página de pedidos como fuente de precios y stock
+- **Botón "Ver Todo"** (opción D): dorado con iconito; elegido = azul con letra dorada.
+- **Página de pedidos** (pedidos.laplataceramicos.com, solo HTTP): usuario y clave como secretos `PEDIDOS_USUARIO` / `PEDIDOS_CLAVE` en GitHub. **Solo lectura**: abre únicamente busqueda.asp, detalleDelArticulo.asp y foto.asp (`scraper/pedidos.py`). La cuenta tiene configurado "5000 artículos por página" (lo cambió el dueño).
+- **Precios**: precio de pedidos (por unidad de venta) **+8 %** (`margen` de config.js, aplicado en la actualización diaria). En el repositorio (público) se guarda **solo el precio de venta**, nunca el costo, y no se guardan cantidades de stock (`pedidos.json`). `sitio/productos.json` trae `precio_final: true` y la página no vuelve a sumar el margen.
+- **Productos de la web que no están en pedidos**: "Consultar precio" + botón "Consultar por WhatsApp" (mensaje con nombre, medida, marca, código y enlace).
+- **Stock 0 en pedidos**: cartel "Agotado", botón apagado, no se puede agregar al carrito. Los productos solo de pedidos sin stock **también se muestran** (decisión del dueño).
+- **Solo 1ra calidad** (web y pedidos).
+- **Productos solo en pedidos** (~530): foto, descripción completa y m² por caja desde su ficha (`scraper/fichas_pedidos.py`, `fichas_pedidos.json`; cada día solo los nuevos). Categoría/marca/tipo copiados del producto más parecido de la misma marca y línea, o por palabras de la descripción (`scraper/nuevos_pedidos.py`). Se excluyen artículos de la red "Maxis" (ropa, folletos, bolsas). Pendiente: mejorar nombres con la página del fabricante, solo si es el producto exacto.
+- **Todas las categorías visibles**: `ocultarCategorias` quedó comentado en config.js (se reactiva sacando las //).
+- **Aviso diario por mail**: compara lo que ve el cliente: subas/bajas, nuevos, "se quedaron sin stock", "volvieron a tener stock", "pasan a Consultar precio". Si no puede leer pedidos, no toca nada y avisa.
+- Primera actualización completa: 17/12/2026, sin errores (2145 productos; 376 consultar; 222 agotados).
