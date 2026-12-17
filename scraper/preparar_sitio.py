@@ -173,5 +173,7 @@ if pedidos is not None and fich_f.exists():
         if not r.get('agotado'): r.pop('agotado', None)
         salida.append(r)
     print(f"Solo en pedidos: {len(nuevos)} agregados; salteados: {len(salteados)}")
-json.dump({'fecha': datos['fecha'], 'productos': salida}, open(SITIO / 'productos.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+# Con la página de pedidos, todos los precios que se publican ya son de venta (con tu margen):
+# la página y los avisos no le vuelven a sumar el margen.
+json.dump({'fecha': datos['fecha'], 'precio_final': pedidos is not None, 'productos': salida}, open(SITIO / 'productos.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print(f"{len(salida)} productos -> sitio/productos.json; fotos en sitio/fotos ({len(list(FOTOS.glob('*.jpg')))}); errores: {errores or 'ninguno'}")

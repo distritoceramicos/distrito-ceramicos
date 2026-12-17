@@ -17,7 +17,9 @@ const TELEFONO = String(CFG.whatsappAvisos || CFG.whatsapp || '').replace(/\D/g,
 const URL_CATALOGO = CFG.urlCatalogo || '';
 const MAX_POR_LISTA = 20;   // en WhatsApp; en el mail van todos
 
+// precio de venta: si el archivo ya trae precios finales (página de pedidos) no se suma el margen
 const conMargen = (v) => Math.round(v * (1 + (+CFG.margen || 0) / 100) * 100) / 100;
+const venta = (p, v) => (p._final || !v ? v : conMargen(v));
 const pesos = (v) => '$ ' + v.toLocaleString('es-AR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 
 // mismo criterio que la página para saber qué productos se ven
@@ -32,7 +34,7 @@ const visible = (p) => (p.precio > 0 || p.consultar) && (habil[p.codigo] || habi
 
 const nombre = (p) => `${p.nombre}${p.medida && p.medida !== '-' ? ' ' + p.medida : ''} (cód. ${p.codigo})`;
 const precioDe = (p) => !(p.precio > 0) ? 'consultar precio' :
-  p.m2_por_caja && p.precio_por_m2 ? `${pesos(conMargen(p.precio_por_m2))} x m²` : pesos(conMargen(p.precio));
+  p.m2_por_caja && p.precio_por_m2 ? `${pesos(venta(p, p.precio_por_m2))} x m²` : pesos(venta(p, p.precio));
 
 function lista(titulo, items, max = MAX_POR_LISTA) {
   if (!items.length) return '';
@@ -54,13 +56,14 @@ function armarMensaje(anterior, nuevo, max = MAX_POR_LISTA) {
       if (!visible(p)) ocultosCambiados++;
       else (p.agotado ? sinStock : conStock).push(`• ${nombre(p)}`);
     }
-    if (a.precio === p.precio) continue;
+    const va = venta(a, a.precio), vp = venta(p, p.precio);
+    if (va === vp) continue;
     if (!(p.precio > 0)) { visible(p) ? aConsultar.push(`• ${nombre(p)}`) : ocultosCambiados++; continue; }
     if (!(a.precio > 0)) { visible(p) ? nuevos.push(`• ${nombre(p)} — ahora con precio: ${precioDe(p)}`) : ocultosCambiados++; continue; }
     if (!visible(p)) { ocultosCambiados++; continue; }
-    const pct = a.precio ? ((p.precio - a.precio) / a.precio) * 100 : 0;
+    const pct = va ? ((vp - va) / va) * 100 : 0;
     const linea = `• ${nombre(p)}: ${precioDe(a)} → ${precioDe(p)} (${pct > 0 ? '+' : ''}${pct.toFixed(1)}%)`;
-    (p.precio > a.precio ? subas : bajas).push(linea);
+    (vp > va ? subas : bajas).push(linea);
   }
   for (const a of anterior) {
     if (actual[a.codigo]) continue;
@@ -127,7 +130,7 @@ async function enviar(texto) {
     await enviar(`*Distrito Cerámicos*\n⚠️ Hoy no se pudieron actualizar los precios: ${args[1] || 'falló la lectura del proveedor'}.\nLa página sigue con los precios de ayer. Mañana se vuelve a intentar solo.`);
     return;
   }
-  const leer = (f) => JSON.parse(fs.readFileSync(f, 'utf8')).productos;
+  const leer = (f) => { const d = JSON.parse(fs.readFileSync(f, 'utf8')); return d.productos.map((p) => ({ ...p, _final: !!d.precio_final })); };
   const mensaje = armarMensaje(leer(args[0]), leer(args[1]));
   if (!mensaje) { console.log('Sin cambios hoy: no se manda aviso.'); return; }
   guardarNota(armarMensaje(leer(args[0]), leer(args[1]), Infinity));

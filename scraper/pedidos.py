@@ -59,8 +59,18 @@ def leer_lista(p, busqueda='%'):
         pag += 1
     return articulos, pag
 
+def margen():
+    """El margen de sitio/config.js (ej. margen: 8 -> 8 %)."""
+    cfg = (pathlib.Path(__file__).resolve().parent.parent / 'sitio' / 'config.js').read_text()
+    m = re.search(r'^\s*margen:\s*([\d.]+)', cfg, re.M)
+    return float(m.group(1)) if m else 0.0
+
+def venta(costo):
+    # el repositorio es público: se guarda solo el precio de venta (el que ve el cliente), nunca tu costo
+    return round(costo * (1 + margen() / 100), 2) if costo else None
+
 if __name__ == '__main__':
-    # Guarda SOLO lo que hace falta para la página: precio por unidad de venta, si está agotado, calidad,
+    # Guarda SOLO lo que hace falta para la página: precio DE VENTA por unidad de venta, si está agotado, calidad,
     # unidad, descripción, medida y proveedor. Las cantidades de stock NO se guardan.
     salida = pathlib.Path(sys.argv[1])
     anterior = json.load(open(salida))['articulos'] if salida.exists() else {}
@@ -70,7 +80,7 @@ if __name__ == '__main__':
     if len(arts) < len(anterior) * 0.8 or not arts:
         sys.exit(f'Se leyeron muchos menos artículos que la vez anterior ({len(arts)} contra {len(anterior)}): no se actualiza.')
     # de los que no son de 1ra solo se guarda la calidad (no se venden, pero así se sabe que no hay que mostrarlos)
-    out = {k: ({'precio': a['precio'], 'agotado': not (a['cant_d'] or 0) > 0, 'calidad': a['calidad'], 'unidad': a['unidad'],
+    out = {k: ({'precio': venta(a['precio']), 'agotado': not (a['cant_d'] or 0) > 0, 'calidad': a['calidad'], 'unidad': a['unidad'],
                 'descripcion': a['descripcion'], 'medida': a['medida'], 'proveedor': a['proveedor']} if a['calidad'] == '1ra'
                else {'calidad': a['calidad']}) for k, a in sorted(arts.items())}
-    json.dump({'fecha': time.strftime('%Y-%m-%d'), 'articulos': out}, open(salida, 'w'), ensure_ascii=False, indent=0)
+    json.dump({'fecha': time.strftime('%Y-%m-%d'), 'precios': f'de venta (costo + {margen():g} %)', 'articulos': out}, open(salida, 'w'), ensure_ascii=False, indent=0)

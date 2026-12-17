@@ -12,6 +12,8 @@ window.CONFIG = {
   urlCatalogo: 'https://www.distritoceramicos.com.ar/',
 
   // Porcentaje que se suma a los precios del proveedor (0 = mismo precio). Ej: 15 suma un 15 %.
+  // Se aplica a tus precios de la página de pedidos en la actualización diaria (si lo cambiás, los precios
+  // nuevos aparecen en la próxima actualización o tocando "Run workflow" en GitHub → Actions).
   margen: 8,
 
   // Mostrar en cada producto la descripción que pone el proveedor (true = sí, false = no)
