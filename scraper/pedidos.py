@@ -29,7 +29,7 @@ class Pedidos:
             try:
                 time.sleep(1.5)
                 r = self.s.get(BASE + archivo, params=params, timeout=60)
-                r.encoding = 'latin-1'; return r.text
+                r.encoding = 'latin-1'; self.ultima = r; return r.text
             except requests.RequestException:
                 time.sleep(10 * (intento + 1))
         raise RuntimeError('La página de pedidos no responde')
@@ -45,6 +45,8 @@ def leer_lista(p, busqueda='%'):
         if os.environ.get('DEPURAR') and pag <= 3:
             print('pag', pag, 'enlaces:', sorted(set(re.findall(r'(?i)href="(busqueda\.asp\?pagina=[^"]*)"', t))),
                   'codigos:', [m for m in re.findall(r'codArt=(\d+)', t)][:5],
+                  'estado:', p.ultima.status_code, p.ultima.url.replace(BASE, ''), [h.status_code for h in p.ultima.history], len(t), 'logout' in t, 'tr:', t.lower().count('<tr'),
+                  'palabras:', [w for w in ('error', 'Microsoft', 'expir', 'sesi', 'No se encontr', 'No hay') if w.lower() in t.lower()],
                   'indicador:', re.findall(r'(?is)<th\b[^>]*>\s*([\d\s]+/[\d\s]+)\s*</th>', t)[:2])
         for tr in re.findall(r'(?is)<tr\b[^>]*>(.*?)</tr>', t):
             if 'detalleDelArticulo' not in tr: continue
