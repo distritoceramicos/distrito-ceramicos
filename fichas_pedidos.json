@@ -5254,5 +5254,50 @@
    263,
    179
   ]
+ },
+ "02577": {
+  "m2_unidad": "2,5",
+  "descripcion": "VARILLA TAPACANTO ALUMI.CR. MATE 1913",
+  "foto": "02577.jpg",
+  "foto_tam": [
+   300,
+   300
+  ]
+ },
+ "19854": {
+  "m2_unidad": "1,35",
+  "descripcion": "SAN LORENZO-PORCE.MOODS HUESO",
+  "foto": "19854.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "20101": {
+  "m2_unidad": "0,93",
+  "descripcion": "SAN LORENZO-BISOTE NEGRO",
+  "foto": "20101.jpg",
+  "foto_tam": [
+   263,
+   148
+  ]
+ },
+ "20138": {
+  "m2_unidad": "2,25",
+  "descripcion": "SAN LORENZO-FLOWER WHITE FIT",
+  "foto": "20138.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "20986": {
+  "m2_unidad": "1,8",
+  "descripcion": "SAN LORENZO-PORCE.MODUS TIZA PULIDO",
+  "foto": "20986.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
  }
 }
