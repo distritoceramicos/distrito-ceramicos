@@ -44,7 +44,8 @@ def leer_lista(p, busqueda='%'):
         nuevos = 0
         if os.environ.get('DEPURAR') and pag <= 3:
             print('pag', pag, 'enlaces:', sorted(set(re.findall(r'(?i)href="(busqueda\.asp\?pagina=[^"]*)"', t))),
-                  'codigos:', [m for m in re.findall(r'codArt=(\d+)', t)][:5])
+                  'codigos:', [m for m in re.findall(r'codArt=(\d+)', t)][:5],
+                  'indicador:', re.findall(r'(?is)<th\b[^>]*>\s*([\d\s]+/[\d\s]+)\s*</th>', t)[:2])
         for tr in re.findall(r'(?is)<tr\b[^>]*>(.*?)</tr>', t):
             if 'detalleDelArticulo' not in tr: continue
             c = [limpio(x) for x in re.findall(r'(?is)<td\b[^>]*>(.*?)</td>', tr)]
@@ -64,6 +65,9 @@ def leer_lista(p, busqueda='%'):
 
 if __name__ == '__main__':
     p = Pedidos()
+    if os.environ.get('DEPURAR'):
+        for b in ('ROCA', 'PORCE'):
+            a, n = leer_lista(p, b); print(b, '->', len(a), 'artículos en', n - 1, 'páginas')
     arts, pags = leer_lista(p)
     json.dump({'fecha': time.strftime('%Y-%m-%d'), 'paginas': pags, 'articulos': arts},
               open(sys.argv[1], 'w'), ensure_ascii=False, indent=0)
