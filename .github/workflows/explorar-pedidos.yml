@@ -17,7 +17,7 @@ jobs:
         env:
           PEDIDOS_USUARIO: ${{ secrets.PEDIDOS_USUARIO }}
           PEDIDOS_CLAVE: ${{ secrets.PEDIDOS_CLAVE }}
-        run: python scraper/fichas_pedidos.py prueba_fichas/fichas.json prueba_fichas/fotos 20974 20647 19854 12335 16288 08525 00205 00788 17686 16631
+        run: python scraper/fichas_pedidos.py prueba_fichas/fichas.json prueba_fichas/fotos @prueba_fichas/codigos.txt
       - name: Guardar en esta rama
         run: |
           git config user.name "actualizador-catalogo"
