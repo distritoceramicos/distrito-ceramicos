@@ -14,7 +14,7 @@ jobs:
         env:
           PEDIDOS_USUARIO: ${{ secrets.PEDIDOS_USUARIO }}
           PEDIDOS_CLAVE: ${{ secrets.PEDIDOS_CLAVE }}
-          PAGINAS: ""
+          PAGINAS: "BusquedaDeColecciones.asp inicioUnificado.asp ayuda.asp"
         run: python scraper/explorar_pedidos.py salida
       - name: Cifrar (solo se puede abrir con la clave privada que no está en el repo)
         run: |
