@@ -1,4 +1,4 @@
-name: Explorar pagina de pedidos (solo la portada publica)
+name: Explorar pagina de pedidos (solo mirar, resultado cifrado)
 on:
   push:
     branches: [explorar-pedidos]
@@ -8,12 +8,39 @@ jobs:
   mirar:
     runs-on: ubuntu-latest
     steps:
-      - name: Mirar la portada (sin usuario ni clave)
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: Mirar (solo lectura)
+        env:
+          PEDIDOS_USUARIO: ${{ secrets.PEDIDOS_USUARIO }}
+          PEDIDOS_CLAVE: ${{ secrets.PEDIDOS_CLAVE }}
+          PAGINAS: ""
+        run: python scraper/explorar_pedidos.py salida
+      - name: Cifrar (solo se puede abrir con la clave privada que no está en el repo)
         run: |
-          for u in http://pedidos.laplataceramicos.com/ https://pedidos.laplataceramicos.com/; do
-            echo "=== $u"
-            curl -sS -L --max-time 30 -D - -o p.html "$u" || true
-            echo "--- tamaño: $(wc -c < p.html 2>/dev/null)"
-            grep -oiE '<(form|input|button|select|a|script|title|meta|iframe)[^>]{0,300}>' p.html | head -150 || true
-            rm -f p.html
-          done
+          cat > pub.pem <<'K'
+          -----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAkCsxY1svJYcOSn6vSBtx
+          mO8Kjpgbbz6yyOa2loOorw6FUPcMGe9qosZnYkieXhcZJKibqVuO9wQQRmkcfUIM
+          l/o6u8/Ohea0BTewHEhsaMrEPpK8JTposukuJ/jU3YV2dv3pJAsjdydD0DnQYdTa
+          wKXZzJ2LU3WGYAJ2zBimHNECq2/gyWOQqDu8Ns5/34nX8WJYI/KqLk+AivNEgZ2I
+          h6xZRrRprBARFXq9IEHbwuYtZgc0sieHuGjV+jISr1YJis/JpWnX6QfJEdumuT95
+          M2QEupcuQlrkrih6uu7s32j+E3xN15ZCUOdxoG243uq+Nn0lapwGjipix4umwwzN
+          dQH6H1crjXHNzJ7pzPey9gsD5b0i72q6YTSHBCEHLpCDFE/fWXCyq6i4MLJVJS+a
+          HI6bZCq0cDliHxhVc+qNs7KgxOyvFjh3shoPgG8aHGwCi8g39GjRZZgN4u2KRmNb
+          YR3i9WcCMhINF255XDSKbBO7ONuCD4cJBIg4RDBPDSKTAgMBAAE=
+          -----END PUBLIC KEY-----
+          K
+          sed -i 's/^ *//' pub.pem
+          tar czf s.tgz salida && rm -rf salida
+          openssl rand -hex 32 > k.txt
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in s.tgz -out datos.enc -pass file:k.txt
+          openssl pkeyutl -encrypt -pubin -inkey pub.pem -pkeyopt rsa_padding_mode:oaep -in k.txt -out clave.enc
+          rm -f k.txt s.tgz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pedidos-cifrado
+          path: |
+            datos.enc
+            clave.enc
+          retention-days: 2
