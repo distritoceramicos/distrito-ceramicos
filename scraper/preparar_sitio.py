@@ -155,5 +155,23 @@ for p in datos['productos']:
     if enlaces.get(p['codigo']): r['fab'] = enlaces[p['codigo']]
     r['foto'] = f"fotos/{p['codigo']}.jpg"
     salida.append(r)
+# Productos que están solo en la página de pedidos (no en la web del proveedor): foto y m² de su ficha
+# (fichas_pedidos.json, scraper/fichas_pedidos.py) y categoría/marca copiadas del producto más parecido.
+fich_f = BASE / 'fichas_pedidos.json'
+if pedidos is not None and fich_f.exists():
+    import sys; sys.path.insert(0, str(BASE / 'scraper'))
+    from nuevos_pedidos import armar
+    nuevos, salteados = armar(pedidos, json.load(open(fich_f)), datos['productos'])
+    for r in nuevos:
+        r.pop('_parecido_a', None); r.pop('origen', None)
+        if r.get('marca') in MARCAS_CORREGIDAS: r['marca'] = MARCAS_CORREGIDAS[r['marca']]
+        ml = largo_tira(r)
+        if ml: r['ml'] = ml
+        if enlaces.get(r['codigo']): r['fab'] = enlaces[r['codigo']]
+        r['foto'] = f"fotos/{r['codigo']}.jpg"
+        r['solo_pedidos'] = True
+        if not r.get('agotado'): r.pop('agotado', None)
+        salida.append(r)
+    print(f"Solo en pedidos: {len(nuevos)} agregados; salteados: {len(salteados)}")
 json.dump({'fecha': datos['fecha'], 'productos': salida}, open(SITIO / 'productos.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print(f"{len(salida)} productos -> sitio/productos.json; fotos en sitio/fotos ({len(list(FOTOS.glob('*.jpg')))}); errores: {errores or 'ninguno'}")

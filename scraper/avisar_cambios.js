@@ -28,10 +28,10 @@ const porNombre = Object.entries(CFG.habilitarPorNombre || {}).flatMap(([cat, in
 const habilPorNombre = (p) => porNombre.some((t) => (p.nombre || '').toLowerCase().trim().startsWith(t));
 const porMarca = Object.entries(CFG.habilitarMarca || {}).map(([cat, ms]) => [cat, (ms || []).map((m) => String(m).toLowerCase().trim())]);
 const habilPorMarca = (p) => porMarca.some(([cat, ms]) => (p.categorias || []).includes(cat) && ms.includes(String(p.marca || '').toLowerCase().trim()));
-const visible = (p) => p.precio > 0 && (habil[p.codigo] || habilPorNombre(p) || habilPorMarca(p) || !(p.categorias || []).some((c) => ocultas.has(c)));
+const visible = (p) => (p.precio > 0 || p.consultar) && (habil[p.codigo] || habilPorNombre(p) || habilPorMarca(p) || !(p.categorias || []).some((c) => ocultas.has(c)));
 
 const nombre = (p) => `${p.nombre}${p.medida && p.medida !== '-' ? ' ' + p.medida : ''} (cód. ${p.codigo})`;
-const precioDe = (p) =>
+const precioDe = (p) => !(p.precio > 0) ? 'consultar precio' :
   p.m2_por_caja && p.precio_por_m2 ? `${pesos(conMargen(p.precio_por_m2))} x m²` : pesos(conMargen(p.precio));
 
 function lista(titulo, items, max = MAX_POR_LISTA) {
@@ -43,13 +43,20 @@ function lista(titulo, items, max = MAX_POR_LISTA) {
 function armarMensaje(anterior, nuevo, max = MAX_POR_LISTA) {
   const viejo = Object.fromEntries(anterior.map((p) => [p.codigo, p]));
   const actual = Object.fromEntries(nuevo.map((p) => [p.codigo, p]));
-  const subas = [], bajas = [], nuevos = [], quitados = [];
+  const subas = [], bajas = [], nuevos = [], quitados = [], sinStock = [], conStock = [], aConsultar = [];
   let ocultosCambiados = 0;
 
   for (const p of nuevo) {
     const a = viejo[p.codigo];
-    if (!a) { visible(p) ? nuevos.push(`• ${nombre(p)} — ${precioDe(p)}`) : ocultosCambiados++; continue; }
+    if (!a) { visible(p) ? nuevos.push(`• ${nombre(p)} — ${precioDe(p)}${p.agotado ? ' (agotado)' : ''}`) : ocultosCambiados++; continue; }
+    // stock de la página de pedidos
+    if (!!a.agotado !== !!p.agotado) {
+      if (!visible(p)) ocultosCambiados++;
+      else (p.agotado ? sinStock : conStock).push(`• ${nombre(p)}`);
+    }
     if (a.precio === p.precio) continue;
+    if (!(p.precio > 0)) { visible(p) ? aConsultar.push(`• ${nombre(p)}`) : ocultosCambiados++; continue; }
+    if (!(a.precio > 0)) { visible(p) ? nuevos.push(`• ${nombre(p)} — ahora con precio: ${precioDe(p)}`) : ocultosCambiados++; continue; }
     if (!visible(p)) { ocultosCambiados++; continue; }
     const pct = a.precio ? ((p.precio - a.precio) / a.precio) * 100 : 0;
     const linea = `• ${nombre(p)}: ${precioDe(a)} → ${precioDe(p)} (${pct > 0 ? '+' : ''}${pct.toFixed(1)}%)`;
@@ -60,13 +67,16 @@ function armarMensaje(anterior, nuevo, max = MAX_POR_LISTA) {
     visible(a) ? quitados.push(`• ${nombre(a)}`) : ocultosCambiados++;
   }
 
-  if (!subas.length && !bajas.length && !nuevos.length && !quitados.length) return null;
+  if (!subas.length && !bajas.length && !nuevos.length && !quitados.length && !sinStock.length && !conStock.length && !aConsultar.length) return null;
 
   const hoy = new Date().toLocaleDateString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires' });
   let m = `*Distrito Cerámicos — cambios del ${hoy}*\nYa están actualizados en la página (precios con tu ${CFG.margen || 0}%).`;
   m += lista('Subieron de precio', subas, max);
   m += lista('Bajaron de precio', bajas, max);
   m += lista('Productos nuevos', nuevos, max);
+  m += lista('Se quedaron sin stock (aparecen como Agotado)', sinStock, max);
+  m += lista('Volvieron a tener stock', conStock, max);
+  m += lista('Ya no están en la página de pedidos (ahora dicen Consultar precio)', aConsultar, max);
   m += lista('Ya no están en el proveedor', quitados, max);
   if (ocultosCambiados) m += `\n\n(Además hubo ${ocultosCambiados} cambios en categorías ocultas.)`;
   if (URL_CATALOGO) m += `\n\n${URL_CATALOGO}`;
