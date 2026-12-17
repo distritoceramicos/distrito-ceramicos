@@ -12,16 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q requests
-      - name: Leer lista de artículos (solo lectura)
+      - name: Estructura de la ficha de artículo (sin datos privados)
         env:
           PEDIDOS_USUARIO: ${{ secrets.PEDIDOS_USUARIO }}
           PEDIDOS_CLAVE: ${{ secrets.PEDIDOS_CLAVE }}
-        run: python scraper/pedidos.py /tmp/pedidos_crudo.json
-      - name: Armar archivo de prueba (precio de venta +8 %, sin costos ni cantidades)
-        run: python scraper/vista_pedidos.py /tmp/pedidos_crudo.json pedidos_vista.json && rm /tmp/pedidos_crudo.json
-      - name: Guardar archivo de prueba en esta rama
-        run: |
-          git config user.name "actualizador-catalogo"
-          git config user.email "actions@users.noreply.github.com"
-          git add pedidos_vista.json
-          git commit -m "Prueba: datos de pedidos (precio de venta)" && git push
+        run: python scraper/estructura_detalle.py 12335 00788 16288
