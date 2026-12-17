@@ -15,7 +15,11 @@ for cod in cods:
     m = re.search(r'(?is)name="cantMXUnidad"[^>]*value="([^"]*)"|value="([^"]*)"[^>]*name="cantMXUnidad"', t)
     m2 = (m.group(1) or m.group(2)) if m else None
     f = re.search(r'(?i)src="(foto\.asp\?[^"]+)"', t)
-    d = {'m2_unidad': m2, 'foto': None}
+    # descripción completa (en la lista de búsqueda viene cortada con "...")
+    cel = [limpio(c) for c in re.findall(r'(?is)<t[dh]\b[^>]*>(.*?)</t[dh]>', t)]
+    desc = next((cel[i + 1] for i, c in enumerate(cel[:-1]) if c.lower().startswith('descripci') and len(c) < 15), None)
+    if desc and desc.lower().startswith('calidad'): desc = None
+    d = {'m2_unidad': m2, 'descripcion': desc, 'foto': None}
     if f:
         r = p.s.get(BASE + html.unescape(f.group(1)), timeout=60)
         try:
