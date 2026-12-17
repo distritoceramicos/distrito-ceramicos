@@ -16,7 +16,6 @@ jobs:
         env:
           PEDIDOS_USUARIO: ${{ secrets.PEDIDOS_USUARIO }}
           PEDIDOS_CLAVE: ${{ secrets.PEDIDOS_CLAVE }}
-          DEPURAR: '1'
         run: python scraper/pedidos.py /tmp/pedidos_crudo.json
       - name: Armar archivo de prueba (precio de venta +8 %, sin costos ni cantidades)
         run: python scraper/vista_pedidos.py /tmp/pedidos_crudo.json pedidos_vista.json && rm /tmp/pedidos_crudo.json
