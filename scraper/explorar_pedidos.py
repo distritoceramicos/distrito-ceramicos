@@ -6,7 +6,7 @@ import os, sys, re, pathlib, time, urllib.parse, requests
 
 BASE = 'http://pedidos.laplataceramicos.com/'
 # Palabras que indican una acción (no solo mirar): esas páginas no se abren nunca.
-PROHIBIDO = re.compile(r'agreg|carrit|confirm|envi|borr|elimin|quit|baja|alta|modific|cambi|clave|passw|salir|logout|cerrar|grabar|guardar|pedidoN|nuevo|cancel|anul', re.I)
+PROHIBIDO = re.compile(r'agreg|carrit|confirm|envi|borr|elimin|quit|baja|alta|modific|cambi|clave|passw|salir|logout|cerrar|grabar|guardar|pedidoN|nuev|cancel|anul', re.I)
 
 def main():
     usuario, clave = os.environ.get('PEDIDOS_USUARIO'), os.environ.get('PEDIDOS_CLAVE')
