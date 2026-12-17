@@ -14,7 +14,9 @@ jobs:
         env:
           PEDIDOS_USUARIO: ${{ secrets.PEDIDOS_USUARIO }}
           PEDIDOS_CLAVE: ${{ secrets.PEDIDOS_CLAVE }}
-          PAGINAS: "BusquedaDeColecciones.asp inicioUnificado.asp ayuda.asp"
+          PAGINAS: "inicioUnificado.asp Busqueda.asp"
         run: python scraper/explorar_pedidos.py salida
       - name: Estructura de las paginas de productos (sin textos ni numeros)
-        run: python scraper/resumir_pedidos.py salida
+        run: |
+          python scraper/resumir_pedidos.py salida
+          python scraper/comparar_pedidos.py salida
