@@ -38,6 +38,9 @@ def leer_lista(p, busqueda='%'):
     while pag < 2000:
         t = p.ver('busqueda.asp', valorABuscar=busqueda, selector='articulos', pagina=pag)
         nuevos = 0
+        if os.environ.get('DEPURAR') and pag <= 3:
+            print('pag', pag, 'enlaces:', sorted(set(re.findall(r'(?i)href="(busqueda\.asp\?pagina=[^"]*)"', t))),
+                  'codigos:', [m for m in re.findall(r'codArt=(\d+)', t)][:5])
         for tr in re.findall(r'(?is)<tr\b[^>]*>(.*?)</tr>', t):
             if 'detalleDelArticulo' not in tr: continue
             c = [limpio(x) for x in re.findall(r'(?is)<td\b[^>]*>(.*?)</td>', tr)]
