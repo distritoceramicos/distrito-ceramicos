@@ -1,0 +1,19 @@
+name: Explorar pagina de pedidos (solo la portada publica)
+on:
+  push:
+    branches: [explorar-pedidos]
+permissions:
+  contents: read
+jobs:
+  mirar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mirar la portada (sin usuario ni clave)
+        run: |
+          for u in http://pedidos.laplataceramicos.com/ https://pedidos.laplataceramicos.com/; do
+            echo "=== $u"
+            curl -sS -L --max-time 30 -D - -o p.html "$u" || true
+            echo "--- tamaño: $(wc -c < p.html 2>/dev/null)"
+            grep -oiE '<(form|input|button|select|a|script|title|meta|iframe)[^>]{0,300}>' p.html | head -150 || true
+            rm -f p.html
+          done
