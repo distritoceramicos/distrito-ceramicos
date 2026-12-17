@@ -17,6 +17,3 @@ for f in sorted(pathlib.Path(sys.argv[1]).iterdir()):
     for k, n in list(vistos.items())[:200]: print(f'{n:4d}x {k}')
     ths = [tapar(' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', x)).split()))[:40] for x in re.findall(r'(?is)<th\b[^>]*>(.*?)</th>', t)]
     print('--- columnas:', ' | '.join(dict.fromkeys(ths)))
-    fm = re.search(r'(?is)<form\b.*?</form>', t)
-    if fm and 'busqueda' in f.name.lower():
-        print('--- formulario:', tapar(' '.join(re.sub(r'<(?!input|label|option|select)[^>]+>', ' ', fm.group(0)).split()))[:1500])

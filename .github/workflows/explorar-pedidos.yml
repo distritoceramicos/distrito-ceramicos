@@ -14,7 +14,7 @@ jobs:
         env:
           PEDIDOS_USUARIO: ${{ secrets.PEDIDOS_USUARIO }}
           PEDIDOS_CLAVE: ${{ secrets.PEDIDOS_CLAVE }}
-          PAGINAS: "Busqueda.asp BusquedaDeColecciones.asp?grupo=Ba%F1o"
+          PAGINAS: "busqueda.asp?valorABuscar=ROCA&selector=articulos&submit=Buscar DetalleDeLaColeccionSimple.asp?id_coleccion=973"
         run: python scraper/explorar_pedidos.py salida
       - name: Estructura de las paginas de productos (sin textos ni numeros)
         run: |
