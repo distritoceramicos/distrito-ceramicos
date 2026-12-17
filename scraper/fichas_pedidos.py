@@ -17,8 +17,9 @@ for cod in cods:
     f = re.search(r'(?i)src="(foto\.asp\?[^"]+)"', t)
     # descripción completa (en la lista de búsqueda viene cortada con "...")
     cel = [limpio(c) for c in re.findall(r'(?is)<t[dh]\b[^>]*>(.*?)</t[dh]>', t)]
-    desc = next((cel[i + 1] for i, c in enumerate(cel[:-1]) if c.lower().startswith('descripci') and len(c) < 15), None)
-    if desc and desc.lower().startswith('calidad'): desc = None
+    i = next((i for i, c in enumerate(cel) if c.lower().startswith('descripci') and len(c) < 15), None)
+    # la ficha pone los rótulos de a pares (Cód / Descripción) y después los valores: se toma el primero que no es el código
+    desc = next((c for c in cel[i + 1:i + 4] if c and not re.fullmatch(r'\d+', c) and not c.lower().startswith('calidad')), None) if i is not None else None
     d = {'m2_unidad': m2, 'descripcion': desc, 'foto': None}
     if f:
         r = p.s.get(BASE + html.unescape(f.group(1)), timeout=60)
