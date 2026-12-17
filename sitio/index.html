@@ -207,6 +207,12 @@ select{min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius
 .price small{font-size:14px;font-weight:600;color:var(--soft)}
 .sub{font-size:14px;color:var(--soft);margin:0}
 .add{display:flex;gap:8px;margin-top:10px}
+/* sin stock en la página de pedidos: cartel sobre la foto y botón apagado */
+.tag.agot{background:#8b1e1e;color:#fff;left:auto;right:10px}
+.btn.off{background:#e7e2d8;color:#6b6457;cursor:not-allowed;filter:none}
+/* productos sin precio: botón para consultar por WhatsApp */
+.price.cons{font-size:19px;color:var(--terra-ink)}
+.btn.wacons{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:#1f8f4e;color:#fff;white-space:nowrap;padding:0 10px}
 .sku{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 8px;border-radius:6px;background:var(--cob2);color:var(--soft);font-family:Jost,system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:.02em;white-space:nowrap}
 .skud b{color:var(--ink);font-weight:600}
 .m2in{margin-top:10px;font-size:14px;color:var(--soft);display:grid;gap:4px}
@@ -441,6 +447,12 @@ function mostrarFoto(ph, i) {
   ph.dataset.i = i; const img = ph.querySelector('img'); img.src = p._fotos[i]; img.alt = `${p.nombre} (foto ${i + 1} de ${n})`;
   ph.querySelectorAll('.dots i').forEach((d, k) => d.classList.toggle('on', k === i));
 }
+// mensaje de WhatsApp para consultar el precio de un producto que no tiene precio publicado
+function consultaWa(p) {
+  const med = p.medida && p.medida !== '-' ? ' ' + p.medida : '';
+  const t = `¡Hola ${CFG.nombreNegocio}! Quería consultar el precio de: ${p.nombre}${med}${p.marca ? ' (' + p.marca + ')' : ''} [cód. ${p.codigo}]\n${enlaceDe(p.codigo)}`;
+  return `https://wa.me/${String(CFG.whatsapp || '').replace(/\D/g, '')}?text=${encodeURIComponent(t)}`;
+}
 function tarjeta(p, det) {
   const precio = conMargen(p.precio);
   // venta por caja con m²: grande el precio por m², chico el precio de la caja y lo que trae
@@ -448,7 +460,8 @@ function tarjeta(p, det) {
   const grande = porM2 ? `${money.format(conMargen(p.precio_por_m2))} <small>x m²</small>` : `${money.format(precio)} <small>x ${uni(p,1)}</small>`;
   const m2 = porM2 ? `<p class="sub">${money.format(precio)} la ${uni(p,1)} · trae ${num.format(p.m2_por_caja)} m²</p>`
     : p.ml ? `<p class="sub">Cada tira mide ${num.format(p.ml)} m</p>` : '';
-  const promo = p.promocion_porcentaje ? `<span class="tag">-${esc(p.promocion_porcentaje)}%</span>` : '';
+  const promo = (p.promocion_porcentaje && !p.consultar ? `<span class="tag">-${esc(p.promocion_porcentaje)}%</span>` : '')
+    + (p.agotado ? `<span class="tag agot">Agotado</span>` : '');
   const meta = [p.marca, p.medida && p.medida !== '-' ? p.medida : '', p.calidad].filter(Boolean).map(esc).join(' · ')
     + (p.fab && p.fab.sku && CFG.skuPosicion === 'detalle' ? ` · <span class="skud">SKU ${esc(p.fab.fabricante)}: <b>${esc(p.fab.sku)}</b></span>` : '');
   return `<article class="card${det ? ' det' : ''}" data-cod="${esc(p.codigo)}">
@@ -458,14 +471,15 @@ function tarjeta(p, det) {
       ${tipoUso(p)}
       <p class="meta">${meta}</p>
       ${CFG.mostrarDescripcion && p.descripcion ? (det ? `<p class="desc">${esc(p.descripcion)}</p>` : `<p class="desc" title="Tocá para ver todo" onclick="this.classList.toggle('open')">${esc(p.descripcion)}</p>`) : ''}
-      <div class="price">${grande}</div>
-      ${m2}
-      ${porM2 ? `<div class="m2in"><label>Necesito <input type="number" min="0" step="0.1" inputmode="decimal" placeholder="0" data-cm2="${esc(p.codigo)}" data-auto="1" value="${redM2(p.m2_por_caja)}" aria-label="m² que necesitás"> m²</label><span class="m2res">= 1 ${uni(p, 1)} (${num.format(p.m2_por_caja)} m²)</span></div>`
+      ${p.consultar ? `<div class="price cons">Consultar precio</div>
+      <div class="add"><a class="btn wacons" href="${consultaWa(p)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Consultar por WhatsApp</a></div>` : `<div class="price">${grande}</div>
+      ${m2}`}
+      ${p.consultar ? '' : p.agotado ? `<div class="add"><button class="btn off" type="button" disabled>Agotado · sin stock</button></div>` : porM2 ? `<div class="m2in"><label>Necesito <input type="number" min="0" step="0.1" inputmode="decimal" placeholder="0" data-cm2="${esc(p.codigo)}" data-auto="1" value="${redM2(p.m2_por_caja)}" aria-label="m² que necesitás"> m²</label><span class="m2res">= 1 ${uni(p, 1)} (${num.format(p.m2_por_caja)} m²)</span></div>`
         : p.ml ? `<div class="m2in"><label>Necesito <input type="number" min="0" step="0.1" inputmode="decimal" placeholder="0" data-cml="${esc(p.codigo)}" data-auto="1" value="${redM2(p.ml)}" aria-label="metros lineales que necesitás"> ML</label><span class="m2res">= 1 ${uni(p, 1)} (${num.format(p.ml)} ML)</span></div>` : ''}
-      <div class="add">
+      ${p.consultar || p.agotado ? '' : `<div class="add">
         <div class="step"><button type="button" data-d="-1" aria-label="Menos">−</button><input class="qty" type="number" min="1" value="1" inputmode="numeric" aria-label="Cantidad de ${esc(uni(p,2))}"><button type="button" data-d="1" aria-label="Más">+</button></div>
         <button class="btn" type="button" data-add="${esc(p.codigo)}">Agregar</button>
-      </div>
+      </div>`}
       ${det ? compartir(p) : ''}
     </div></article>`;
 }
@@ -478,8 +492,8 @@ function filtrar() {
   vista = base.filter(p => pasa(p, null));
   pintarFiltros(base);
   const o = $('#orden').value;
-  if (o === 'pa') vista.sort((a, b) => a.precio - b.precio);
-  if (o === 'pd') vista.sort((a, b) => b.precio - a.precio);
+  if (o === 'pa') vista.sort((a, b) => (a.precio || Infinity) - (b.precio || Infinity));
+  if (o === 'pd') vista.sort((a, b) => (b.precio || -1) - (a.precio || -1));
   if (o === 'nom') vista.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
   mostrando = 0;
   $('#grid').innerHTML = '';
@@ -556,7 +570,7 @@ const redM2 = v => Math.round(v * 100) / 100;
 function cajasPara(p, m2) { return Math.max(1, Math.ceil(m2 * (1 + (+CFG.desperdicio || 0) / 100) / p.m2_por_caja - 1e-9)); }
 
 function pintarCarrito() {
-  const cods = Object.keys(carrito).filter(c => porCodigo[c] && carrito[c] > 0);
+  const cods = Object.keys(carrito).filter(c => porCodigo[c] && carrito[c] > 0 && porCodigo[c].precio > 0 && !porCodigo[c].agotado);
   let total = 0, unidades = 0;
   $('#items').innerHTML = cods.length ? cods.map(c => {
     const p = porCodigo[c], n = carrito[c], sub = conMargen(p.precio) * n;
@@ -845,7 +859,7 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
   Object.entries(CFG.habilitarMarca || {}).forEach(([cat, ms]) => { const set = (ms || []).map(m => String(m).toLowerCase().trim());
     d.productos.forEach(p => { if (!habil[p.codigo] && (p.categorias || []).includes(cat) && set.includes(String(p.marca || '').toLowerCase().trim())) habil[p.codigo] = cat; }); });
   d.productos.forEach(p => { if (habil[p.codigo]) p.categorias = [habil[p.codigo]]; });
-  productos = d.productos.filter(p => p.precio > 0 && (habil[p.codigo] || !(p.categorias || []).some(c => ocultas.has(c)))).map((p, i) => (p._i = i, p));
+  productos = d.productos.filter(p => (p.precio > 0 || p.consultar) && (habil[p.codigo] || !(p.categorias || []).some(c => ocultas.has(c)))).map((p, i) => (p._i = i, p));
   // cada día cambia el orden dentro de cada grupo (siempre primero porcelanatos): igual para todos durante el día
   if (CFG.mezclarCadaDia) {
     const dia = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });

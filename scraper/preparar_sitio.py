@@ -124,9 +124,27 @@ def largo_tira(r):
     if 'led' in (r.get('nombre') or '').lower() and 'tira' in (r.get('nombre') or '').lower(): return None  # rollo de luz, no varilla
     return round(min(largos), 3)
 
+# Página de pedidos del proveedor (scraper/pedidos.py): tus precios reales y el stock.
+# - Producto de la web que está en pedidos: precio de pedidos (por unidad de venta) y, si no hay stock, "agotado".
+# - Producto de la web que NO está en pedidos: queda a la vista con "Consultar precio" (sin precio ni carrito).
+# - Solo productos de 1ra calidad.
+ped_f = BASE / 'pedidos.json'
+pedidos = json.load(open(ped_f))['articulos'] if ped_f.exists() else None
+
 salida = []
 for p in datos['productos']:
     r = {k: p.get(k) for k in campos}
+    if pedidos is not None:
+        a = pedidos.get(p['codigo'])
+        if (a['calidad'] if a else r.get('calidad')) != '1ra': continue
+        if a and a.get('precio'):
+            r['precio'] = a['precio']
+            r['precio_por_m2'] = round(a['precio'] / r['m2_por_caja'], 2) if r.get('m2_por_caja') else None
+            r['promocion_porcentaje'] = None
+            if a.get('agotado'): r['agotado'] = True
+        else:
+            r['precio'] = r['precio_por_m2'] = r['promocion_porcentaje'] = None
+            r['consultar'] = True
     # Se quitan espacios de más (el proveedor escribe "Roca " y "F.V. "), si no el filtro por marca no los encuentra.
     if r.get('marca'): r['marca'] = ' '.join(r['marca'].split())
     if r.get('marca') in MARCAS_CORREGIDAS: r['marca'] = MARCAS_CORREGIDAS[r['marca']]
