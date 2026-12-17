@@ -36,16 +36,17 @@ window.CONFIG = {
   desperdicio: 10,
 
   // Categorías ocultas (no se borran: sacá un nombre de la lista para volver a mostrarla)
+  // (17/12/2026: se muestran TODAS las categorías. Para volver a ocultar alguna, sacale las // a su renglón)
   ocultarCategorias: [
-    'Hidromasajes',
-    'Mamparas',
-    'Campanas',
-    'Muebles de baño',
-    'Complementos de instalación',
-    'Piletas y bachas',
-    'Sanitarios',
-    'Accesorios de baño',
-    'Otros',
+    // 'Hidromasajes',
+    // 'Mamparas',
+    // 'Campanas',
+    // 'Muebles de baño',
+    // 'Complementos de instalación',
+    // 'Piletas y bachas',
+    // 'Sanitarios',
+    // 'Accesorios de baño',
+    // 'Otros',
   ],
 
   // Productos que se muestran aunque su categoría esté oculta, agrupados con el nombre que quieras.
