@@ -22,12 +22,12 @@ class Pedidos:
         self.s.get(BASE, timeout=30)
         r = self.s.post(BASE + 'Login.asp', data={'usuario': u, 'clave': c, 'submit': 'Ingresar'}, timeout=30)
         if 'logout.asp' not in r.text: sys.exit('No se pudo entrar a la página de pedidos (¿usuario o clave?)')
-    def ver(self, pagina, **params):
-        assert pagina in PERMITIDAS
+    def ver(self, archivo, **params):
+        assert archivo in PERMITIDAS
         for intento in range(4):
             try:
                 time.sleep(1.5)
-                r = self.s.get(BASE + pagina, params=params, timeout=60)
+                r = self.s.get(BASE + archivo, params=params, timeout=60)
                 r.encoding = 'latin-1'; return r.text
             except requests.RequestException:
                 time.sleep(10 * (intento + 1))
