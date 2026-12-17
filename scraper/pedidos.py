@@ -6,7 +6,7 @@ Uso: python scraper/pedidos.py salida.json"""
 import os, sys, re, json, time, html, urllib.parse, requests
 
 BASE = 'http://pedidos.laplataceramicos.com/'
-PERMITIDAS = ('busqueda.asp', 'detalleDelArticulo.asp')   # las únicas páginas que se abren
+PERMITIDAS = ('busqueda.asp', 'detalleDelArticulo.asp', 'foto.asp')   # las únicas páginas que se abren
 
 def limpio(x): return ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', x)).split())
 def numero(s):

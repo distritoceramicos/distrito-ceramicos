@@ -12,8 +12,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q requests
-      - name: Estructura de la ficha de artículo (sin datos privados)
+      - run: pip install -q pillow
+      - name: Fichas de prueba (solo m², foto y medida; sin precios ni stock)
         env:
           PEDIDOS_USUARIO: ${{ secrets.PEDIDOS_USUARIO }}
           PEDIDOS_CLAVE: ${{ secrets.PEDIDOS_CLAVE }}
-        run: python scraper/estructura_detalle.py 12335 00788 16288
+        run: python scraper/fichas_pedidos.py prueba_fichas/fichas.json prueba_fichas/fotos 20974 20647 19854 12335 16288 08525 00205 00788 17686 16631
+      - name: Guardar en esta rama
+        run: |
+          git config user.name "actualizador-catalogo"
+          git config user.email "actions@users.noreply.github.com"
+          git add prueba_fichas && git commit -m "Prueba: fichas de pedidos" && git push
