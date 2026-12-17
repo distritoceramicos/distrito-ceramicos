@@ -22,8 +22,11 @@ class Pedidos:
         self.s.get(BASE, timeout=30)
         r = self.s.post(BASE + 'Login.asp', data={'usuario': u, 'clave': c, 'submit': 'Ingresar'}, timeout=30)
         if 'logout.asp' not in r.text: sys.exit('No se pudo entrar a la página de pedidos (¿usuario o clave?)')
-    def ver(self, archivo, consulta=None, **params):
+    def ver(self, archivo, consulta=None, desde=None, **params):
         assert archivo in PERMITIDAS
+        # 'desde' = la página donde estaba el enlace (lo mismo que manda el navegador al tocar "siguiente")
+        self.s.headers.pop('Referer', None)
+        if desde: self.s.headers['Referer'] = desde
         if consulta is not None: archivo, params = archivo + '?' + consulta, None
         for intento in range(4):
             try:
@@ -40,7 +43,7 @@ def leer_lista(p, busqueda='%'):
         b = urllib.parse.quote(busqueda)
         # igual que la página: la 1ra vez se busca con el botón, después se usan sus enlaces de "siguiente"
         t = (p.ver('busqueda.asp', f'valorABuscar={b}&selector=articulos&submit=Buscar') if pag == 1 else
-             p.ver('busqueda.asp', f'pagina={pag}&valorABuscar={b}&selector=articulos'))
+             p.ver('busqueda.asp', f'pagina={pag}&valorABuscar={b}&selector=articulos', desde=p.ultima.url))
         nuevos = 0
         if os.environ.get('DEPURAR') and pag <= 3:
             print('pag', pag, 'enlaces:', sorted(set(re.findall(r'(?i)href="(busqueda\.asp\?pagina=[^"]*)"', t))),
