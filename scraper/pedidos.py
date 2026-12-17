@@ -22,8 +22,9 @@ class Pedidos:
         self.s.get(BASE, timeout=30)
         r = self.s.post(BASE + 'Login.asp', data={'usuario': u, 'clave': c, 'submit': 'Ingresar'}, timeout=30)
         if 'logout.asp' not in r.text: sys.exit('No se pudo entrar a la página de pedidos (¿usuario o clave?)')
-    def ver(self, archivo, **params):
+    def ver(self, archivo, consulta=None, **params):
         assert archivo in PERMITIDAS
+        if consulta is not None: archivo, params = archivo + '?' + consulta, None
         for intento in range(4):
             try:
                 time.sleep(1.5)
@@ -36,7 +37,10 @@ class Pedidos:
 def leer_lista(p, busqueda='%'):
     articulos, pag, vacias = {}, 1, 0
     while pag < 2000:
-        t = p.ver('busqueda.asp', valorABuscar=busqueda, selector='articulos', pagina=pag)
+        b = urllib.parse.quote(busqueda)
+        # igual que la página: la 1ra vez se busca con el botón, después se usan sus enlaces de "siguiente"
+        t = (p.ver('busqueda.asp', f'valorABuscar={b}&selector=articulos&submit=Buscar') if pag == 1 else
+             p.ver('busqueda.asp', f'pagina={pag}&valorABuscar={b}&selector=articulos'))
         nuevos = 0
         if os.environ.get('DEPURAR') and pag <= 3:
             print('pag', pag, 'enlaces:', sorted(set(re.findall(r'(?i)href="(busqueda\.asp\?pagina=[^"]*)"', t))),
