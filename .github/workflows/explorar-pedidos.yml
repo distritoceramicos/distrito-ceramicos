@@ -1,21 +1,27 @@
-name: Explorar pagina de pedidos (solo mirar, resultado cifrado)
+name: Prueba - leer pagina de pedidos (solo mirar)
 on:
   push:
     branches: [explorar-pedidos]
 permissions:
-  contents: read
+  contents: write
+concurrency: { group: pedidos-prueba }
 jobs:
-  mirar:
+  leer:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q requests
-      - name: Mirar (solo lectura)
+      - name: Leer lista de artículos (solo lectura)
         env:
           PEDIDOS_USUARIO: ${{ secrets.PEDIDOS_USUARIO }}
           PEDIDOS_CLAVE: ${{ secrets.PEDIDOS_CLAVE }}
-          PAGINAS: "busqueda.asp?valorABuscar=%25&selector=articulos&submit=Buscar busqueda.asp?valorABuscar=+&selector=articulos&submit=Buscar busqueda.asp?valorABuscar=A&selector=articulos&submit=Buscar"
-        run: python scraper/explorar_pedidos.py salida
-      - name: Estructura de las paginas de productos (sin textos ni numeros)
+        run: python scraper/pedidos.py /tmp/pedidos_crudo.json
+      - name: Armar archivo de prueba (precio de venta +8 %, sin costos ni cantidades)
+        run: python scraper/vista_pedidos.py /tmp/pedidos_crudo.json pedidos_vista.json && rm /tmp/pedidos_crudo.json
+      - name: Guardar archivo de prueba en esta rama
         run: |
-          python scraper/contar_busqueda.py salida
+          git config user.name "actualizador-catalogo"
+          git config user.email "actions@users.noreply.github.com"
+          git add pedidos_vista.json
+          git commit -m "Prueba: datos de pedidos (precio de venta)" && git push
