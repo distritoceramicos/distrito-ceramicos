@@ -1,0 +1,206 @@
+{
+"fecha": "2026-12-17",
+"margen": "8%",
+"articulos": {
+"00205": {
+"descripcion": "S.C.MESADA P/LAVADERO 120X60",
+"unidad": "PIEZA",
+"medida": "120X60",
+"calidad": "1ra",
+"proveedor": "STONE CRAFT S.R ...",
+"precio_venta": 361190.45,
+"agotado": false,
+"agotado_m": false
+},
+"00342": {
+"descripcion": "MOBILI MESA CIRCULO 70",
+"unidad": "CAJA",
+"medida": "",
+"calidad": "No asignada",
+"proveedor": "SALDOS",
+"precio_venta": 183600.22,
+"agotado": false,
+"agotado_m": false
+},
+"00366": {
+"descripcion": "VARILLA SEPARADOR QFIX CROMO MATE 2833/1 ...",
+"unidad": "PIEZA",
+"medida": "30X1000MM",
+"calidad": "1ra",
+"proveedor": "ATRIM ARGENTINA ...",
+"precio_venta": 21005.14,
+"agotado": false,
+"agotado_m": false
+},
+"00367": {
+"descripcion": "VARILLA DESNIVEL QFIX CROMO MATE 2823/1. ...",
+"unidad": "PIEZA",
+"medida": "40X1000MM",
+"calidad": "1ra",
+"proveedor": "ATRIM ARGENTINA ...",
+"precio_venta": 20992.5,
+"agotado": false,
+"agotado_m": false
+},
+"00383": {
+"descripcion": "W.PASTINA PRESTIGE.5KG.NIEVE",
+"unidad": "BOLSA",
+"medida": "5 KG",
+"calidad": "1ra",
+"proveedor": "SAINT-GOBAIN AR ...",
+"precio_venta": 28269.0,
+"agotado": false,
+"agotado_m": false
+},
+"00428": {
+"descripcion": "BIDEMATIC 12 FRIA CALIENTE STANDARD",
+"unidad": "JUEGO",
+"medida": "",
+"calidad": "1ra",
+"proveedor": "VILLAFRANCA SA",
+"precio_venta": 244557.79,
+"agotado": false,
+"agotado_m": false
+},
+"00461": {
+"descripcion": "F.V.106 GRIFERIA UNIMIX BAÑERA CR",
+"unidad": "JUEGO",
+"medida": "",
+"calidad": "1ra",
+"proveedor": "FV SA",
+"precio_venta": 304659.04,
+"agotado": false,
+"agotado_m": false
+},
+"00465": {
+"descripcion": "S.C.PILETON SIN MUEBLE 60 CM",
+"unidad": "PIEZA",
+"medida": "60X60",
+"calidad": "1ra",
+"proveedor": "STONE CRAFT S.R ...",
+"precio_venta": 179276.54,
+"agotado": false,
+"agotado_m": false
+},
+"00470": {
+"descripcion": "F.V.119.02 GRIFERIA DUCHAMATIC CR S/FLOR",
+"unidad": "JUEGO",
+"medida": "",
+"calidad": "1ra",
+"proveedor": "FV SA",
+"precio_venta": 290844.76,
+"agotado": false,
+"agotado_m": false
+},
+"00472": {
+"descripcion": "F.V.119/44 GRIFERIA DUCHAMATIC BC",
+"unidad": "JUEGO",
+"medida": "",
+"calidad": "1ra",
+"proveedor": "FV SA",
+"precio_venta": 82262.09,
+"agotado": false,
+"agotado_m": false
+},
+"00475": {
+"descripcion": "F.V.90/411.01 GRIFERIA SWING CR",
+"unidad": "JUEGO",
+"medida": "",
+"calidad": "1ra",
+"proveedor": "FV SA",
+"precio_venta": 297286.2,
+"agotado": false,
+"agotado_m": false
+},
+"00485": {
+"descripcion": "F.V.368.01 VALVULA DESCARGA S/TAPA-TEC.",
+"unidad": "JUEGO",
+"medida": "",
+"calidad": "1ra",
+"proveedor": "FV SA",
+"precio_venta": 200632.25,
+"agotado": false,
+"agotado_m": false
+},
+"00486": {
+"descripcion": "F.V.368.02 TAPA/TECLA CR",
+"unidad": "JUEGO",
+"medida": "",
+"calidad": "1ra",
+"proveedor": "FV SA",
+"precio_venta": 81729.54,
+"agotado": false,
+"agotado_m": false
+},
+"00557": {
+"descripcion": "F.V.90/411.03 GRIFERIA SWING DUO MONO.CR",
+"unidad": "JUEGO",
+"medida": "",
+"calidad": "1ra",
+"proveedor": "FV SA",
+"precio_venta": 466476.19,
+"agotado": false,
+"agotado_m": false
+},
+"00661": {
+"descripcion": "F.V.15/109 GRIFERIA ALLEGRO DUCHA CR",
+"unidad": "JUEGO",
+"medida": "",
+"calidad": "1ra",
+"proveedor": "FV SA",
+"precio_venta": 233317.04,
+"agotado": true,
+"agotado_m": true
+},
+"00662": {
+"descripcion": "F.V.15/112 GRIFERIA ALLEGRO BAÑO EXTERIO ...",
+"unidad": "PIEZA",
+"medida": "",
+"calidad": "1ra",
+"proveedor": "FV SA",
+"precio_venta": 405861.95,
+"agotado": false,
+"agotado_m": false
+},
+"00663": {
+"descripcion": "F.V.15/207 GRIFERIA ALLEGRO LAVATORIO CR",
+"unidad": "PIEZA",
+"medida": "",
+"calidad": "1ra",
+"proveedor": "FV SA",
+"precio_venta": 312727.18,
+"agotado": false,
+"agotado_m": false
+},
+"00664": {
+"descripcion": "F.V.15/295 GRIFERIA ALLEGRO BIDET CR",
+"unidad": "PIEZA",
+"medida": "",
+"calidad": "1ra",
+"proveedor": "FV SA",
+"precio_venta": 335029.18,
+"agotado": false,
+"agotado_m": false
+},
+"00666": {
+"descripcion": "F.V.15/401 GRIFERIA ALLEGRO LAVADERO CR",
+"unidad": "JUEGO",
+"medida": "",
+"calidad": "1ra",
+"proveedor": "FV SA",
+"precio_venta": 261723.1,
+"agotado": false,
+"agotado_m": false
+},
+"00667": {
+"descripcion": "F.V.15/403 GRIFERIA ALLEGRO COCINA PARED ...",
+"unidad": "JUEGO",
+"medida": "",
+"calidad": "1ra",
+"proveedor": "FV SA",
+"precio_venta": 269872.88,
+"agotado": false,
+"agotado_m": false
+}
+}
+}
