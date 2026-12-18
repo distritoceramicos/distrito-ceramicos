@@ -195,3 +195,10 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - Las publicidades/logos descartados ya no quedan guardados en `sitio/fotos/extra` (antes se guardaban aunque no se mostraran).
 - Revisión completa con lector de texto (OCR) y búsqueda del logo en las ~4.000 fotos: no queda ninguna con el nombre del proveedor.
 - Para agregar otra imagen a descartar: sumar su huella a `scraper/fotos_descartadas.json`.
+
+## 18/12 — Filtros revisados (piso / pared / patio)
+- `filtros_completados.json`: "Uso" (Piso, Pared, Exterior) por código, SOLO si lo dice la página oficial del fabricante o el proveedor. Si ninguno lo dice, no se pone nada (pedido del dueño).
+- Si fabricante y proveedor no coinciden, se juntan los dos; pero si el fabricante dice "no transitable", "no apto para piso" o es solo pared, queda solo Pared.
+- Patio / exterior: fabricante (exterior, piscina) o proveedor (descripción con exteriores/fachadas, o nombre con Exterior/Ext/Out).
+- Color/Estilo/Textura: solo para productos que no los traen, sacados del nombre cuando lo dice claro.
+- `preparar_sitio.py` lo aplica (campo `uso` en productos.json) y la página lo usa para el filtro "Uso" y la etiqueta de cada tarjeta.
