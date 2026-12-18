@@ -190,7 +190,7 @@ for r in salida:
     if mala:
         if archivo.exists(): archivo.unlink()
         ex_ = r.get('fotos_extra') or []
-        r['foto'] = ex_.pop(0) if ex_ else 'sin-foto.svg'
+        r['foto'] = ex_.pop(0) if ex_ else 'sin-foto.jpg'
         if not ex_: r.pop('fotos_extra', None)
         sin_foto += 1
 # (también las que quedaron guardadas de productos que hoy no se muestran)

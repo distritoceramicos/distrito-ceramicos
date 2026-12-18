@@ -191,7 +191,7 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 ## 18/12 — Nunca fotos con el nombre o publicidades del proveedor
 - El proveedor usa una imagen genérica roja ("Elegí y retirá en el momento" + su logo) en productos sin foto. Se colaba como foto principal.
 - Ahora `preparar_sitio.py` revisa TODAS las fotos (principales y extra) contra `scraper/fotos_descartadas.json` (comparación por parecido, no solo idéntica).
-  Si la foto principal es una de esas, se usa la primera foto extra o el dibujo `sitio/sin-foto.svg` ("Foto no disponible"), y el archivo se borra.
+  Si la foto principal es una de esas, se usa la primera foto extra o el dibujo `sitio/sin-foto.jpg` (su logo + "Foto no disponible"), y el archivo se borra.
 - Las publicidades/logos descartados ya no quedan guardados en `sitio/fotos/extra` (antes se guardaban aunque no se mostraran).
 - Revisión completa con lector de texto (OCR) y búsqueda del logo en las ~4.000 fotos: no queda ninguna con el nombre del proveedor.
 - Para agregar otra imagen a descartar: sumar su huella a `scraper/fotos_descartadas.json`.
