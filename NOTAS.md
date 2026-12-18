@@ -34,7 +34,7 @@
 - Probado en computadora, celular y modo oscuro, sin errores.
 
 ### 4. Actualización automática de precios (activa en GitHub)
-- `.github/workflows/actualizar-precios.yml`: todos los días a las 6:17 (hora Argentina) vuelve a leer el proveedor, actualiza precios y productos, y publica.
+- `.github/workflows/actualizar-precios.yml`: dos veces por día, 7:43 y 13:43 (hora Argentina, para que a las 8 y a las 14 ya esté listo), vuelve a leer el proveedor, actualiza precios y productos, y publica.
 - `scraper/validar.js`: si un día se leen menos del 80 % de los productos de la vez anterior (por ejemplo, porque el proveedor está caído), no se publica nada.
 - Está en GitHub: https://github.com/distritoceramicos/distrito-ceramicos. La página se publica en https://www.distritoceramicos.com.ar/ (antes https://distritoceramicos.github.io/distrito-ceramicos/) y cada cambio subido se publica solo en 1 o 2 minutos.
 - Primera prueba completa (12/12/2026): leyó 1615 productos sin problemas desde GitHub.
