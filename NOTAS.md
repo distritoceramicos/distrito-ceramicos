@@ -180,4 +180,4 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - "Mi pedido" pide: nombre y apellido, localidad, botones "Retiro en San Justo" / "Envío a domicilio" y comentario (todo opcional; se recuerda en el navegador del cliente, `dc_cliente`).
 - El mensaje sale como "SOLICITUD DE COTIZACIÓN" con número `DC-ddmm-XXX` (al azar; se renueva al vaciar el pedido), fecha, datos del cliente, productos numerados (código, cantidad, m², subtotal), total, "(envío no incluido)" si elige envío, comentario y enlace "Ver mi pedido".
 - "Ver mi pedido": `?pedido=códigoxcantidad-códigoxcantidad` carga esos productos en Mi pedido y lo abre.
-- Los mensajes de "Consultar precio" y del ícono de arriba quedaron como estaban.
+- También en estilo formal (18/12): "Consultar por WhatsApp" (*CONSULTA DE PRECIO*, saludo, producto, código y enlace) y el ícono de arriba ("Buenas tardes, Distrito Cerámicos. Quisiera hacerles una consulta."). El saludo (días/tardes/noches) va según la hora de Argentina al tocar el botón.

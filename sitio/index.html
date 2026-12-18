@@ -389,7 +389,7 @@ if (CFG.fotoEncabezado) { const amb = $('#amb'); amb.style.backgroundImage = `ur
 { // botón de WhatsApp del encabezado
   const n = String(CFG.whatsapp || '').replace(/\D/g, '');
   if (n) {
-    $('#wahead').href = `https://wa.me/${n}?text=${encodeURIComponent(`¡Hola ${CFG.nombreNegocio}! Quiero hacer una consulta.`)}`;
+    $('#wahead').href = waConsulta();
     // 5491123833152 -> +54 9 11 2383-3152
     const m = n.match(/^54(9)?(11|\d{3,4})(\d+)(\d{4})$/);
     const legible = m ? `+54 ${m[1] ? '9 ' : ''}${m[2]} ${m[3]}-${m[4]}` : '+' + n;
@@ -458,10 +458,22 @@ function mostrarFoto(ph, i) {
 }
 // mensaje de WhatsApp para consultar el precio de un producto que no tiene precio publicado
 function consultaWa(p) {
-  const med = p.medida && p.medida !== '-' ? ' ' + p.medida : '';
-  const t = `¡Hola ${CFG.nombreNegocio}! Quería consultar el precio de: ${p.nombre}${med}${p.marca ? ' (' + p.marca + ')' : ''} [cód. ${p.codigo}]\n${enlaceDe(p.codigo)}`;
+  const med = p.medida && p.medida !== '-' && !p.nombre.includes(p.medida) ? ' ' + p.medida : '';
+  const t = ['*CONSULTA DE PRECIO*', `${saludo()}, quisiera consultar el precio y la disponibilidad de:`, '',
+    `${p.nombre}${med}${p.marca ? ' (' + p.marca + ')' : ''}`, `Cód. ${p.codigo}`, '', `Ver producto: ${enlaceDe(p.codigo)}`].join('\n');
   return `https://wa.me/${String(CFG.whatsapp || '').replace(/\D/g, '')}?text=${encodeURIComponent(t)}`;
 }
+// saludo según la hora de Argentina
+function saludo() {
+  const h = +new Date().toLocaleString('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: 'America/Argentina/Buenos_Aires' });
+  return h >= 5 && h < 13 ? 'Buenos días' : h >= 13 && h < 20 ? 'Buenas tardes' : 'Buenas noches';
+}
+function waConsulta() { return `https://wa.me/${String(CFG.whatsapp || '').replace(/\D/g, '')}?text=${encodeURIComponent(`${saludo()}, ${CFG.nombreNegocio}. Quisiera hacerles una consulta.`)}`; }
+// al tocar, se vuelve a armar el mensaje (para que el saludo corresponda a la hora del momento)
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.wacons[data-wc], #wahead, #wafloat'); if (!a) return;
+  a.href = a.dataset.wc ? (porCodigo[a.dataset.wc] ? consultaWa(porCodigo[a.dataset.wc]) : a.href) : waConsulta();
+}, true);
 function tarjeta(p, det) {
   const precio = conMargen(p.precio);
   // venta por caja con m²: grande el precio por m², chico el precio de la caja y lo que trae
@@ -481,7 +493,7 @@ function tarjeta(p, det) {
       <p class="meta">${meta}</p>
       ${CFG.mostrarDescripcion && p.descripcion ? (det ? `<p class="desc">${esc(p.descripcion)}</p>` : `<p class="desc" title="Tocá para ver todo" onclick="this.classList.toggle('open')">${esc(p.descripcion)}</p>`) : ''}
       ${p.consultar ? `<div class="price cons">Consultar precio</div>
-      <div class="add"><a class="btn wacons" href="${consultaWa(p)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Consultar por WhatsApp</a></div>` : `<div class="price">${grande}</div>
+      <div class="add"><a class="btn wacons" data-wc="${esc(p.codigo)}" href="${consultaWa(p)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Consultar por WhatsApp</a></div>` : `<div class="price">${grande}</div>
       ${m2}`}
       ${p.consultar ? '' : p.agotado ? `<div class="add"><button class="btn off" type="button" disabled>Agotado · sin stock</button></div>` : porM2 ? `<div class="m2in"><label>Necesito <input type="number" min="0" step="0.1" inputmode="decimal" placeholder="0" data-cm2="${esc(p.codigo)}" data-auto="1" value="${redM2(p.m2_por_caja)}" aria-label="m² que necesitás"> m²</label><span class="m2res">= 1 ${uni(p, 1)} (${num.format(p.m2_por_caja)} m²)</span></div>`
         : p.ml ? `<div class="m2in"><label>Necesito <input type="number" min="0" step="0.1" inputmode="decimal" placeholder="0" data-cml="${esc(p.codigo)}" data-auto="1" value="${redM2(p.ml)}" aria-label="metros lineales que necesitás"> ML</label><span class="m2res">= 1 ${uni(p, 1)} (${num.format(p.ml)} ML)</span></div>` : ''}
