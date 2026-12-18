@@ -178,6 +178,18 @@ if pedidos is not None and fich_f.exists():
         if not r.get('agotado'): r.pop('agotado', None)
         salida.append(r)
     print(f"Solo en pedidos: {len(nuevos)} agregados; salteados: {len(salteados)}")
+# Filtros revisados (filtros_completados.json): "Uso" (piso / pared / exterior) de la página del fabricante,
+# del proveedor o del nombre; y Color/Estilo/Textura que el proveedor no trae (sacados del nombre).
+fc_f = BASE / 'filtros_completados.json'
+completados = json.load(open(fc_f))['productos'] if fc_f.exists() else {}
+for r in salida:
+    c_ = completados.get(r['codigo'])
+    if not c_: continue
+    if c_.get('Uso'): r['uso'] = c_['Uso']
+    fil = dict(r.get('filtros') or {})
+    for g in ('Color', 'Estilo', 'Textura'):
+        if c_.get(g) and not fil.get(g): fil[g] = c_[g]
+    if fil: r['filtros'] = fil
 # Fotos principales: si falta o es la foto genérica/publicidad del proveedor (con su nombre), NUNCA se publica.
 # Se usa la primera foto extra del producto, o si no tiene, el dibujo "Foto no disponible".
 sin_foto = 0

@@ -422,6 +422,14 @@ function tipoDe(p) {
 }
 function usoDe(p) {
   const d = String(p.descripcion || '').toLowerCase(), t = String(p.tipo || '').toUpperCase().trim(), u = [];
+  // datos revisados (página del fabricante, proveedor o nombre): Piso, Pared, Exterior
+  if (p.uso) {
+    const pi = p.uso.includes('Piso'), pa = p.uso.includes('Pared');
+    if (pi && pa) u.push('Piso y pared'); else if (pa) u.push('Pared'); else if (pi) u.push('Piso');
+    if (p.uso.includes('Exterior')) u.push('Exterior');
+    else if (/\binteriores?\b/.test(d)) u.push('Interior');
+    return u;
+  }
   if (t === 'PISO / PARED' || /pisos? y pared|pisos? y revestimiento|piso\/pared|piso o pared|paredes y pisos|pared y piso/.test(d)) u.push('Piso y pared');
   else if (t === 'PARED' || /pared/.test(t) || /s[oó]lo (para )?pared|para pared|uso en pared|revestimiento de pared|exclusivo (para )?pared/.test(d)) u.push('Pared');
   else if (t === 'PISO' || /para pisos?\b|s[oó]lo pisos?/.test(d)) u.push('Piso');
@@ -530,7 +538,7 @@ function facetas(p) {
   const f = {}, src = p.filtros || {};
   const u = usoDe(p), uso = [];
   if (u.includes('Piso y pared')) uso.push('Piso', 'Pared'); else if (u.includes('Piso')) uso.push('Piso'); else if (u.includes('Pared')) uso.push('Pared');
-  if (EXTERIOR.test(p.descripcion || '') || EXTERIOR.test(p.nombre || '')) uso.push('Patio / exterior');
+  if (p.uso ? p.uso.includes('Exterior') : (EXTERIOR.test(p.descripcion || '') || EXTERIOR.test(p.nombre || ''))) uso.push('Patio / exterior');
   if (u.includes('Interior') || u.includes('Interior y exterior')) uso.push('Interior');
   if (uso.length) f.Uso = uso;
   for (const g of ['Estilo', 'Color', 'Textura', 'Tránsito', 'Tipo', 'Mecanismo', 'Material']) if (src[g] && src[g].length) f[g] = src[g];
