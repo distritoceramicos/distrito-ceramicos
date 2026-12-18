@@ -3568,7 +3568,7 @@
 },
 "07955": {
 "precio": 70338.02,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "PIEZA",
 "descripcion": "ROCA LAVATORIO INDALO BLANCO 48.5X38 CM",
@@ -7739,15 +7739,6 @@
 "medida": "",
 "proveedor": "FERRUM S.A."
 },
-"17680": {
-"precio": 77723.06,
-"agotado": true,
-"calidad": "1ra",
-"unidad": "CAJA",
-"descripcion": "GRESPANIA BOREAL BEIGE",
-"medida": "31.5X100",
-"proveedor": "GRESPANIA CERAM ..."
-},
 "17684": {
 "precio": 112074.52,
 "agotado": false,
@@ -8363,15 +8354,6 @@
 "medida": "45x90",
 "proveedor": "GRESPANIA CERAM ..."
 },
-"18227": {
-"precio": 62216.21,
-"agotado": true,
-"calidad": "1ra",
-"unidad": "CAJA",
-"descripcion": "PAMESA LEPIC",
-"medida": "22.3X22.3",
-"proveedor": "PAMESA"
-},
 "18228": {
 "precio": 62216.21,
 "agotado": false,
@@ -8452,15 +8434,6 @@
 "descripcion": "F.V.B1/411.01 GRIFERIA ARIZONA MONO COCI ...",
 "medida": "",
 "proveedor": "FV SA"
-},
-"18318": {
-"precio": 66746.59,
-"agotado": true,
-"calidad": "1ra",
-"unidad": "CAJA",
-"descripcion": "PAMESA TIZIANO",
-"medida": "34X50",
-"proveedor": "PAMESA"
 },
 "18321": {
 "precio": 59237.35,
@@ -9892,7 +9865,7 @@
 },
 "18986": {
 "precio": 36017.78,
-"agotado": false,
+"agotado": true,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "CAÑUELAS IBIZA AZUL",
@@ -9982,7 +9955,7 @@
 },
 "19030": {
 "precio": 63222.88,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "VITE PORCE.NORDIKA GREIGE NATURAL",
@@ -10312,7 +10285,7 @@
 },
 "19229": {
 "precio": 54056.27,
-"agotado": false,
+"agotado": true,
 "calidad": "1ra",
 "unidad": "BOLSA",
 "descripcion": "ATRIM CLIP DE FIJACION PARA ZOCALO EPS 1 ...",
@@ -14021,15 +13994,6 @@
 "medida": "19X120",
 "proveedor": "ANGELGRES REVES ..."
 },
-"20701": {
-"precio": 50021.71,
-"agotado": true,
-"calidad": "1ra",
-"unidad": "CAJA",
-"descripcion": "ANGELGRES RIETI BROWN",
-"medida": "19X120",
-"proveedor": "ANGELGRES REVES ..."
-},
 "20702": {
 "precio": 61110.83,
 "agotado": false,
@@ -14608,15 +14572,6 @@
 "descripcion": "VARILLA GUARDA. QUADRA STONE NIQUEL 7MM ...",
 "medida": "7X2500MM",
 "proveedor": "ATRIM ARGENTINA ..."
-},
-"20826": {
-"precio": 28242.43,
-"agotado": true,
-"calidad": "1ra",
-"unidad": "CAJA",
-"descripcion": "CORTINES-BOREAL BLANCO",
-"medida": "35x60",
-"proveedor": "CERAMICA CORTIN ..."
 },
 "20828": {
 "precio": 22413.02,
@@ -16792,6 +16747,15 @@
 "descripcion": "CAÑUELAS MALAGA GRIS",
 "medida": "32X59",
 "proveedor": "CERAMICA CAÑUEL ..."
+},
+"21257": {
+"precio": 108822.53,
+"agotado": false,
+"calidad": "1ra",
+"unidad": "CAJA",
+"descripcion": "DELTA PORCE.NERO POL",
+"medida": "60X120",
+"proveedor": "DELTA"
 },
 "21258": {
 "calidad": "2da"

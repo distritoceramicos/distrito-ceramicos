@@ -5551,5 +5551,86 @@
    263,
    65
   ]
+ },
+ "01999": {
+  "m2_unidad": "1",
+  "descripcion": "ROCA LAVATORIO SENDAI 3AG BLANCO",
+  "foto": "01999.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "17907": {
+  "m2_unidad": "1",
+  "descripcion": "F.V.L2/106 EPUYEN GRIF.BAÑERA EMBUTIR MONO CR",
+  "foto": "17907.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "18189": {
+  "m2_unidad": "1",
+  "descripcion": "F.V.H4/166 CHALTEN PERCHA CR",
+  "foto": "18189.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "18331": {
+  "m2_unidad": "1",
+  "descripcion": "ROCA GRIFERIA L20 LAVATORIO ALTO",
+  "foto": "18331.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "18852": {
+  "m2_unidad": "1",
+  "descripcion": "ROCA GRIFERIA MONO L20 ALTO COCINA",
+  "foto": "18852.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "18853": {
+  "m2_unidad": "1",
+  "descripcion": "ROCA GRIFERIA MONO VICTORIA COCINA",
+  "foto": "18853.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "19212": {
+  "m2_unidad": "1",
+  "descripcion": "ROCA PLATO DUCHA NEO DAIQUIRI",
+  "foto": "19212.jpg",
+  "foto_tam": [
+   263,
+   175
+  ]
+ },
+ "20769": {
+  "m2_unidad": "1",
+  "descripcion": "F.V.L2/181.02 EPUYEN MONO LAV.APOYAR NEGRO",
+  "foto": "20769.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "21257": {
+  "m2_unidad": "2,88",
+  "descripcion": "DELTA PORCE.NERO POL",
+  "foto": "21257.jpg",
+  "foto_tam": [
+   263,
+   132
+  ]
  }
 }
