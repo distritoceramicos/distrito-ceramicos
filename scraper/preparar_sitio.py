@@ -14,6 +14,18 @@ datos = json.load(open(BASE / 'productos.json'))
 reemplazos_f = BASE / 'fotos_reemplazo.json'
 reemplazos = json.load(open(reemplazos_f)) if reemplazos_f.exists() else {}
 
+# publicidades y logos revisados a mano (se reconocen por su huella)
+DESCARTADAS = set(json.load(open(BASE / 'scraper' / 'fotos_descartadas.json'))['huellas'])
+
+def huella(im):
+    g = im.convert('L').resize((9, 8))
+    px = list(g.tobytes())
+    return ''.join('1' if px[r * 9 + c] > px[r * 9 + c + 1] else '0' for r in range(8) for c in range(8))
+
+# Se compara "parecido" (no idéntico): la misma publicidad guardada con otra calidad igual se reconoce.
+def descartada(h):
+    return any(sum(a != b for a, b in zip(h, d)) <= 4 for d in DESCARTADAS)
+
 def bajar(p):
     destino = FOTOS / f"{p['codigo']}.jpg"
     if destino.exists() and p['codigo'] not in reemplazos:
@@ -25,6 +37,7 @@ def bajar(p):
         else:
             b = (BASE / origen).read_bytes()
         im = Image.open(io.BytesIO(b)).convert('RGB')
+        if descartada(huella(im)): return None  # foto genérica/publicidad del proveedor: no se guarda
         im.save(destino, 'JPEG', quality=88)
         return None
     except Exception as e:
@@ -42,14 +55,6 @@ EXTRA.mkdir(exist_ok=True)
 extra_f = BASE / 'fotos_extra.json'
 extras = json.load(open(extra_f))['productos'] if extra_f.exists() else {}
 MIN_LADO, MAX_LADO, LOGO_MIN_PRODUCTOS = 200, 1000, 10
-# publicidades y logos revisados a mano (se reconocen por su huella)
-DESCARTADAS = set(json.load(open(BASE / 'scraper' / 'fotos_descartadas.json'))['huellas'])
-
-def huella(im):
-    g = im.convert('L').resize((9, 8))
-    px = list(g.tobytes())
-    return ''.join('1' if px[r * 9 + c] > px[r * 9 + c + 1] else '0' for r in range(8) for c in range(8))
-
 def bajar_extra(url):
     nombre = url.rstrip('/').split('/')[-1].split('?')[0].rsplit('.', 1)[0] + '.jpg'
     destino = EXTRA / nombre
@@ -78,7 +83,7 @@ for c, l in extras.items():
     for u in l:
         ruta, h = bajadas.get(u, (None, None))
         if h: prods_por_huella[h].add(c)
-logos = {h for h, cs in prods_por_huella.items() if len(cs) >= LOGO_MIN_PRODUCTOS or h in DESCARTADAS}
+logos = {h for h, cs in prods_por_huella.items() if len(cs) >= LOGO_MIN_PRODUCTOS or descartada(h)}
 fotos_extra = {}
 for c, l in extras.items():
     vistas, lista = set(), []
@@ -87,8 +92,8 @@ for c, l in extras.items():
         if ruta and h not in logos and h not in vistas:
             vistas.add(h); lista.append(ruta)
     if lista: fotos_extra[c] = lista
-# se borran las fotos extra que ya no usa ningún producto
-usadas = {Path_(r).name for r, h in bajadas.values() if r}  # (los logos se guardan para no bajarlos de nuevo cada día)
+# se borran las fotos extra que no se muestran (también logos y publicidades: no deben quedar publicadas)
+usadas = {Path_(r).name for l in fotos_extra.values() for r in l}
 for f_ in EXTRA.glob('*.jpg'):
     if f_.name not in usadas: f_.unlink()
 print(f"Fotos extra: {sum(map(len, fotos_extra.values()))} en {len(fotos_extra)} productos; descartados {len(logos)} logos")
@@ -173,6 +178,27 @@ if pedidos is not None and fich_f.exists():
         if not r.get('agotado'): r.pop('agotado', None)
         salida.append(r)
     print(f"Solo en pedidos: {len(nuevos)} agregados; salteados: {len(salteados)}")
+# Fotos principales: si falta o es la foto genérica/publicidad del proveedor (con su nombre), NUNCA se publica.
+# Se usa la primera foto extra del producto, o si no tiene, el dibujo "Foto no disponible".
+sin_foto = 0
+for r in salida:
+    archivo = SITIO / r['foto']
+    mala = True
+    if archivo.exists():
+        try: mala = descartada(huella(Image.open(archivo)))
+        except Exception: pass
+    if mala:
+        if archivo.exists(): archivo.unlink()
+        ex_ = r.get('fotos_extra') or []
+        r['foto'] = ex_.pop(0) if ex_ else 'sin-foto.svg'
+        if not ex_: r.pop('fotos_extra', None)
+        sin_foto += 1
+# (también las que quedaron guardadas de productos que hoy no se muestran)
+for f_ in FOTOS.glob('*.jpg'):
+    try:
+        if descartada(huella(Image.open(f_))): f_.unlink()
+    except Exception: pass
+print(f"Fotos genéricas del proveedor reemplazadas: {sin_foto}")
 # Con la página de pedidos, todos los precios que se publican ya son de venta (con tu margen):
 # la página y los avisos no le vuelven a sumar el margen.
 json.dump({'fecha': datos['fecha'], 'precio_final': pedidos is not None, 'productos': salida}, open(SITIO / 'productos.json', 'w'), ensure_ascii=False, separators=(',', ':'))
