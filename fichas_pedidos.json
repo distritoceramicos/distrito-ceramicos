@@ -5299,5 +5299,257 @@
    263,
    263
   ]
+ },
+ "02532": {
+  "m2_unidad": "1",
+  "descripcion": "ROCA BAÑERA GENOVA HIDRO BCA.IZQ. 150X70",
+  "foto": "02532.jpg",
+  "foto_tam": [
+   300,
+   300
+  ]
+ },
+ "02533": {
+  "m2_unidad": "1",
+  "descripcion": "ROCA BAÑERA LEVANTE HIDRO BCA.IZQ. 170X75",
+  "foto": "02533.jpg",
+  "foto_tam": [
+   300,
+   300
+  ]
+ },
+ "04527": {
+  "m2_unidad": "2,5",
+  "descripcion": "VARILLA DESNIVEL ACERO INOXI.ESM.C/BASE 2604",
+  "foto": "04527.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "10348": {
+  "m2_unidad": "0,03",
+  "descripcion": "CREGAR LADRILLO 6CM LISO",
+  "foto": "10348.jpg",
+  "foto_tam": [
+   300,
+   300
+  ]
+ },
+ "10349": {
+  "m2_unidad": "0,21",
+  "descripcion": "CREGAR TEJUELA 3CM LISO (8 UNIDADES)",
+  "foto": "10349.jpg",
+  "foto_tam": [
+   300,
+   300
+  ]
+ },
+ "13850": {
+  "m2_unidad": "1",
+  "descripcion": "CP CLAU POST COLOCACION 5 LTS",
+  "foto": "13850.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "14678": {
+  "m2_unidad": "1",
+  "descripcion": "ROCA MUEBLE DIVERTA 620 C/MESADA 2 CAJ. FRENTE VIDRIO",
+  "foto": "14678.jpg",
+  "foto_tam": [
+   263,
+   304
+  ]
+ },
+ "14715": {
+  "m2_unidad": "1",
+  "descripcion": "WEBER COL.EPOXI MAX NIEVE X 3KG.",
+  "foto": "14715.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "16965": {
+  "m2_unidad": "1",
+  "descripcion": "F.V.H3L/103 GRIFERIA URBANO LEVER BAÑERA CR",
+  "foto": "16965.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "16966": {
+  "m2_unidad": "1",
+  "descripcion": "F.V.H3L/203 GIFERIA URBANO LEVER LAVATORIO DE EMBUTIR CR",
+  "foto": "16966.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "16968": {
+  "m2_unidad": "1",
+  "descripcion": "F.V.H3L/295 GRIFERIA URBANO LEVER BIDET CR",
+  "foto": "16968.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "18225": {
+  "m2_unidad": "1,22",
+  "descripcion": "GRESPANIA PORCE.SLATE GR REC ANTIDESLIZANTE",
+  "foto": "18225.jpg",
+  "foto_tam": [
+   263,
+   131
+  ]
+ },
+ "18517": {
+  "m2_unidad": "2,5",
+  "descripcion": "VARILLA PROTECTOR ESCALON LUMIERE LED CROMO MATE 3955",
+  "foto": "18517.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "18521": {
+  "m2_unidad": "5",
+  "descripcion": "VARILLA LUMIERE TIRA LED 12V BLANCO CALIDO",
+  "foto": "18521.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "18522": {
+  "m2_unidad": "1",
+  "descripcion": "VARILLA LUMIERE FUENTE LED 220-12V 100W",
+  "foto": "18522.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "18913": {
+  "m2_unidad": "1",
+  "descripcion": "WEBER COL.EPOXI MAX NEGRA X 3KG.",
+  "foto": "18913.jpg",
+  "foto_tam": [
+   262,
+   263
+  ]
+ },
+ "18916": {
+  "m2_unidad": "1",
+  "descripcion": "WEBER COL.EPOXI MAX PERLA X 3KG.",
+  "foto": "18916.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "18918": {
+  "m2_unidad": "1",
+  "descripcion": "WEBER COL.EPOXI MAX PERLATO X 3KG.",
+  "foto": "18918.jpg",
+  "foto_tam": [
+   348,
+   297
+  ]
+ },
+ "19215": {
+  "m2_unidad": "1",
+  "descripcion": "PAMESA CASSATT",
+  "foto": "19215.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "19747": {
+  "m2_unidad": "0,17",
+  "descripcion": "PA MADAM MATT BLACK MATE.",
+  "foto": "19747.jpg",
+  "foto_tam": [
+   263,
+   75
+  ]
+ },
+ "19748": {
+  "m2_unidad": "0,17",
+  "descripcion": "PA MADAM MATT PORTLAND MATE.",
+  "foto": "19748.jpg",
+  "foto_tam": [
+   263,
+   75
+  ]
+ },
+ "19797": {
+  "m2_unidad": "1",
+  "descripcion": "ATRIM TOALLERO ELECTRICO SMART 1004",
+  "foto": "19797.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "20264": {
+  "m2_unidad": "0,64",
+  "descripcion": "PIU CALCAREO BOSTON",
+  "foto": "20264.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "20266": {
+  "m2_unidad": "0,2",
+  "descripcion": "PIU CALCAREO GUARDA TURIN",
+  "foto": "20266.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "20525": {
+  "m2_unidad": "0,72",
+  "descripcion": "DFL REVESTIMIENTO PIEDRA AZUL-GRIS",
+  "foto": "20525.jpg",
+  "foto_tam": [
+   263,
+   67
+  ]
+ },
+ "20526": {
+  "m2_unidad": "0,72",
+  "descripcion": "DFL REVESTIMIENTO PIEDRA BEIGE-VERDE",
+  "foto": "20526.jpg",
+  "foto_tam": [
+   263,
+   70
+  ]
+ },
+ "20527": {
+  "m2_unidad": "0,72",
+  "descripcion": "DFL REVESTIMIENTO PIEDRA BLANCA",
+  "foto": "20527.jpg",
+  "foto_tam": [
+   263,
+   73
+  ]
+ },
+ "20528": {
+  "m2_unidad": "0,43",
+  "descripcion": "DFL REVESTIMIENTO PIEDRA RUSTICO",
+  "foto": "20528.jpg",
+  "foto_tam": [
+   263,
+   65
+  ]
  }
 }

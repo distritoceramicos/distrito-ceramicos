@@ -1,5 +1,5 @@
 {
-"fecha": "2026-12-17",
+"fecha": "2026-12-18",
 "precios": "de venta (costo + 8 %)",
 "articulos": {
 "00205": {
@@ -16507,7 +16507,7 @@
 },
 "21209": {
 "precio": 5749.92,
-"agotado": false,
+"agotado": true,
 "calidad": "1ra",
 "unidad": "BOLSA",
 "descripcion": "TPLAST NIVELADOR ARCOS 3MM SLIM AZUL X10 ...",
