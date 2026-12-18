@@ -423,10 +423,12 @@ function tipoDe(p) {
 function usoDe(p) {
   const d = String(p.descripcion || '').toLowerCase(), t = String(p.tipo || '').toUpperCase().trim(), u = [];
   // datos revisados (página del fabricante, proveedor o nombre): Piso, Pared, Exterior
-  if (p.uso) {
-    const pi = p.uso.includes('Piso'), pa = p.uso.includes('Pared');
+  // productos solo de pedidos: su "tipo" se copió de otro producto parecido, no lo dijo el proveedor: no se usa
+  if (p.uso || p.solo_pedidos) {
+    const uso_ = p.uso || [];
+    const pi = uso_.includes('Piso'), pa = uso_.includes('Pared');
     if (pi && pa) u.push('Piso y pared'); else if (pa) u.push('Pared'); else if (pi) u.push('Piso');
-    if (p.uso.includes('Exterior')) u.push('Exterior');
+    if (uso_.includes('Exterior')) u.push('Exterior');
     else if (/\binteriores?\b/.test(d)) u.push('Interior');
     return u;
   }
@@ -538,7 +540,7 @@ function facetas(p) {
   const f = {}, src = p.filtros || {};
   const u = usoDe(p), uso = [];
   if (u.includes('Piso y pared')) uso.push('Piso', 'Pared'); else if (u.includes('Piso')) uso.push('Piso'); else if (u.includes('Pared')) uso.push('Pared');
-  if (p.uso ? p.uso.includes('Exterior') : (EXTERIOR.test(p.descripcion || '') || EXTERIOR.test(p.nombre || ''))) uso.push('Patio / exterior');
+  if (p.uso || p.solo_pedidos ? (p.uso || []).includes('Exterior') : (EXTERIOR.test(p.descripcion || '') || EXTERIOR.test(p.nombre || ''))) uso.push('Patio / exterior');
   if (u.includes('Interior') || u.includes('Interior y exterior')) uso.push('Interior');
   if (uso.length) f.Uso = uso;
   for (const g of ['Estilo', 'Color', 'Textura', 'Tránsito', 'Tipo', 'Mecanismo', 'Material']) if (src[g] && src[g].length) f[g] = src[g];

@@ -1,5 +1,5 @@
 {
- "_explicacion": "Datos de filtros revisados (18/12): \"Uso\" (Piso, Pared, Exterior) SOLO si lo dice la página oficial del fabricante o el proveedor; si ninguno lo dice, no se pone nada. Color/Estilo/Textura solo para productos que no los traen, sacados del nombre. Se puede corregir a mano.",
+ "_explicacion": "Datos de filtros revisados (18/12): \"Uso\" (Piso, Pared, Exterior) SOLO si lo dice la página oficial del fabricante o el proveedor; si ninguno lo dice, no se pone nada. Color/Estilo/Textura solo para productos que no los traen, sacados del nombre. Se puede corregir a mano. Productos que están solo en pedidos: el \"tipo\" lo copia el programa de otro producto parecido, así que NO cuenta como dato del proveedor; solo vale lo que dice su descripción de pedidos.",
  "productos": {
   "10704": {
    "Uso": [
@@ -30,11 +30,6 @@
    "uso_fuente": "datos del proveedor"
   },
   "16288": {
-   "Uso": [
-    "Pared",
-    "Piso"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Estilo": [
     "Mármol"
    ]
@@ -70,10 +65,6 @@
    ]
   },
   "17017": {
-   "Uso": [
-    "Pared"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Color": [
     "Blanco"
    ]
@@ -108,10 +99,6 @@
    "uso_fuente": "datos del proveedor"
   },
   "17680": {
-   "Uso": [
-    "Pared"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Color": [
     "Beige"
    ]
@@ -135,10 +122,6 @@
    "uso_fuente": "datos del proveedor"
   },
   "17690": {
-   "Uso": [
-    "Pared"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Color": [
     "Blanco"
    ]
@@ -197,10 +180,6 @@
    ]
   },
   "18080": {
-   "Uso": [
-    "Pared"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Color": [
     "Beige"
    ]
@@ -254,12 +233,6 @@
    "Estilo": [
     "Cemento"
    ]
-  },
-  "18416": {
-   "Uso": [
-    "Piso"
-   ],
-   "uso_fuente": "datos del proveedor"
   },
   "18430": {
    "Uso": [
@@ -315,18 +288,6 @@
     "Beige"
    ]
   },
-  "18580": {
-   "Uso": [
-    "Piso"
-   ],
-   "uso_fuente": "datos del proveedor"
-  },
-  "18594": {
-   "Uso": [
-    "Piso"
-   ],
-   "uso_fuente": "datos del proveedor"
-  },
   "18595": {
    "Uso": [
     "Piso"
@@ -341,10 +302,6 @@
    "uso_fuente": "página del fabricante"
   },
   "18600": {
-   "Uso": [
-    "Pared"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Color": [
     "Gris"
    ]
@@ -409,23 +366,11 @@
     "Gris"
    ]
   },
-  "18662": {
-   "Uso": [
-    "Piso"
-   ],
-   "uso_fuente": "datos del proveedor"
-  },
   "18672": {
    "Uso": [
     "Piso"
    ],
    "uso_fuente": "página del fabricante"
-  },
-  "18679": {
-   "Uso": [
-    "Piso"
-   ],
-   "uso_fuente": "datos del proveedor"
   },
   "18680": {
    "Uso": [
@@ -446,12 +391,6 @@
     "Piso"
    ],
    "uso_fuente": "página del fabricante"
-  },
-  "18827": {
-   "Uso": [
-    "Piso"
-   ],
-   "uso_fuente": "datos del proveedor"
   },
   "18876": {
    "Uso": [
@@ -660,19 +599,11 @@
    ]
   },
   "19181": {
-   "Uso": [
-    "Pared"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Color": [
     "Beige"
    ]
   },
   "19182": {
-   "Uso": [
-    "Pared"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Color": [
     "Gris"
    ]
@@ -695,19 +626,11 @@
    ]
   },
   "19261": {
-   "Uso": [
-    "Pared"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Color": [
     "Gris"
    ]
   },
   "19263": {
-   "Uso": [
-    "Piso"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Estilo": [
     "Piedra"
    ]
@@ -730,10 +653,6 @@
    ]
   },
   "19306": {
-   "Uso": [
-    "Pared"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Color": [
     "Blanco"
    ]
@@ -870,12 +789,6 @@
     "Pulido"
    ]
   },
-  "19526": {
-   "Uso": [
-    "Piso"
-   ],
-   "uso_fuente": "datos del proveedor"
-  },
   "19548": {
    "Textura": [
     "Pulido"
@@ -941,12 +854,6 @@
    ],
    "uso_fuente": "página del fabricante"
   },
-  "19643": {
-   "Uso": [
-    "Piso"
-   ],
-   "uso_fuente": "datos del proveedor"
-  },
   "19652": {
    "Uso": [
     "Pared",
@@ -1000,18 +907,7 @@
    ],
    "uso_fuente": "página del fabricante"
   },
-  "19716": {
-   "Uso": [
-    "Piso"
-   ],
-   "uso_fuente": "datos del proveedor"
-  },
   "19736": {
-   "Uso": [
-    "Pared",
-    "Piso"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Color": [
     "Rojo"
    ]
@@ -1042,27 +938,14 @@
    ],
    "uso_fuente": "página del fabricante"
   },
-  "19765": {
-   "Uso": [
-    "Piso"
-   ],
-   "uso_fuente": "datos del proveedor"
-  },
   "19766": {
    "Uso": [
     "Piso"
    ],
    "uso_fuente": "página del fabricante"
   },
-  "19767": {
-   "Uso": [
-    "Piso"
-   ],
-   "uso_fuente": "datos del proveedor"
-  },
   "19771": {
    "Uso": [
-    "Pared",
     "Piso"
    ],
    "uso_fuente": "página del fabricante",
@@ -1092,12 +975,6 @@
    "Textura": [
     "Pulido"
    ]
-  },
-  "19829": {
-   "Uso": [
-    "Pared"
-   ],
-   "uso_fuente": "datos del proveedor"
   },
   "19834": {
    "Uso": [
@@ -1203,13 +1080,6 @@
     "Piso"
    ],
    "uso_fuente": "página del fabricante"
-  },
-  "19976": {
-   "Uso": [
-    "Pared",
-    "Piso"
-   ],
-   "uso_fuente": "datos del proveedor"
   },
   "20004": {
    "Color": [
@@ -1381,10 +1251,6 @@
    "uso_fuente": "datos del proveedor"
   },
   "20101": {
-   "Uso": [
-    "Pared"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Color": [
     "Negro"
    ]
@@ -2088,10 +1954,6 @@
    ]
   },
   "20496": {
-   "Uso": [
-    "Pared"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Color": [
     "Gris"
    ]
@@ -2117,26 +1979,12 @@
    ],
    "uso_fuente": "datos del proveedor"
   },
-  "20502": {
-   "Uso": [
-    "Pared"
-   ],
-   "uso_fuente": "datos del proveedor"
-  },
   "20503": {
-   "Uso": [
-    "Pared"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Color": [
     "Gris"
    ]
   },
   "20504": {
-   "Uso": [
-    "Pared"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Color": [
     "Beige"
    ]
@@ -2148,10 +1996,6 @@
    "uso_fuente": "datos del proveedor"
   },
   "20506": {
-   "Uso": [
-    "Pared"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Color": [
     "Negro"
    ],
@@ -2166,19 +2010,11 @@
    "uso_fuente": "datos del proveedor"
   },
   "20508": {
-   "Uso": [
-    "Pared"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Color": [
     "Azul"
    ]
   },
   "20509": {
-   "Uso": [
-    "Pared"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Color": [
     "Negro"
    ]
@@ -2214,10 +2050,6 @@
    ]
   },
   "20514": {
-   "Uso": [
-    "Pared"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Color": [
     "Blanco"
    ],
@@ -2258,6 +2090,10 @@
    "uso_fuente": "página del fabricante"
   },
   "20525": {
+   "Uso": [
+    "Pared"
+   ],
+   "uso_fuente": "datos del proveedor",
    "Color": [
     "Gris",
     "Azul"
@@ -2267,6 +2103,10 @@
    ]
   },
   "20526": {
+   "Uso": [
+    "Pared"
+   ],
+   "uso_fuente": "datos del proveedor",
    "Color": [
     "Beige",
     "Verde"
@@ -2276,6 +2116,10 @@
    ]
   },
   "20527": {
+   "Uso": [
+    "Pared"
+   ],
+   "uso_fuente": "datos del proveedor",
    "Color": [
     "Blanco"
    ],
@@ -2284,6 +2128,10 @@
    ]
   },
   "20528": {
+   "Uso": [
+    "Pared"
+   ],
+   "uso_fuente": "datos del proveedor",
    "Estilo": [
     "Piedra"
    ]
@@ -2316,10 +2164,6 @@
    ]
   },
   "20628": {
-   "Uso": [
-    "Piso"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Estilo": [
     "Mármol"
    ]
@@ -2869,6 +2713,10 @@
    "uso_fuente": "datos del proveedor"
   },
   "20908": {
+   "Uso": [
+    "Pared"
+   ],
+   "uso_fuente": "datos del proveedor",
    "Color": [
     "Gris"
    ]
@@ -2890,12 +2738,6 @@
    "Color": [
     "Negro"
    ]
-  },
-  "20912": {
-   "Uso": [
-    "Pared"
-   ],
-   "uso_fuente": "datos del proveedor"
   },
   "20914": {
    "Uso": [
@@ -3521,10 +3363,6 @@
    "uso_fuente": "página del fabricante"
   },
   "21165": {
-   "Uso": [
-    "Piso"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Color": [
     "Gris"
    ]
@@ -3536,11 +3374,6 @@
    "uso_fuente": "página del fabricante"
   },
   "21167": {
-   "Uso": [
-    "Pared",
-    "Piso"
-   ],
-   "uso_fuente": "datos del proveedor",
    "Color": [
     "Beige"
    ]
@@ -3847,8 +3680,7 @@
   },
   "21249": {
    "Uso": [
-    "Pared",
-    "Piso"
+    "Pared"
    ],
    "uso_fuente": "página del fabricante",
    "Color": [

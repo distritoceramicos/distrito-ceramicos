@@ -202,3 +202,4 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - Patio / exterior: fabricante (exterior, piscina) o proveedor (descripción con exteriores/fachadas, o nombre con Exterior/Ext/Out).
 - Color/Estilo/Textura: solo para productos que no los traen, sacados del nombre cuando lo dice claro.
 - `preparar_sitio.py` lo aplica (campo `uso` en productos.json) y la página lo usa para el filtro "Uso" y la etiqueta de cada tarjeta.
+- Corrección (18/12): los productos que están solo en pedidos traían un "tipo" (PISO/PARED) copiado de otro producto parecido; eso NO cuenta como dato del proveedor. Ahora para ellos solo vale lo que dice su descripción de pedidos o el fabricante (ej.: Cañuelas Sardegna 18600/18080 quedaron sin dato).
