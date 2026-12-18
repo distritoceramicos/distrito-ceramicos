@@ -181,3 +181,9 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - El mensaje sale como "SOLICITUD DE COTIZACIÓN" con número `DC-ddmm-XXX` (al azar; se renueva al vaciar el pedido), fecha, datos del cliente, productos numerados (código, cantidad, m², subtotal), total, "(envío no incluido)" si elige envío, comentario y enlace "Ver mi pedido".
 - "Ver mi pedido": `?pedido=códigoxcantidad-códigoxcantidad` carga esos productos en Mi pedido y lo abre.
 - También en estilo formal (18/12): "Consultar por WhatsApp" (*CONSULTA DE PRECIO*, saludo, producto, código y enlace) y el ícono de arriba ("Buenas tardes, Distrito Cerámicos. Quisiera hacerles una consulta."). El saludo (días/tardes/noches) va según la hora de Argentina al tocar el botón.
+
+## 18/12 — "Ver en" para productos nuevos de pedidos
+- +115 enlaces (total 707): FV 27, Vite 25, Alberdi/Allpa 19, Atrim 17 (con SKU, cruzado por el número de la marca + nombre/color/medida), Cañuelas 7, Portobello 6, Cortines 6, Angelgres 5, Grespania 2, Roca 1.
+- Mismas reglas: solo página oficial y producto exacto; FV sin discontinuados; si hay dos versiones posibles o la foto no coincide, sin botón.
+- San Lorenzo y Weber ahora tienen protección anti-robots (Cloudflare): no se revisaron sus productos nuevos (no se esquiva).
+- Pendiente: marcas sin botón todavía (Ferrum 73 nuevos, Johnson, Mi Pileta, etc.), consultar una por una.
