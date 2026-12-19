@@ -1,5 +1,5 @@
 {
-"fecha": "2026-12-18",
+"fecha": "2026-12-19",
 "precios": "de venta (costo + 8 %)",
 "articulos": {
 "00205": {
@@ -1492,7 +1492,7 @@
 },
 "01999": {
 "precio": 319632.16,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "PIEZA",
 "descripcion": "ROCA LAVATORIO SENDAI 3AG BLANCO",
@@ -8527,7 +8527,7 @@
 },
 "18331": {
 "precio": 165916.3,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "JUEGO",
 "descripcion": "ROCA GRIFERIA L20 LAVATORIO ALTO",
@@ -9982,7 +9982,7 @@
 },
 "19079": {
 "precio": 110030.72,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "PIEZA",
 "descripcion": "ROCA MONACO TAPA INODORO AMORTIGUADA BCA",
@@ -10321,7 +10321,7 @@
 },
 "19261": {
 "precio": 32882.76,
-"agotado": false,
+"agotado": true,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "ALLPA CADIZ GRIS",
@@ -11755,7 +11755,7 @@
 },
 "19963": {
 "precio": 65653.85,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "VITE PORCE.LISCIO IVORY PULIDO.",
@@ -12157,7 +12157,7 @@
 },
 "20103": {
 "precio": 117506.48,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "PISO VINILICO 1150-02",
@@ -12175,7 +12175,7 @@
 },
 "20105": {
 "precio": 117506.48,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "PISO VINILICO 8837-8",
@@ -13036,7 +13036,7 @@
 },
 "20421": {
 "precio": 117506.48,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "PISO VINILICO 8A840-002",
@@ -16669,7 +16669,7 @@
 },
 "21242": {
 "precio": 75825.18,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "DELTA PORCE.OBELISCO OFF WHITE PULIDO",
