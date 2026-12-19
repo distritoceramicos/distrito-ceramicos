@@ -1,6 +1,6 @@
 """Productos que están en la página de pedidos pero NO en la web del proveedor.
 Se arman con los datos de pedidos (descripción, medida, unidad, precio, stock) y de su ficha (foto, m² por caja).
-La categoría, la marca y el tipo se copian del producto más parecido que ya está en el catálogo
+La categoría y la marca se copian del producto más parecido que ya está en el catálogo
 (misma marca y línea); si no hay ninguno parecido, se deciden por palabras de la descripción.
 No se inventan datos: lo que no se sabe queda vacío."""
 import re
@@ -10,8 +10,13 @@ NO_VENTA = re.compile(r'^(MAXIS?\b|MAXI\s)', re.I)
 
 # palabras de la descripción -> (categoría, tipo). Se revisan en este orden.
 REGLAS = [
-    (r'\bGRIFERIA\b|\bGRIF\.|\bDUCHA\b(?!.*PLATO)|\bLLAVE DE PASO\b|\bKIT SPA\b|\bCONJ\.DEC\b|\bFLEX\b', 'Griferías', 'Grifería'),
-    (r'\bTOALLERO\b|\bPORTARROLLO\b|\bPORTA ?ROLLO\b|\bPERCHA\b|\bJABONERA\b|\bPORTA ?VASO\b|\bAGARRADERA\b|\bREPISA\b|\bBARRAL\b', 'Accesorios de baño', 'Accesorio de baño'),
+    # casos especiales primero (revisados a mano el 19/12)
+    (r'PORCE.*MESADA|MESADA.*PORCE', 'Porcelanatos', 'Porcelanato'),          # placa de porcelanato para mesada
+    (r'\bCONEX|\bMEZCLADOR\b|\bMANGA\b', 'Complementos de instalación', 'Herramienta / complemento'),
+    (r'^F\.V\..*\bMONO\b', 'Griferías', 'Grifería'),                       # FV ... MONO BIDET = grifería, no sanitario
+    (r'\bPILETON\b', 'Piletas y bachas', 'Pileta / bacha'),                 # "PILETON SIN MUEBLE" no es un mueble
+    (r'^(?!.*\bPLATO\b)(?!.*\bSELLADOR\b).*(\bGRIFERIA\b|\bGRIF\.|\bDUCHA\b|\bLLAVE DE PASO\b|\bKIT SPA\b|\bCONJ\.DEC\b|\bFLEX\b)', 'Griferías', 'Grifería'),
+    (r'\bTOALLERO\b|\bPORTARROLLO\b|\bPORTA ?ROLLO\b|\bPERCHA\b|\bJABONERA\b|\bPORTA ?VASO\b|\bAGARRADERA\b|\bREPISA\b|\bBARRAL\b|\bSILLA\b', 'Accesorios de baño', 'Accesorio de baño'),
     (r'\bBRAZO\b|\bMAMPARA', 'Mamparas', 'Mampara / accesorio'),
     (r'\bJUEGO \d+ PIEZAS\b|\bINODORO\b|\bBIDET\b|\bLAVATORIO\b|\bLAVAT\.|\bCOLUMNA\b(?!.*DUCHA)|\bDEPOSITO\b|\bMOCHILA\b|\bMINGITORIO\b|\bASIENTO\b|\bTAPA\b|\bMENSULA\b|\bPLATO\b', 'Sanitarios', 'Sanitario'),
     (r'\bVANITORY\b|\bMUEBLE\b|\bBOTIQUIN\b|\bANAQUEL\b|\bALACENA\b|\bDESPENSA\b|\bMESADA\b', 'Muebles de baño', 'Mueble'),
@@ -35,6 +40,24 @@ ACENTOS = {'LAPIZ': 'lápiz', 'GRIFERIA': 'grifería', 'ZOCALO': 'zócalo', 'CER
            'DEPOSITO': 'depósito', 'PORCELANICO': 'porcelánico', 'MENSULA': 'ménsula', 'BOTIQUIN': 'botiquín',
            'PILETON': 'piletón', 'DESAGUE': 'desagüe', 'HEXAGONO': 'hexágono', 'ELECTRICO': 'eléctrico',
            'ANGULO': 'ángulo', 'CALCAREO': 'calcáreo', 'PARQUET': 'parquet'}
+
+
+# tipo genérico por categoría (cuando la descripción no dice nada más)
+GENERICO = {'Porcelanatos': 'Porcelanato', 'Cerámicos': 'Cerámico', 'Mallas, lápices y guardas': 'Malla / guarda',
+            'Piezas de terminación': 'Pieza de terminación', 'Revestimientos': 'Revestimiento', 'Sanitarios': 'Sanitario',
+            'Griferías': 'Grifería', 'Accesorios de baño': 'Accesorio de baño', 'Muebles de baño': 'Mueble',
+            'Piletas y bachas': 'Pileta / bacha', 'Adhesivos y pastinas': 'Adhesivo / pastina', 'Niveladores': 'Nivelador / espaciador',
+            'Complementos de instalación': 'Herramienta / complemento', 'Campanas': 'Campana / extractor', 'Refractarios': 'Refractario'}
+
+
+def tipo_griferia(desc):
+    """'F.V.15/109 GRIFERIA ALLEGRO DUCHA CR' -> 'Grifería ducha' (solo con lo que dice la descripción)."""
+    d = desc.upper()
+    for pat, t in ((r'\bLAVADERO\b', 'Grifería lavadero'), (r'\bBIDET\b', 'Grifería bidet'), (r'\bBAÑERA\b|\bBAN\.', 'Grifería bañera'),
+                   (r'\bDUCHA\b|DUCHAMATIC|\bDUCHADOR\b', 'Grifería ducha'), (r'\bCOCINA\b|\bCOC\.?\b', 'Grifería cocina'),
+                   (r'\bLAV\b|\bLAVA?\.|\bLAVATORIO\b', 'Grifería lavatorio')):
+        if re.search(pat, d): return t
+    return 'Grifería'
 
 
 def palabras(s):
@@ -95,15 +118,18 @@ def armar(pedidos, fichas, web, excluir_marcas=()):
         TERMIN = ('Piezas de terminación', 'Mallas, lápices y guardas')
         try: m2 = float(str(f.get('m2_unidad') or '').replace(',', '.'))
         except ValueError: m2 = 0
+        # El "tipo" (lo que se muestra como descripción corta) NUNCA se copia del producto parecido:
+        # sale solo de las palabras de la descripción de este producto (si no, queda el genérico de su categoría).
         if regla and not (regla[0] in TERMIN and cat_m in TERMIN) and not (regla[0] == 'Porcelanatos' and cat_m == 'Porcelanatos'):
             categoria, tipo = regla                       # las palabras de la descripción mandan
-            if cat_m == categoria: tipo = mejor['tipo']
         elif mejor and cat_m != 'Otros':
-            categoria, tipo = cat_m, mejor['tipo']       # igual que el producto parecido de la misma línea
+            categoria = cat_m                             # misma categoría que el producto parecido de la misma línea
+            tipo = regla[1] if regla and regla[0] == categoria else GENERICO.get(categoria, '')
         elif a['unidad'] == 'CAJA' and m2 > 0:
             categoria, tipo = 'Cerámicos', 'Cerámico'     # se vende por caja con m²: piso o revestimiento cerámico
         else:
             categoria, tipo = 'Otros', ''
+        if categoria == 'Griferías': tipo = tipo_griferia(desc)
         marca = mejor['marca'] if mejor else MARCAS.get(primera[0] if primera else '', ' '.join(a['proveedor'].replace('...', '').split()[:2]).title())
         if marca in excluir_marcas: salteados[cod] = f'marca {marca}'; continue
         caja_m2 = a['unidad'] == 'CAJA' and m2 > 0 and categoria in ('Porcelanatos', 'Cerámicos', 'Revestimientos', 'Mallas, lápices y guardas')

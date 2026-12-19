@@ -203,3 +203,9 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - Color/Estilo/Textura: solo para productos que no los traen, sacados del nombre cuando lo dice claro.
 - `preparar_sitio.py` lo aplica (campo `uso` en productos.json) y la página lo usa para el filtro "Uso" y la etiqueta de cada tarjeta.
 - Corrección (18/12): los productos que están solo en pedidos traían un "tipo" (PISO/PARED) copiado de otro producto parecido; eso NO cuenta como dato del proveedor. Ahora para ellos solo vale lo que dice su descripción de pedidos o el fabricante (ej.: Cañuelas Sardegna 18600/18080 quedaron sin dato).
+
+## Revisión completa de productos (19/12)
+- Productos que están solo en la página de pedidos: el "tipo" ya no se copia de un producto parecido; se usa uno genérico de su categoría (o el que surge de su propia descripción). Se corrigieron categorías mal copiadas (platos de ducha, sellador, piletón, conexiones, etc.) con reglas en `scraper/nuevos_pedidos.py`.
+- Productos que el proveedor deja en "Otros" pero cuyo tipo dice claramente qué son se ubican en su categoría (lista `OTROS_POR_TIPO` en `scraper/preparar_sitio.py`).
+- Uso de nuevas series Ribesalbes (Cotto, Cosmopolitan = pared; Helena, Terra = piso y pared) según la página oficial.
+- Color/Estilo/Textura sacados del nombre solo cuando el nombre lo dice literalmente.

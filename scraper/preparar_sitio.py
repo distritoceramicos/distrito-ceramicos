@@ -180,6 +180,26 @@ if pedidos is not None and fich_f.exists():
     print(f"Solo en pedidos: {len(nuevos)} agregados; salteados: {len(salteados)}")
 # Filtros revisados (filtros_completados.json): "Uso" (piso / pared / exterior) de la página del fabricante,
 # del proveedor o del nombre; y Color/Estilo/Textura que el proveedor no trae (sacados del nombre).
+# Productos que el proveedor deja en "Otros" pero cuyo tipo dice claramente qué son:
+# se ubican en la misma categoría que el resto de los productos de ese tipo.
+OTROS_POR_TIPO = [
+    (r'^VANITORY', 'Muebles de baño'),
+    (r'^(BACHAS PARA BAÑO|MESADAS PARA BAÑO|INODORO)', 'Sanitarios'),
+    (r'^(CORTADORA|GUIAS)', 'Complementos de instalación'),
+    (r'LEVER', 'Griferías'),
+    (r'^HIDROMASAJE', 'Hidromasajes'),
+    (r'^PILETAS? ', 'Piletas y bachas'),
+    (r'^(ADHESIVOS|LIMPIADOR)', 'Adhesivos y pastinas'),
+    (r'^REFRACTARIOS', 'Refractarios'),
+    (r'^(VARILLAS|PROTECTOR )', 'Piezas de terminación'),
+]
+for r in salida:
+    if r.get('categorias') == ['Otros']:
+        for rx, cat_ in OTROS_POR_TIPO:
+            if re.search(rx, (r.get('tipo') or '').strip().upper()):
+                r['categorias'] = [cat_]
+                break
+
 fc_f = BASE / 'filtros_completados.json'
 completados = json.load(open(fc_f))['productos'] if fc_f.exists() else {}
 for r in salida:
