@@ -556,7 +556,7 @@
 },
 "01030": {
 "precio": 197499.17,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "PIEZA",
 "descripcion": "CAPEA ITAL.INODORO TAURO LARGO BLANCO",
@@ -9631,7 +9631,7 @@
 },
 "18852": {
 "precio": 204272.17,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "JUEGO",
 "descripcion": "ROCA GRIFERIA MONO L20 ALTO COCINA",
@@ -10129,7 +10129,7 @@
 },
 "19172": {
 "precio": 28817.21,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "CAÑUELAS GLACIAR BLANCO",
@@ -10213,7 +10213,7 @@
 },
 "19212": {
 "precio": 651193.34,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "PIEZA",
 "descripcion": "ROCA PLATO DUCHA NEO DAIQUIRI",
@@ -12328,7 +12328,7 @@
 },
 "20147": {
 "precio": 42225.95,
-"agotado": false,
+"agotado": true,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "EMBRAMACO RT11008 NATURALE MATE SUPRA ES ...",
@@ -12745,7 +12745,7 @@
 },
 "20373": {
 "precio": 76441.43,
-"agotado": false,
+"agotado": true,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "PORTOBELLO-PORCE.AETERNA NAT BIANCO ST R ...",
