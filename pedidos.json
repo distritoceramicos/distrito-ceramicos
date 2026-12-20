@@ -1,5 +1,5 @@
 {
-"fecha": "2026-12-19",
+"fecha": "2026-12-20",
 "precios": "de venta (costo + 8 %)",
 "articulos": {
 "00205": {
@@ -9766,7 +9766,7 @@
 },
 "18922": {
 "precio": 32882.76,
-"agotado": false,
+"agotado": true,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "ALLPA BARCELO AZUL",
@@ -11023,7 +11023,7 @@
 },
 "19631": {
 "precio": 56307.64,
-"agotado": false,
+"agotado": true,
 "calidad": "1ra",
 "unidad": "BOLSA",
 "descripcion": "WEBER COL.REFRACTARIOS X 10 KG.",
@@ -12610,7 +12610,7 @@
 },
 "20312": {
 "precio": 100374.55,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "PORTOBELLO-PORCE.PIETRA LOMBARDA OFF WHI ...",
@@ -13693,7 +13693,7 @@
 },
 "20647": {
 "precio": 132931.26,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "VITE PORCE.ANTICO LIGHT GREY OUT",
