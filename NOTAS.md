@@ -209,3 +209,7 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - Productos que el proveedor deja en "Otros" pero cuyo tipo dice claramente qué son se ubican en su categoría (lista `OTROS_POR_TIPO` en `scraper/preparar_sitio.py`).
 - Uso de nuevas series Ribesalbes (Cotto, Cosmopolitan = pared; Helena, Terra = piso y pared) según la página oficial.
 - Color/Estilo/Textura sacados del nombre solo cuando el nombre lo dice literalmente.
+
+## Porcelanato o cerámica (21/12)
+- Solo se dice "Porcelanato" o "Cerámico" si lo dice el proveedor (web o "PORCE." en pedidos) o la página oficial del fabricante (`material_fabricante.json`).
+- Si nadie lo dice, o proveedor y fabricante se contradicen, el producto va a la categoría "Pisos y paredes", sin material (bloque en `scraper/preparar_sitio.py`).

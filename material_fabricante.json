@@ -1,0 +1,1320 @@
+{
+ "_explicacion": "Material (Porcelanato o Cerámica) según la página oficial del fabricante. Se usa para confirmar o corregir la categoría Porcelanatos/Cerámicos. Si el proveedor y el fabricante no lo dicen, o se contradicen, el producto va a \"Pisos y paredes\" (sin decir el material).",
+ "productos": {
+  "10704": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/araucaria/field-tile/araucaria-clara/20x120-natural/26053E"
+  },
+  "16767": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/tropical/field-tile/ibirapuera-mix/20x120-natural/26040E"
+  },
+  "17451": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-3-urban"
+  },
+  "17469": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-1-antico"
+  },
+  "17980": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-1-antico"
+  },
+  "17983": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-10-calacatta"
+  },
+  "18067": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "18068": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "18086": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=242"
+  },
+  "18223": {
+   "material": "Cerámica",
+   "fuente": "Grespania: Pasta blanca",
+   "url": "https://www.grespania.com/es/productos/grespania-dice-blanco-natural-315x100-8-mm"
+  },
+  "18291": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=281"
+  },
+  "18408": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-3-urban"
+  },
+  "18430": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-31-pecan"
+  },
+  "18533": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/boreal/field-tile/boreal-mix/20x120-natural/28600E"
+  },
+  "18595": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=235"
+  },
+  "18596": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=189"
+  },
+  "18638": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=104"
+  },
+  "18645": {
+   "material": "Cerámica",
+   "fuente": "Grespania: Pasta blanca",
+   "url": "https://www.grespania.com/es/productos/grespania-hexagon-tinta-natural-315x100-8-mm"
+  },
+  "18650": {
+   "material": "Porcelanato",
+   "fuente": "Grespania: Porcelánico",
+   "url": "https://www.grespania.com/es/productos/coverlam-lava-corten-relieve-120x260-35-mm"
+  },
+  "18651": {
+   "material": "Porcelanato",
+   "fuente": "Grespania: Porcelánico",
+   "url": "https://www.grespania.com/es/productos/coverlam-lava-iron-relieve-120x260-35-mm"
+  },
+  "18652": {
+   "material": "Porcelanato",
+   "fuente": "Grespania: Porcelánico",
+   "url": "https://www.grespania.com/es/productos/coverlam-arken-gris-natural-120x260-56-mm"
+  },
+  "18653": {
+   "material": "Porcelanato",
+   "fuente": "Grespania: Porcelánico",
+   "url": "https://www.grespania.com/es/productos/coverlam-orsay-gris-natural-120x260-56-mm"
+  },
+  "18672": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=104"
+  },
+  "18680": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=112"
+  },
+  "18771": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=283"
+  },
+  "18815": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/ecodiversa/field-tile/magnolia/20x120-natural/25488E"
+  },
+  "18876": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=303"
+  },
+  "18878": {
+   "material": "Cerámica",
+   "fuente": "Grespania: Pasta blanca",
+   "url": "https://www.grespania.com/es/productos/grespania-silex-cuarzo-reno-pulido-315x100-8-mm"
+  },
+  "18902": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=283"
+  },
+  "18923": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=316"
+  },
+  "19023": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-37-pulpis"
+  },
+  "19029": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-39-nordika"
+  },
+  "19030": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-39-nordika"
+  },
+  "19031": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-39-nordika"
+  },
+  "19082": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=325"
+  },
+  "19084": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=325"
+  },
+  "19087": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=375"
+  },
+  "19088": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=156"
+  },
+  "19115": {
+   "material": "Cerámica",
+   "fuente": "Incepa: grupo absorción BIII",
+   "url": "https://www.incepa.com.br/serie/nordico/produto/rv-nordico-snow-ac-30x902-r"
+  },
+  "19264": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=108"
+  },
+  "19375": {
+   "material": "Cerámica",
+   "fuente": "Grespania: Pasta blanca",
+   "url": "https://www.grespania.com/es/productos/grespania-glam-plata-brillo-315x100-8-mm"
+  },
+  "19376": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=84"
+  },
+  "19417": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/dansk/field-tile/dansk-cement-rope/120x270-natural/12161E"
+  },
+  "19434": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-1-antico"
+  },
+  "19447": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "19448": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-7-materia"
+  },
+  "19571": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/timeless/field-tile/michelangelo/90x90-polido/209561E"
+  },
+  "19592": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/timeless/field-tile/bianco-covelano/60x120-natural/24359E"
+  },
+  "19614": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/timeless/field-tile/oro-bianco/90x90-polido/209600E"
+  },
+  "19615": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/quartzites/field-tile/mont-blanc/120x120-polido/200886E"
+  },
+  "19637": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=84"
+  },
+  "19737": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=338"
+  },
+  "19738": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-1-antico"
+  },
+  "19740": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-1-antico"
+  },
+  "19766": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=109"
+  },
+  "19771": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=399"
+  },
+  "19805": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/unique/field-tile/nero-venato/60x120-polido/27103E"
+  },
+  "19863": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=420"
+  },
+  "19918": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "19923": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/quartzites/field-tile/moonlight-off-white-st/60x120-natural/203690E"
+  },
+  "19924": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/quartzites/field-tile/moonlight-off-white-stream/60x120-natural/204140E"
+  },
+  "19963": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "19964": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=218"
+  },
+  "19965": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=218"
+  },
+  "20071": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/timeless/field-tile/charleston/60x120-polido/200327E"
+  },
+  "20072": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/avantgarde/field-tile/avantgarde-clair-st/20x120-natural/201605E"
+  },
+  "20073": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/avantgarde/field-tile/avantgarde-solaire-st/20x120-natural/201606E"
+  },
+  "20078": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/aeterna/field-tile/aeterna-avorio-st/60x120-natural/206605E"
+  },
+  "20080": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/aeterna/field-tile/aeterna-avorio-st/120x120-natural/206654E"
+  },
+  "20081": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/timeless/field-tile/bianco-covelano/120x120-polido/208247ET"
+  },
+  "20082": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/oasi/field-tile/oasi-duna-st/120x120-externo/206615E"
+  },
+  "20083": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/oasi/field-tile/oasi-duna-st/120x120-natural/206343E"
+  },
+  "20084": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/tropezienne/field-tile/tropezienne-cendre/120x120-natural/205889E"
+  },
+  "20085": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/unique/field-tile/the-edge-st/120x120-natural/203984E"
+  },
+  "20102": {
+   "material": "Cerámica",
+   "fuente": "San Lorenzo: Material: Cerámica",
+   "url": "https://ceramicasanlorenzo.com.ar/producto/antartica-blanco/"
+  },
+  "20108": {
+   "material": "Cerámica",
+   "fuente": "San Lorenzo: Material: Cerámica",
+   "url": "https://ceramicasanlorenzo.com.ar/producto/flower-black/"
+  },
+  "20137": {
+   "material": "Cerámica",
+   "fuente": "San Lorenzo: Material: Cerámica",
+   "url": "https://ceramicasanlorenzo.com.ar/producto/fides-hueso/"
+  },
+  "20138": {
+   "material": "Cerámica",
+   "fuente": "San Lorenzo: Material: Cerámica",
+   "url": "https://ceramicasanlorenzo.com.ar/producto/flower-white/"
+  },
+  "20144": {
+   "material": "Cerámica",
+   "fuente": "Embramaco: grupo absorción Bllb",
+   "url": "https://www.embramaco.com.br/produto/marmo-dark-lux-mag"
+  },
+  "20147": {
+   "material": "Cerámica",
+   "fuente": "Embramaco: grupo absorción Bllb",
+   "url": "https://www.embramaco.com.br/produto/naturale-394"
+  },
+  "20148": {
+   "material": "Cerámica",
+   "fuente": "Embramaco: grupo absorción Bllb",
+   "url": "https://www.embramaco.com.br/produto/naturale-out-403"
+  },
+  "20150": {
+   "material": "Cerámica",
+   "fuente": "Embramaco: grupo absorción Bllb",
+   "url": "https://www.embramaco.com.br/produto/calacata-gold-lux"
+  },
+  "20151": {
+   "material": "Cerámica",
+   "fuente": "Embramaco: grupo absorción Bllb",
+   "url": "https://www.embramaco.com.br/produto/mont-blanc-lux"
+  },
+  "20152": {
+   "material": "Cerámica",
+   "fuente": "Embramaco: sitio Embramaco Cerâmica, grupo de absorción BIIb",
+   "url": "https://www.embramaco.com.br/produto/munique-lux"
+  },
+  "20159": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-39-nordika"
+  },
+  "20188": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/unique/field-tile/the-edge-st/120x270-natural/206295E"
+  },
+  "20189": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-40-areca"
+  },
+  "20191": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-39-nordika"
+  },
+  "20194": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "20197": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-3-urban"
+  },
+  "20287": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-46-arido"
+  },
+  "20289": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-41-granza"
+  },
+  "20298": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-3-urban"
+  },
+  "20299": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-31-pecan"
+  },
+  "20306": {
+   "material": "Cerámica",
+   "fuente": "Grespania: Pasta blanca",
+   "url": "https://www.grespania.com/es/productos/grespania-glam-niquel-brillo-315x100-8-mm"
+  },
+  "20307": {
+   "material": "Cerámica",
+   "fuente": "Grespania: Pasta blanca",
+   "url": "https://www.grespania.com/es/productos/grespania-marmorea-cuarzo-reno-pulido-315x100-8-mm"
+  },
+  "20308": {
+   "material": "Porcelanato",
+   "fuente": "Grespania: Porcelánico",
+   "url": "https://www.grespania.com/es/productos/grespania-cuarzo-reno-pulido-119x119-10-mm"
+  },
+  "20312": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/pietra-lombarda/field-tile/pietra-lombarda-off-white/90x90-natural/209538E"
+  },
+  "20343": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=444"
+  },
+  "20344": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=327"
+  },
+  "20346": {
+   "material": "Cerámica",
+   "fuente": "San Lorenzo: Material: Cerámica",
+   "url": "https://ceramicasanlorenzo.com.ar/producto/ardesia-gris-453-453/"
+  },
+  "20347": {
+   "material": "Cerámica",
+   "fuente": "San Lorenzo: Material: Cerámica",
+   "url": "https://ceramicasanlorenzo.com.ar/producto/taco-ardesia-gris/"
+  },
+  "20348": {
+   "material": "Cerámica",
+   "fuente": "San Lorenzo: Material: Cerámica",
+   "url": "https://ceramicasanlorenzo.com.ar/producto/forte-blanco/"
+  },
+  "20363": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-4-basaltina"
+  },
+  "20367": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=242"
+  },
+  "20373": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/aeterna/field-tile/aeterna-bianco-st/60x120-natural/207083E"
+  },
+  "20374": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/aeterna/field-tile/aeterna-bianco/60x120-polido/207342E"
+  },
+  "20379": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=327"
+  },
+  "20380": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=293"
+  },
+  "20385": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-5-compacta"
+  },
+  "20386": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-20-tamarindo"
+  },
+  "20387": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=242"
+  },
+  "20390": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-48-estrato"
+  },
+  "20393": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "20394": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/aeterna/field-tile/aeterna-avorio/60x120-polido/207341E"
+  },
+  "20395": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/nomad/field-tile/nomad/60x120-polido/206340E"
+  },
+  "20397": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/amazonia/field-tile/amazonia-solar-st/20x120-natural/208914E"
+  },
+  "20398": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/sintese/field-tile/sintese-platina-st/60x120-natural/208899E"
+  },
+  "20399": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/sintese/field-tile/sintese-platina-brutalista/60x120-natural/208903E"
+  },
+  "20402": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/unique/field-tile/deep-forest/14-5x14-5-externo/210077E"
+  },
+  "20404": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=352"
+  },
+  "20414": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=240"
+  },
+  "20427": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=158"
+  },
+  "20430": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=242"
+  },
+  "20442": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=413"
+  },
+  "20446": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-31-pecan"
+  },
+  "20464": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "20474": {
+   "material": "Cerámica",
+   "fuente": "Ribesalbes: colección en Pasta Blanca",
+   "url": "https://www.ceramicaribesalbes.com/productos/earth/"
+  },
+  "20477": {
+   "material": "Porcelanato",
+   "fuente": "Ribesalbes: colección en Porcelánico",
+   "url": "https://www.ceramicaribesalbes.com/productos/reef/"
+  },
+  "20478": {
+   "material": "Cerámica",
+   "fuente": "Ribesalbes: colección en Pasta Blanca",
+   "url": "https://www.ceramicaribesalbes.com/productos/calm/"
+  },
+  "20479": {
+   "material": "Cerámica",
+   "fuente": "Ribesalbes: colección en Pasta Blanca",
+   "url": "https://www.ceramicaribesalbes.com/productos/monochrome/"
+  },
+  "20480": {
+   "material": "Cerámica",
+   "fuente": "Ribesalbes: colección en Pasta Blanca",
+   "url": "https://www.ceramicaribesalbes.com/productos/calm/"
+  },
+  "20481": {
+   "material": "Cerámica",
+   "fuente": "Ribesalbes: colección en Pasta Blanca",
+   "url": "https://www.ceramicaribesalbes.com/productos/monochrome/"
+  },
+  "20482": {
+   "material": "Cerámica",
+   "fuente": "Ribesalbes: colección en Pasta Blanca",
+   "url": "https://www.ceramicaribesalbes.com/productos/sailing/"
+  },
+  "20483": {
+   "material": "Cerámica",
+   "fuente": "Ribesalbes: colección en Pasta Blanca",
+   "url": "https://www.ceramicaribesalbes.com/productos/sailing/"
+  },
+  "20484": {
+   "material": "Cerámica",
+   "fuente": "Ribesalbes: colección en Pasta Blanca",
+   "url": "https://www.ceramicaribesalbes.com/productos/monochrome/"
+  },
+  "20485": {
+   "material": "Cerámica",
+   "fuente": "Ribesalbes: colección en Pasta Blanca",
+   "url": "https://www.ceramicaribesalbes.com/productos/monochrome/"
+  },
+  "20486": {
+   "material": "Cerámica",
+   "fuente": "Ribesalbes: colección en Pasta Blanca",
+   "url": "https://www.ceramicaribesalbes.com/productos/calm/"
+  },
+  "20487": {
+   "material": "Cerámica",
+   "fuente": "Ribesalbes: colección en Pasta Blanca",
+   "url": "https://www.ceramicaribesalbes.com/productos/calm/"
+  },
+  "20488": {
+   "material": "Cerámica",
+   "fuente": "Ribesalbes: colección en Pasta Blanca",
+   "url": "https://www.ceramicaribesalbes.com/productos/monochrome/"
+  },
+  "20489": {
+   "material": "Cerámica",
+   "fuente": "Ribesalbes: colección en Pasta Blanca",
+   "url": "https://www.ceramicaribesalbes.com/productos/hope/"
+  },
+  "20490": {
+   "material": "Cerámica",
+   "fuente": "Ribesalbes: colección en Pasta Blanca",
+   "url": "https://www.ceramicaribesalbes.com/productos/tonalite/"
+  },
+  "20492": {
+   "material": "Cerámica",
+   "fuente": "Ribesalbes: colección en Pasta Blanca",
+   "url": "https://www.ceramicaribesalbes.com/productos/tonalite/"
+  },
+  "20521": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-10-calacatta"
+  },
+  "20523": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-21-pordoi"
+  },
+  "20538": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "20621": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/timeless/field-tile/chiaro-di-versilia/60x120-natural/210201E"
+  },
+  "20622": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/timeless/field-tile/chiaro-di-versilia/60x120-polido/210202E"
+  },
+  "20639": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/zesty/field-tile/zesty-off-white-st/60x120-natural/211090E"
+  },
+  "20640": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/timeless/field-tile/oro-bianco/90x90-polido/209600E"
+  },
+  "20641": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/breccia-collection/field-tile/mandorla-da-milano-st/120x120-natural/211008E"
+  },
+  "20642": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/breccia-collection/field-tile/mandorla-da-milano-st/120x270-natural/211028E"
+  },
+  "20646": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/aeterna/field-tile/aeterna-avorio-aqua/14-5x14-5-externo/207411E"
+  },
+  "20647": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-1-antico"
+  },
+  "20657": {
+   "material": "Cerámica",
+   "fuente": "San Lorenzo: Material: Cerámica",
+   "url": "https://ceramicasanlorenzo.com.ar/producto/flower-base/"
+  },
+  "20658": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-1-antico"
+  },
+  "20659": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-1-antico"
+  },
+  "20660": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-9-bianco-apuano"
+  },
+  "20666": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/zesty/field-tile/zesty-light-gray-st/60x120-natural/211096E"
+  },
+  "20670": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=351"
+  },
+  "20681": {
+   "material": "Cerámica",
+   "fuente": "Embramaco: sitio Embramaco Cerâmica, grupo de absorción BIIb",
+   "url": "https://www.embramaco.com.br/produto/bronze-armani-lux"
+  },
+  "20683": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=242"
+  },
+  "20684": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=242"
+  },
+  "20686": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/oasi/field-tile/oasi-duna-st/60x120-externo/206345E"
+  },
+  "20687": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "20688": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-13-imperio"
+  },
+  "20693": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/oasi/field-tile/oasi-duna-st/60x120-natural/206344E"
+  },
+  "20697": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=313"
+  },
+  "20702": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=439"
+  },
+  "20703": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=439"
+  },
+  "20704": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=14"
+  },
+  "20714": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "20745": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=433"
+  },
+  "20790": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "20792": {
+   "material": "Porcelanato",
+   "fuente": "Embramaco: grupo absorción Bla",
+   "url": "https://www.embramaco.com.br/porcelanato/produto/stone-vulcanico-blue"
+  },
+  "20793": {
+   "material": "Porcelanato",
+   "fuente": "Embramaco: grupo absorción Bla",
+   "url": "https://www.embramaco.com.br/porcelanato/produto/stone-vulcanico-green"
+  },
+  "20803": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "20833": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=483"
+  },
+  "20834": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=483"
+  },
+  "20844": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "20845": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "20848": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/timeless/field-tile/apuano-oro/60x120-polido/204282E"
+  },
+  "20852": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "20859": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/sintese/field-tile/sintese-platina/60x120-externo/208900E"
+  },
+  "20861": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "20862": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-3-urban"
+  },
+  "20914": {
+   "material": "Cerámica",
+   "fuente": "San Lorenzo: Material: Cerámica",
+   "url": "https://ceramicasanlorenzo.com.ar/producto/falcom-gold/"
+  },
+  "20918": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-36-rocca"
+  },
+  "20919": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-36-rocca"
+  },
+  "20921": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-36-rocca"
+  },
+  "20922": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-36-rocca"
+  },
+  "20923": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-63-austral"
+  },
+  "20926": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=293"
+  },
+  "20945": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "20965": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "20970": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Supergres",
+   "url": "https://www.alberdi.com.ar/producto.php?id=489"
+  },
+  "20971": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-39-nordika"
+  },
+  "20972": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-3-urban"
+  },
+  "20976": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/temps/field-tile/hit-gris/80x80-natural/12742E"
+  },
+  "20977": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/temps/field-tile/hit-off-white/80x80-natural/12738E"
+  },
+  "20978": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/quartzites/field-tile/mont-blanc/80x80-natural/201675E"
+  },
+  "20997": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/temps/field-tile/hit-gris/80x80-externo/12745E"
+  },
+  "21007": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-46-arido"
+  },
+  "21010": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-48-estrato"
+  },
+  "21011": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "21012": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-7-materia"
+  },
+  "21014": {
+   "material": "Porcelanato",
+   "fuente": "Ribesalbes: colección en Porcelánico",
+   "url": "https://www.ceramicaribesalbes.com/productos/la-boheme/"
+  },
+  "21015": {
+   "material": "Porcelanato",
+   "fuente": "Ribesalbes: colección en Porcelánico",
+   "url": "https://www.ceramicaribesalbes.com/productos/cosmopolitan/"
+  },
+  "21016": {
+   "material": "Porcelanato",
+   "fuente": "Ribesalbes: colección en Porcelánico",
+   "url": "https://www.ceramicaribesalbes.com/productos/helena/"
+  },
+  "21017": {
+   "material": "Cerámica",
+   "fuente": "Ribesalbes: colección en Pasta Roja",
+   "url": "https://www.ceramicaribesalbes.com/productos/terra/"
+  },
+  "21018": {
+   "material": "Cerámica",
+   "fuente": "Ribesalbes: colección en Pasta Roja",
+   "url": "https://www.ceramicaribesalbes.com/productos/terra/"
+  },
+  "21020": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-46-arido"
+  },
+  "21026": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "21027": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "21028": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-36-rocca"
+  },
+  "21031": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "21033": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/qatari/field-tile/qatari-desert-st/120x120-natural/206741E"
+  },
+  "21038": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-41-granza"
+  },
+  "21039": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-41-granza"
+  },
+  "21042": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-8-natura"
+  },
+  "21047": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-3-urban"
+  },
+  "21050": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=124"
+  },
+  "21051": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=140"
+  },
+  "21052": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-1-antico"
+  },
+  "21053": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-1-antico"
+  },
+  "21069": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/timeless/field-tile/mare-dautunno/90x90-polido/209563E"
+  },
+  "21070": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-64-gluten"
+  },
+  "21148": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "21149": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-41-granza"
+  },
+  "21152": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/apalaches/field-tile/apalaches-aqua-nude/14-5x14-5-externo/212239E"
+  },
+  "21158": {
+   "material": "Porcelanato",
+   "fuente": "Alberdi: Productos › Porcellanato",
+   "url": "https://www.alberdi.com.ar/producto.php?id=452"
+  },
+  "21159": {
+   "material": "Cerámica",
+   "fuente": "Embramaco: grupo absorción Bllb",
+   "url": "https://www.embramaco.com.br/produto/armani-nero-lux"
+  },
+  "21161": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/vena-roma/field-tile/vena-roma-crema/90x90-natural/212066E"
+  },
+  "21162": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/arca/field-tile/arca-nordic-st/20x120-natural/210454E"
+  },
+  "21163": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/carrara-icon/field-tile/carrara-icon/60x120-natural/211520E"
+  },
+  "21164": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/kalks/field-tile/kalks-off-white-st/120x120-externo/212252E"
+  },
+  "21166": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=303"
+  },
+  "21168": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=190"
+  },
+  "21169": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=397"
+  },
+  "21170": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=122"
+  },
+  "21171": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Cerámica esmaltada",
+   "url": "https://www.alberdi.com.ar/producto.php?id=314"
+  },
+  "21175": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/vena-roma/field-tile/vena-roma-crema/90x90-externo/212065E"
+  },
+  "21176": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/apalaches/field-tile/apalaches-rocha-carven/60x120-natural/211519E"
+  },
+  "21177": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/carrara-icon/field-tile/carrara-icon-carven/60x120-natural/211953E"
+  },
+  "21178": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/apalaches/field-tile/apalaches-nude-st/120x120-externo/212083E"
+  },
+  "21179": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/apalaches/field-tile/apalaches-nude-st/120x120-natural/212084E"
+  },
+  "21182": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-1-antico"
+  },
+  "21183": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/kalks/field-tile/kalks-off-white-st/120x120-natural/212253E"
+  },
+  "21192": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/carrara-icon/field-tile/carrara-icon-soft/120x120-soft/211931E"
+  },
+  "21193": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-47-fiocco"
+  },
+  "21194": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Supergres",
+   "url": "https://www.alberdi.com.ar/producto.php?id=513"
+  },
+  "21195": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Supergres",
+   "url": "https://www.alberdi.com.ar/producto.php?id=502"
+  },
+  "21196": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Supergres",
+   "url": "https://www.alberdi.com.ar/producto.php?id=515"
+  },
+  "21197": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Supergres",
+   "url": "https://www.alberdi.com.ar/producto.php?id=493"
+  },
+  "21215": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-41-granza"
+  },
+  "21217": {
+   "material": "Porcelanato",
+   "fuente": "Portobello: Tipologia Porcelanato Esmaltado",
+   "url": "https://www.portobello.com.br/produtos/apalaches/field-tile/apalaches-rocha-st/60x120-natural/212464E"
+  },
+  "21222": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "21223": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-29-liscio"
+  },
+  "21225": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Supergres",
+   "url": "https://www.alberdi.com.ar/producto.php?id=508"
+  },
+  "21226": {
+   "material": "Cerámica",
+   "fuente": "Alberdi: Productos › Supergres",
+   "url": "https://www.alberdi.com.ar/producto.php?id=525"
+  },
+  "21233": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-1-antico"
+  },
+  "21234": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-1-antico"
+  },
+  "21235": {
+   "material": "Porcelanato",
+   "fuente": "Vite: marca de porcellanato (Vite Porcellanato)",
+   "url": "https://www.viteporcellanato.com/porcellanato-1-antico"
+  }
+ }
+}

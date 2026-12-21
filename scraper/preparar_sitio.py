@@ -200,6 +200,33 @@ for r in salida:
                 r['categorias'] = [cat_]
                 break
 
+# Porcelanato o cerámica: solo si lo dice el proveedor o la página oficial del fabricante (material_fabricante.json).
+# - Web del proveedor: su categoría vale, salvo que el fabricante diga otra cosa.
+# - Solo en pedidos: vale si la descripción de pedidos dice PORCE/PORCELANICO, o lo que diga el fabricante.
+# Si nadie lo dice o se contradicen: va a "Pisos y paredes", sin decir el material.
+SIN_MATERIAL = 'Pisos y paredes'
+mf_f = BASE / 'material_fabricante.json'
+mat_fab = json.load(open(mf_f))['productos'] if mf_f.exists() else {}
+A_CAT = {'Porcelanato': 'Porcelanatos', 'Cerámica': 'Cerámicos'}
+sin_mat = 0
+for r in salida:
+    cats = r.get('categorias') or []
+    if not cats or cats[0] not in A_CAT.values(): continue
+    fab = (mat_fab.get(r['codigo']) or {}).get('material')
+    if r.get('solo_pedidos'):
+        d_ = ((pedidos or {}).get(r['codigo']) or {}).get('descripcion') or ''
+        prov = 'Porcelanato' if re.search(r'\bPORCE|PORCELANICO|PORCELANATO', d_.upper()) else None
+    else:
+        prov = 'Porcelanato' if cats[0] == 'Porcelanatos' else 'Cerámica'
+    if (prov and fab and prov != fab) or not (prov or fab):
+        r['categorias'] = [SIN_MATERIAL] + cats[1:]
+        r['tipo'] = ''
+        sin_mat += 1
+    elif r.get('solo_pedidos') and not prov and A_CAT[fab] != cats[0]:
+        r['categorias'] = [A_CAT[fab]] + cats[1:]
+        r['tipo'] = 'Porcelanato' if fab == 'Porcelanato' else 'Cerámico'
+print(f"Sin dato seguro de porcelanato/cerámica (van a '{SIN_MATERIAL}'): {sin_mat}")
+
 fc_f = BASE / 'filtros_completados.json'
 completados = json.load(open(fc_f))['productos'] if fc_f.exists() else {}
 for r in salida:
