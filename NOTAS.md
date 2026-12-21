@@ -212,4 +212,4 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 
 ## Porcelanato o cerámica (21/12)
 - Solo se dice "Porcelanato" o "Cerámico" si lo dice el proveedor (web o "PORCE." en pedidos) o la página oficial del fabricante (`material_fabricante.json`).
-- Si nadie lo dice, o proveedor y fabricante se contradicen, el producto va a la categoría "Pisos y paredes", sin material (bloque en `scraper/preparar_sitio.py`).
+- Si nadie lo dice, o proveedor y fabricante se contradicen, el producto va a la categoría "Otros revestimientos", sin material (bloque en `scraper/preparar_sitio.py`).

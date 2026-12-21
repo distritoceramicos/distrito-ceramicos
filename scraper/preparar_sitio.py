@@ -203,8 +203,8 @@ for r in salida:
 # Porcelanato o cerámica: solo si lo dice el proveedor o la página oficial del fabricante (material_fabricante.json).
 # - Web del proveedor: su categoría vale, salvo que el fabricante diga otra cosa.
 # - Solo en pedidos: vale si la descripción de pedidos dice PORCE/PORCELANICO, o lo que diga el fabricante.
-# Si nadie lo dice o se contradicen: va a "Pisos y paredes", sin decir el material.
-SIN_MATERIAL = 'Pisos y paredes'
+# Si nadie lo dice o se contradicen: va a "Otros revestimientos", sin decir el material.
+SIN_MATERIAL = 'Otros revestimientos'
 mf_f = BASE / 'material_fabricante.json'
 mat_fab = json.load(open(mf_f))['productos'] if mf_f.exists() else {}
 A_CAT = {'Porcelanato': 'Porcelanatos', 'Cerámica': 'Cerámicos'}

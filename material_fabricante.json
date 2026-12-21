@@ -1,5 +1,5 @@
 {
- "_explicacion": "Material (Porcelanato o Cerámica) según la página oficial del fabricante. Se usa para confirmar o corregir la categoría Porcelanatos/Cerámicos. Si el proveedor y el fabricante no lo dicen, o se contradicen, el producto va a \"Pisos y paredes\" (sin decir el material).",
+ "_explicacion": "Material (Porcelanato o Cerámica) según la página oficial del fabricante. Se usa para confirmar o corregir la categoría Porcelanatos/Cerámicos. Si el proveedor y el fabricante no lo dicen, o se contradicen, el producto va a \"Otros revestimientos\" (sin decir el material).",
  "productos": {
   "10704": {
    "material": "Porcelanato",

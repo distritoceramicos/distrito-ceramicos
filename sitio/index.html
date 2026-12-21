@@ -906,7 +906,7 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
   precioFinal = !!d.precio_final;
   d.productos.forEach(p => { if (amb[p.codigo]) p._amb = amb[p.codigo]; if (CFG.fotosExtra && !p.sprite) p._fotos = [p.foto, ...(p.fotos_extra || [])]; });
   // orden al entrar: porcelanatos, cerámicos, otros pisos y revestimientos, otros por caja, y después todo lo demás
-  const PRIMERAS = ['Porcelanatos', 'Cerámicos', 'Pisos y paredes', 'Revestimientos'];
+  const PRIMERAS = ['Porcelanatos', 'Cerámicos', 'Revestimientos', 'Otros revestimientos'];
   const prio = p => { const i = PRIMERAS.findIndex(c => (p.categorias || []).includes(c)); return i >= 0 ? i : p.unidad_venta === 'CAJA' ? 3 : 4; };
   const ocultas = new Set(CFG.ocultarCategorias || []);
   // productos habilitados a mano: se muestran siempre, en la categoría indicada en config.js
