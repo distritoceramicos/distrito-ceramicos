@@ -11023,7 +11023,7 @@
 },
 "19631": {
 "precio": 56307.64,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "BOLSA",
 "descripcion": "WEBER COL.REFRACTARIOS X 10 KG.",
@@ -12148,7 +12148,7 @@
 },
 "20101": {
 "precio": 38364.08,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "SAN LORENZO-BISOTE NEGRO",
@@ -16498,7 +16498,7 @@
 },
 "21213": {
 "precio": 47460.49,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "ANGELGRES VERSAILLES GOLD PULIDO",
@@ -16648,6 +16648,15 @@
 "descripcion": "VITE PORCE.ANTICO LIGHT GREY FIT NATURAL",
 "medida": "60X120",
 "proveedor": "CERAMICA ALBERD ..."
+},
+"21237": {
+"precio": 62267.62,
+"agotado": false,
+"calidad": "1ra",
+"unidad": "CAJA",
+"descripcion": "EMBRAMACO P63544 SUPRA GALIA LUX POL",
+"medida": "63X122",
+"proveedor": "EMBRAMACO"
 },
 "21239": {
 "precio": 333377.86,
