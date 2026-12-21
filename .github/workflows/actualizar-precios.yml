@@ -51,6 +51,16 @@ jobs:
         timeout-minutes: 30
         run: node scraper/fotos_extra.js
       # Página de pedidos (con tu usuario y clave): SOLO LECTURA de precios, stock y fichas. Nunca hace pedidos.
+      # Historial privado de stock (para "los más vendidos"): vive en la caché de GitHub Actions,
+      # que no se puede descargar desde afuera. Nunca se sube al repositorio.
+      - name: Recuperar historial privado de stock
+        if: github.event_name != 'push'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/stock_privado
+          key: stock-${{ github.run_id }}
+          restore-keys: stock-
       - name: Leer la página de pedidos (precios y stock)
         id: pedidos
         if: github.event_name != 'push'
@@ -59,6 +69,7 @@ jobs:
         env:
           PEDIDOS_USUARIO: ${{ secrets.PEDIDOS_USUARIO }}
           PEDIDOS_CLAVE: ${{ secrets.PEDIDOS_CLAVE }}
+          STOCK_PRIVADO: /tmp/stock_privado/lectura.json
         run: python3 scraper/pedidos.py pedidos.json
       - name: Leer fichas de los productos nuevos de pedidos (foto y m²)
         if: github.event_name != 'push' && steps.pedidos.outcome == 'success'
@@ -79,6 +90,22 @@ jobs:
           WHATSAPP_APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
           NOTA_MD: /tmp/nota.md
         run: node scraper/avisar_cambios.js /tmp/sitio_anterior.json sitio/productos.json
+      - name: Los más vendidos (ranking en el aviso de la mañana)
+        if: github.event_name != 'push' && steps.pedidos.outcome == 'success'
+        continue-on-error: true
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%H)" -lt 14 ]; then
+            python3 scraper/mas_vendidos.py /tmp/stock_privado /tmp/nota.md
+          else
+            python3 scraper/mas_vendidos.py /tmp/stock_privado
+          fi
+      - name: Guardar historial privado de stock
+        if: github.event_name != 'push' && steps.pedidos.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/stock_privado
+          key: stock-${{ github.run_id }}
       - name: Avisar cambios por mail
         if: github.event_name != 'push'
         continue-on-error: true

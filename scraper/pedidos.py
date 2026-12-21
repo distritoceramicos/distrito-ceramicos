@@ -83,4 +83,11 @@ if __name__ == '__main__':
     out = {k: ({'precio': venta(a['precio']), 'agotado': not (a['cant_d'] or 0) > 0, 'calidad': a['calidad'], 'unidad': a['unidad'],
                 'descripcion': a['descripcion'], 'medida': a['medida'], 'proveedor': a['proveedor']} if a['calidad'] == '1ra'
                else {'calidad': a['calidad']}) for k, a in sorted(arts.items())}
+    # Stock de cada artículo SOLO en un archivo privado fuera del repositorio (para calcular lo más vendido).
+    # Nunca se sube al repositorio público ni se muestra en los registros.
+    privado = os.environ.get('STOCK_PRIVADO')
+    if privado:
+        stock = {k: a['cant_d'] for k, a in arts.items() if a['calidad'] == '1ra' and a['cant_d'] is not None}
+        pathlib.Path(privado).parent.mkdir(parents=True, exist_ok=True)
+        json.dump({'momento': time.strftime('%Y-%m-%dT%H:%M:%S'), 'stock': stock}, open(privado, 'w'))
     json.dump({'fecha': time.strftime('%Y-%m-%d'), 'precios': f'de venta (costo + {margen():g} %)', 'articulos': out}, open(salida, 'w'), ensure_ascii=False, indent=0)

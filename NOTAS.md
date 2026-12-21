@@ -213,3 +213,8 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 ## Porcelanato o cerámica (21/12)
 - Solo se dice "Porcelanato" o "Cerámico" si lo dice el proveedor (web o "PORCE." en pedidos) o la página oficial del fabricante (`material_fabricante.json`).
 - Si nadie lo dice, o proveedor y fabricante se contradicen, el producto va a la categoría "Otros revestimientos", sin material (bloque en `scraper/preparar_sitio.py`).
+
+## Los 10 más vendidos en el aviso de la mañana (21/12)
+- `scraper/mas_vendidos.py`: compara el stock de la página de pedidos entre lecturas; lo que baja "salió" (ventas del proveedor a todos sus clientes). Si sube (repone) no se cuenta. Ranking de los últimos 7 días, ordenado por cantidad × precio, en el aviso de la mañana (solo la corrida programada de las 7:43).
+- El stock y el historial viven SOLO en la caché privada de GitHub Actions (`/tmp/stock_privado`, pasos "Recuperar/Guardar historial privado de stock"); nunca en el repositorio. En el aviso (público) van solo las cantidades que salieron: autorizado por el dueño.
+- Si la caché se pierde (GitHub la borra si pasan 7 días sin usarse) el ranking vuelve a empezar solo.
