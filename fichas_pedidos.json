@@ -5866,5 +5866,23 @@
    263,
    138
   ]
+ },
+ "19963": {
+  "m2_unidad": "1,8",
+  "descripcion": "VITE PORCE.LISCIO IVORY PULIDO.",
+  "foto": "19963.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "21047": {
+  "m2_unidad": "2,56",
+  "descripcion": "VITE PORCE.URBAN LIGHT GREY FIT PULIDO",
+  "foto": "21047.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
  }
 }
