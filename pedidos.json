@@ -475,7 +475,7 @@
 },
 "00965": {
 "precio": 258342.7,
-"agotado": false,
+"agotado": true,
 "calidad": "1ra",
 "unidad": "PIEZA",
 "descripcion": "FERRUM DISCAPA.BARRAL REBATIBLE 80 CM.",
@@ -1918,7 +1918,7 @@
 },
 "02761": {
 "precio": 12936.13,
-"agotado": false,
+"agotado": true,
 "calidad": "1ra",
 "unidad": "PIEZA",
 "descripcion": "VARILLA TAPACANTO ALUMI.BCO. 1903",
@@ -9478,7 +9478,7 @@
 },
 "18835": {
 "precio": 187983.83,
-"agotado": false,
+"agotado": true,
 "calidad": "1ra",
 "unidad": "PIEZA",
 "descripcion": "ROCA LAVATORIO LEA RECTANGULAR APOYO BLA ...",
@@ -9487,7 +9487,7 @@
 },
 "18836": {
 "precio": 161596.4,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "PIEZA",
 "descripcion": "ROCA LAVATORIO LEA SEMI ENCASTRE BLANCO",
@@ -12610,7 +12610,7 @@
 },
 "20312": {
 "precio": 100374.55,
-"agotado": false,
+"agotado": true,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "PORTOBELLO-PORCE.PIETRA LOMBARDA OFF WHI ...",
@@ -15952,7 +15952,7 @@
 "agotado": false,
 "calidad": "1ra",
 "unidad": "CAJA",
-"descripcion": "ALLPA TONGOY CARAMEL",
+"descripcion": "ALLPA TONGOY CARAMEL BRILANTE",
 "medida": "51X51",
 "proveedor": "CERAMICA ALBERD ..."
 },
