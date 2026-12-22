@@ -221,3 +221,10 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 
 ## Marcado a mano por el dueño (22/12)
 - `marcado_dueno.json`: material y uso que marcó el dueño producto por producto (página "Marcar material y uso"). Manda sobre cualquier otro dato; lo aplica `scraper/preparar_sitio.py` en cada actualización. Los "No sé" no se guardan.
+
+## Productos propios desde Google Sheets (22/12)
+- El dueño carga productos de otros proveedores en su planilla de Google (pestañas «Productos», «Privado», «Cómo se usa»).
+- La pestaña «Productos» está publicada como CSV; el enlace está SOLO en el secreto `PLANILLA_PROPIOS`. La pestaña «Privado» no se lee nunca.
+- `scraper/propios.py` la lee en cada actualización → `propios.json` → `preparar_sitio.py` los agrega (marcados `propio: true`). El precio es el final (no se le suma nada).
+- Filas con errores no se publican y se avisan en el mail de la mañana. Si no se puede bajar la planilla, queda la lista anterior.
+- Fotos: `sitio/fotos/<CÓDIGO>.jpg` (si no hay, el logo). Solo fotos de páginas oficiales, mostradas antes al dueño.

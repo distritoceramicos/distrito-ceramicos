@@ -373,7 +373,7 @@ const num = new Intl.NumberFormat('es-AR', {maximumFractionDigits:2});
 let precioFinal = false;   // true: productos.json ya trae precios de venta (página de pedidos + margen)
 const conMargen = v => precioFinal ? v : Math.round(v * (1 + (+CFG.margen || 0) / 100) * 100) / 100;
 const UNIDADES = {CAJA:['caja','cajas'], PIEZA:['pieza','piezas'], JUEGO:['juego','juegos'], UNIDAD:['unidad','unidades'],
-  BOLSA:['bolsa','bolsas'], KIT:['kit','kits'], BIDON:['bidón','bidones'], 'CONJ.':['conjunto','conjuntos'], 'PAQ.':['paquete','paquetes']};
+  BOLSA:['bolsa','bolsas'], KIT:['kit','kits'], BIDON:['bidón','bidones'], 'CONJ.':['conjunto','conjuntos'], 'PAQ.':['paquete','paquetes'], METRO:['metro','metros']};
 const uni = (p, n) => { const u = UNIDADES[p.unidad_venta] || [String(p.unidad_venta || 'unidad').toLowerCase(), String(p.unidad_venta || 'unidades').toLowerCase()]; return n === 1 ? u[0] : u[1]; };
 const POR_PAGINA = 48;
 // foto: archivo individual, o recorte de una hoja de fotos (vista previa publicada)

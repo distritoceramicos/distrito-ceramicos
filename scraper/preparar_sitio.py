@@ -250,6 +250,15 @@ for r in salida:
         r['tipo'] = 'Porcelanato' if m_['material'] == 'Porcelanato' else 'Cerámico'
     if m_.get('uso'):
         r['uso'] = USO_D[m_['uso']] + (['Exterior'] if 'Exterior' in (r.get('uso') or []) else [])
+# Productos propios (de otros proveedores) de la planilla del dueño: propios.json (scraper/propios.py).
+pr_f = BASE / 'propios.json'
+ya = {r['codigo'] for r in salida}
+n_pr = 0
+for r in (json.load(open(pr_f))['productos'] if pr_f.exists() else []):
+    if r['codigo'] in ya: print(f"Producto propio {r['codigo']}: el código ya existe, no se agrega"); continue
+    r['foto'] = f"fotos/{r['codigo']}.jpg"
+    salida.append(r); n_pr += 1
+print(f"Productos propios agregados: {n_pr}")
 # Fotos principales: si falta o es la foto genérica/publicidad del proveedor (con su nombre), NUNCA se publica.
 # Se usa la primera foto extra del producto, o si no tiene, el dibujo "Foto no disponible".
 sin_foto = 0
