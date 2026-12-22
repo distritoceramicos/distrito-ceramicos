@@ -237,6 +237,19 @@ for r in salida:
     for g in ('Color', 'Estilo', 'Textura'):
         if c_.get(g) and not fil.get(g): fil[g] = c_[g]
     if fil: r['filtros'] = fil
+# Lo que marcó el dueño a mano (marcado_dueno.json): manda sobre todo lo demás.
+md_f = BASE / 'marcado_dueno.json'
+marcado = json.load(open(md_f))['productos'] if md_f.exists() else {}
+USO_D = {'Piso y pared': ['Pared', 'Piso'], 'Solo pared': ['Pared'], 'Solo piso': ['Piso']}
+for r in salida:
+    m_ = marcado.get(r['codigo'])
+    if not m_: continue
+    cats = r.get('categorias') or []
+    if m_.get('material') and cats and cats[0] in ('Porcelanatos', 'Cerámicos', SIN_MATERIAL):
+        r['categorias'] = [A_CAT[m_['material']]] + cats[1:]
+        r['tipo'] = 'Porcelanato' if m_['material'] == 'Porcelanato' else 'Cerámico'
+    if m_.get('uso'):
+        r['uso'] = USO_D[m_['uso']] + (['Exterior'] if 'Exterior' in (r.get('uso') or []) else [])
 # Fotos principales: si falta o es la foto genérica/publicidad del proveedor (con su nombre), NUNCA se publica.
 # Se usa la primera foto extra del producto, o si no tiene, el dibujo "Foto no disponible".
 sin_foto = 0

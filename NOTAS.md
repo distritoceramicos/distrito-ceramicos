@@ -218,3 +218,6 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - `scraper/mas_vendidos.py`: compara el stock de la página de pedidos entre lecturas; lo que baja "salió" (ventas del proveedor a todos sus clientes). Si sube (repone) no se cuenta. Dos rankings en el aviso de la mañana: los 10 de AYER (desde la lectura de la mañana anterior) y los 10 de la SEMANA (últimos 7 días), ordenados por cantidad × precio (solo la corrida programada de las 7:43).
 - El stock y el historial viven SOLO en la caché privada de GitHub Actions (`/tmp/stock_privado`, pasos "Recuperar/Guardar historial privado de stock"); nunca en el repositorio. En el aviso (público) van solo las cantidades que salieron: autorizado por el dueño.
 - Si la caché se pierde (GitHub la borra si pasan 7 días sin usarse) el ranking vuelve a empezar solo.
+
+## Marcado a mano por el dueño (22/12)
+- `marcado_dueno.json`: material y uso que marcó el dueño producto por producto (página "Marcar material y uso"). Manda sobre cualquier otro dato; lo aplica `scraper/preparar_sitio.py` en cada actualización. Los "No sé" no se guardan.

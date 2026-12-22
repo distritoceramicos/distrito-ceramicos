@@ -1,0 +1,657 @@
+{
+ "_explicacion": "Lo que marcó el dueño a mano, producto por producto (22/12/2026). Manda sobre cualquier otro dato: material (Porcelanato o Cerámica) y uso (Piso y pared / Solo pared / Solo piso). Los \"No sé\" no se guardan.",
+ "productos": {
+  "06290": {
+   "uso": "Solo pared"
+  },
+  "12335": {
+   "uso": "Piso y pared"
+  },
+  "16288": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "16768": {
+   "uso": "Piso y pared"
+  },
+  "16951": {
+   "material": "Cerámica",
+   "uso": "Solo pared"
+  },
+  "16952": {
+   "material": "Cerámica",
+   "uso": "Solo pared"
+  },
+  "16997": {
+   "material": "Cerámica",
+   "uso": "Solo pared"
+  },
+  "17017": {
+   "uso": "Solo pared"
+  },
+  "17686": {
+   "uso": "Piso y pared"
+  },
+  "17690": {
+   "uso": "Solo pared"
+  },
+  "17987": {
+   "uso": "Piso y pared"
+  },
+  "18080": {
+   "uso": "Piso y pared"
+  },
+  "18225": {
+   "uso": "Piso y pared"
+  },
+  "18228": {
+   "uso": "Piso y pared"
+  },
+  "18290": {
+   "uso": "Piso y pared"
+  },
+  "18416": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "18461": {
+   "material": "Cerámica"
+  },
+  "18539": {
+   "uso": "Piso y pared"
+  },
+  "18548": {
+   "uso": "Piso y pared"
+  },
+  "18551": {
+   "uso": "Piso y pared"
+  },
+  "18580": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "18594": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "18600": {
+   "uso": "Piso y pared"
+  },
+  "18633": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "18646": {
+   "uso": "Piso y pared"
+  },
+  "18647": {
+   "uso": "Piso y pared"
+  },
+  "18649": {
+   "uso": "Piso y pared"
+  },
+  "18652": {
+   "uso": "Piso y pared"
+  },
+  "18653": {
+   "uso": "Piso y pared"
+  },
+  "18662": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "18679": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "18734": {
+   "uso": "Piso y pared"
+  },
+  "18804": {
+   "uso": "Piso y pared"
+  },
+  "18819": {
+   "uso": "Piso y pared"
+  },
+  "18827": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "18883": {
+   "material": "Cerámica",
+   "uso": "Solo pared"
+  },
+  "19022": {
+   "uso": "Piso y pared"
+  },
+  "19027": {
+   "uso": "Solo piso"
+  },
+  "19028": {
+   "uso": "Solo piso"
+  },
+  "19047": {
+   "uso": "Piso y pared"
+  },
+  "19096": {
+   "uso": "Piso y pared"
+  },
+  "19098": {
+   "uso": "Piso y pared"
+  },
+  "19102": {
+   "material": "Cerámica",
+   "uso": "Solo pared"
+  },
+  "19143": {
+   "uso": "Piso y pared"
+  },
+  "19144": {
+   "uso": "Piso y pared"
+  },
+  "19145": {
+   "uso": "Piso y pared"
+  },
+  "19146": {
+   "uso": "Piso y pared"
+  },
+  "19147": {
+   "uso": "Piso y pared"
+  },
+  "19148": {
+   "uso": "Piso y pared"
+  },
+  "19164": {
+   "uso": "Piso y pared"
+  },
+  "19172": {
+   "material": "Cerámica"
+  },
+  "19181": {
+   "uso": "Piso y pared"
+  },
+  "19182": {
+   "uso": "Piso y pared"
+  },
+  "19215": {
+   "uso": "Piso y pared"
+  },
+  "19261": {
+   "uso": "Piso y pared"
+  },
+  "19263": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "19282": {
+   "uso": "Piso y pared"
+  },
+  "19300": {
+   "uso": "Solo pared"
+  },
+  "19306": {
+   "uso": "Solo pared"
+  },
+  "19379": {
+   "uso": "Piso y pared"
+  },
+  "19396": {
+   "uso": "Solo piso"
+  },
+  "19416": {
+   "uso": "Piso y pared"
+  },
+  "19422": {
+   "uso": "Solo piso"
+  },
+  "19423": {
+   "uso": "Solo piso"
+  },
+  "19432": {
+   "uso": "Solo piso"
+  },
+  "19452": {
+   "uso": "Piso y pared"
+  },
+  "19455": {
+   "uso": "Piso y pared"
+  },
+  "19526": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "19548": {
+   "uso": "Piso y pared"
+  },
+  "19579": {
+   "uso": "Piso y pared"
+  },
+  "19613": {
+   "uso": "Piso y pared"
+  },
+  "19630": {
+   "uso": "Piso y pared"
+  },
+  "19634": {
+   "uso": "Piso y pared"
+  },
+  "19643": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "19664": {
+   "uso": "Solo piso"
+  },
+  "19665": {
+   "uso": "Solo piso"
+  },
+  "19716": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "19720": {
+   "uso": "Piso y pared"
+  },
+  "19727": {
+   "material": "Cerámica",
+   "uso": "Solo pared"
+  },
+  "19736": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "19743": {
+   "uso": "Piso y pared"
+  },
+  "19765": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "19767": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "19812": {
+   "uso": "Piso y pared"
+  },
+  "19820": {
+   "uso": "Solo pared"
+  },
+  "19823": {
+   "uso": "Piso y pared"
+  },
+  "19826": {
+   "uso": "Piso y pared"
+  },
+  "19829": {
+   "uso": "Solo pared"
+  },
+  "19848": {
+   "uso": "Piso y pared"
+  },
+  "19854": {
+   "uso": "Piso y pared"
+  },
+  "19916": {
+   "uso": "Piso y pared"
+  },
+  "19925": {
+   "uso": "Piso y pared"
+  },
+  "19927": {
+   "uso": "Piso y pared"
+  },
+  "19954": {
+   "uso": "Piso y pared"
+  },
+  "19976": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "20004": {
+   "uso": "Piso y pared"
+  },
+  "20005": {
+   "uso": "Piso y pared"
+  },
+  "20017": {
+   "uso": "Piso y pared"
+  },
+  "20087": {
+   "uso": "Piso y pared"
+  },
+  "20101": {
+   "uso": "Solo pared"
+  },
+  "20102": {
+   "material": "Cerámica"
+  },
+  "20144": {
+   "uso": "Piso y pared"
+  },
+  "20147": {
+   "uso": "Piso y pared"
+  },
+  "20148": {
+   "uso": "Solo piso"
+  },
+  "20150": {
+   "uso": "Piso y pared"
+  },
+  "20151": {
+   "uso": "Piso y pared"
+  },
+  "20152": {
+   "uso": "Piso y pared"
+  },
+  "20170": {
+   "uso": "Piso y pared"
+  },
+  "20186": {
+   "uso": "Piso y pared"
+  },
+  "20193": {
+   "uso": "Piso y pared"
+  },
+  "20198": {
+   "uso": "Piso y pared"
+  },
+  "20239": {
+   "uso": "Piso y pared"
+  },
+  "20264": {
+   "uso": "Piso y pared"
+  },
+  "20266": {
+   "uso": "Piso y pared"
+  },
+  "20305": {
+   "uso": "Piso y pared"
+  },
+  "20308": {
+   "uso": "Piso y pared"
+  },
+  "20310": {
+   "uso": "Piso y pared"
+  },
+  "20342": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "20349": {
+   "uso": "Solo pared"
+  },
+  "20364": {
+   "uso": "Piso y pared"
+  },
+  "20365": {
+   "uso": "Piso y pared"
+  },
+  "20366": {
+   "uso": "Piso y pared"
+  },
+  "20369": {
+   "uso": "Piso y pared"
+  },
+  "20371": {
+   "uso": "Piso y pared"
+  },
+  "20372": {
+   "uso": "Piso y pared"
+  },
+  "20377": {
+   "uso": "Piso y pared"
+  },
+  "20378": {
+   "material": "Cerámica",
+   "uso": "Solo pared"
+  },
+  "20382": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "20415": {
+   "material": "Cerámica"
+  },
+  "20423": {
+   "uso": "Piso y pared"
+  },
+  "20425": {
+   "uso": "Solo pared"
+  },
+  "20426": {
+   "uso": "Solo pared"
+  },
+  "20428": {
+   "material": "Cerámica"
+  },
+  "20431": {
+   "uso": "Piso y pared"
+  },
+  "20432": {
+   "uso": "Piso y pared"
+  },
+  "20436": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "20444": {
+   "uso": "Solo pared"
+  },
+  "20473": {
+   "uso": "Solo pared"
+  },
+  "20477": {
+   "uso": "Piso y pared"
+  },
+  "20496": {
+   "uso": "Solo pared"
+  },
+  "20502": {
+   "uso": "Solo pared"
+  },
+  "20503": {
+   "uso": "Solo pared"
+  },
+  "20504": {
+   "uso": "Solo pared"
+  },
+  "20506": {
+   "uso": "Solo pared"
+  },
+  "20508": {
+   "uso": "Solo pared"
+  },
+  "20509": {
+   "uso": "Solo pared"
+  },
+  "20514": {
+   "uso": "Solo pared"
+  },
+  "20517": {
+   "uso": "Piso y pared"
+  },
+  "20519": {
+   "uso": "Piso y pared"
+  },
+  "20628": {
+   "material": "Cerámica"
+  },
+  "20643": {
+   "uso": "Piso y pared"
+  },
+  "20645": {
+   "uso": "Piso y pared"
+  },
+  "20664": {
+   "material": "Cerámica"
+  },
+  "20667": {
+   "uso": "Piso y pared"
+  },
+  "20668": {
+   "uso": "Piso y pared"
+  },
+  "20674": {
+   "uso": "Piso y pared"
+  },
+  "20675": {
+   "uso": "Piso y pared"
+  },
+  "20681": {
+   "uso": "Piso y pared"
+  },
+  "20690": {
+   "material": "Cerámica"
+  },
+  "20705": {
+   "uso": "Piso y pared"
+  },
+  "20716": {
+   "uso": "Piso y pared"
+  },
+  "20717": {
+   "uso": "Piso y pared"
+  },
+  "20794": {
+   "uso": "Solo piso"
+  },
+  "20836": {
+   "uso": "Piso y pared"
+  },
+  "20846": {
+   "uso": "Piso y pared"
+  },
+  "20847": {
+   "uso": "Piso y pared"
+  },
+  "20856": {
+   "material": "Cerámica",
+   "uso": "Solo pared"
+  },
+  "20860": {
+   "uso": "Piso y pared"
+  },
+  "20868": {
+   "material": "Cerámica"
+  },
+  "20912": {
+   "uso": "Solo pared"
+  },
+  "20915": {
+   "material": "Cerámica"
+  },
+  "20917": {
+   "uso": "Piso y pared"
+  },
+  "20964": {
+   "uso": "Piso y pared"
+  },
+  "20966": {
+   "uso": "Piso y pared"
+  },
+  "20975": {
+   "uso": "Piso y pared"
+  },
+  "20980": {
+   "uso": "Piso y pared"
+  },
+  "20984": {
+   "material": "Cerámica"
+  },
+  "20986": {
+   "uso": "Piso y pared"
+  },
+  "20988": {
+   "uso": "Piso y pared"
+  },
+  "20989": {
+   "uso": "Piso y pared"
+  },
+  "21009": {
+   "uso": "Piso y pared"
+  },
+  "21014": {
+   "uso": "Piso y pared"
+  },
+  "21021": {
+   "uso": "Piso y pared"
+  },
+  "21036": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "21048": {
+   "material": "Cerámica"
+  },
+  "21068": {
+   "uso": "Piso y pared"
+  },
+  "21075": {
+   "uso": "Piso y pared"
+  },
+  "21079": {
+   "material": "Cerámica"
+  },
+  "21146": {
+   "uso": "Piso y pared"
+  },
+  "21150": {
+   "uso": "Piso y pared"
+  },
+  "21151": {
+   "uso": "Piso y pared"
+  },
+  "21159": {
+   "uso": "Piso y pared"
+  },
+  "21165": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "21167": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "21184": {
+   "uso": "Piso y pared"
+  },
+  "21185": {
+   "uso": "Piso y pared"
+  },
+  "21186": {
+   "uso": "Piso y pared"
+  },
+  "21216": {
+   "uso": "Piso y pared"
+  },
+  "21221": {
+   "uso": "Piso y pared"
+  },
+  "21227": {
+   "uso": "Piso y pared"
+  },
+  "21229": {
+   "uso": "Piso y pared"
+  },
+  "21237": {
+   "material": "Cerámica",
+   "uso": "Piso y pared"
+  },
+  "21242": {
+   "uso": "Piso y pared"
+  },
+  "21249": {
+   "material": "Cerámica"
+  },
+  "21250": {
+   "material": "Cerámica"
+  },
+  "21251": {
+   "material": "Cerámica"
+  },
+  "21257": {
+   "uso": "Piso y pared"
+  }
+ }
+}
