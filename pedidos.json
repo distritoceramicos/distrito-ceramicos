@@ -1,5 +1,5 @@
 {
-"fecha": "2026-12-22",
+"fecha": "2026-12-23",
 "precios": "de venta (costo + 8 %)",
 "articulos": {
 "00205": {
@@ -1918,7 +1918,7 @@
 },
 "02761": {
 "precio": 12936.13,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "PIEZA",
 "descripcion": "VARILLA TAPACANTO ALUMI.BCO. 1903",
@@ -4507,7 +4507,7 @@
 },
 "10330": {
 "precio": 4416.98,
-"agotado": false,
+"agotado": true,
 "calidad": "1ra",
 "unidad": "UNIDAD",
 "descripcion": "MAXIS PORTA PRECIO CRISTAL GRANDE X 10 U ...",
@@ -9478,7 +9478,7 @@
 },
 "18835": {
 "precio": 187983.83,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "PIEZA",
 "descripcion": "ROCA LAVATORIO LEA RECTANGULAR APOYO BLA ...",
@@ -9865,7 +9865,7 @@
 },
 "18986": {
 "precio": 36017.78,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "CAÑUELAS IBIZA AZUL",
@@ -12355,7 +12355,7 @@
 },
 "20151": {
 "precio": 62267.62,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "EMBRAMACO P63005 MONT BLANC LUX POL",
@@ -16678,7 +16678,7 @@
 },
 "21242": {
 "precio": 75825.18,
-"agotado": false,
+"agotado": true,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "DELTA PORCE.OBELISCO OFF WHITE PULIDO",
