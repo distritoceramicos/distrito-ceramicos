@@ -5884,5 +5884,59 @@
    263,
    263
   ]
+ },
+ "18479": {
+  "m2_unidad": "1,75",
+  "descripcion": "CORTINES-PORTLAND GREY",
+  "foto": "18479.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "18922": {
+  "m2_unidad": "2,68",
+  "descripcion": "ALLPA BARCELO AZUL",
+  "foto": "18922.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "19450": {
+  "m2_unidad": "1,92",
+  "descripcion": "VITE PORCE.MATERIA BLACK PULIDO.",
+  "foto": "19450.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "20147": {
+  "m2_unidad": "1,8",
+  "descripcion": "EMBRAMACO RT11008 NATURALE MATE SUPRA ESM",
+  "foto": "20147.jpg",
+  "foto_tam": [
+   263,
+   46
+  ]
+ },
+ "21247": {
+  "m2_unidad": "2,87",
+  "descripcion": "PORTOBELLO-PORCE.ZESTY OFF WHITE ST NAT RET",
+  "foto": "21247.jpg",
+  "foto_tam": [
+   263,
+   263
+  ]
+ },
+ "21262": {
+  "m2_unidad": "2,88",
+  "descripcion": "DELTA PORCE.VENE DORO POL",
+  "foto": "21262.jpg",
+  "foto_tam": [
+   263,
+   132
+  ]
  }
 }

@@ -2119,7 +2119,7 @@
 },
 "03843": {
 "precio": 188703.76,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "PIEZA",
 "descripcion": "F.V.B1/189 GRIFERIA ARIZONA MONO BIDET C ...",
@@ -10712,6 +10712,15 @@
 "medida": "80x80",
 "proveedor": "CERAMICA ALBERD ..."
 },
+"19450": {
+"precio": 86655.64,
+"agotado": true,
+"calidad": "1ra",
+"unidad": "CAJA",
+"descripcion": "VITE PORCE.MATERIA BLACK PULIDO.",
+"medida": "80x80",
+"proveedor": "CERAMICA ALBERD ..."
+},
 "19452": {
 "precio": 86655.64,
 "agotado": true,
@@ -11191,7 +11200,7 @@
 "agotado": false,
 "calidad": "1ra",
 "unidad": "CAJA",
-"descripcion": "ALBERDI PORCE.AKROS BLACK",
+"descripcion": "ALBERDI PORCE.AKROS BLACK NATURAL",
 "medida": "80x80",
 "proveedor": "CERAMICA ALBERD ..."
 },
@@ -11755,7 +11764,7 @@
 },
 "19963": {
 "precio": 65653.85,
-"agotado": false,
+"agotado": true,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "VITE PORCE.LISCIO IVORY PULIDO.",
@@ -12610,7 +12619,7 @@
 },
 "20312": {
 "precio": 100374.55,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "PORTOBELLO-PORCE.PIETRA LOMBARDA OFF WHI ...",
@@ -16606,7 +16615,7 @@
 },
 "21227": {
 "precio": 58214.81,
-"agotado": false,
+"agotado": true,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "ALBERDI PORCE.GREY MATE",
@@ -16684,6 +16693,15 @@
 "descripcion": "DELTA PORCE.OBELISCO OFF WHITE PULIDO",
 "medida": "90X90",
 "proveedor": "DELTA"
+},
+"21247": {
+"precio": 177208.45,
+"agotado": false,
+"calidad": "1ra",
+"unidad": "CAJA",
+"descripcion": "PORTOBELLO-PORCE.ZESTY OFF WHITE ST NAT ...",
+"medida": "120X120",
+"proveedor": "PORTOBELLO"
 },
 "21249": {
 "precio": 26621.82,
@@ -16768,6 +16786,15 @@
 },
 "21258": {
 "calidad": "2da"
+},
+"21262": {
+"precio": 98576.24,
+"agotado": false,
+"calidad": "1ra",
+"unidad": "CAJA",
+"descripcion": "DELTA PORCE.VENE DORO POL",
+"medida": "60X120",
+"proveedor": "DELTA"
 },
 "21264": {
 "calidad": "2da"
