@@ -1,5 +1,5 @@
 {
-"fecha": "2026-12-23",
+"fecha": "2026-12-24",
 "precios": "de venta (costo + 8 %)",
 "articulos": {
 "00205": {
@@ -4507,7 +4507,7 @@
 },
 "10330": {
 "precio": 4416.98,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "UNIDAD",
 "descripcion": "MAXIS PORTA PRECIO CRISTAL GRANDE X 10 U ...",
@@ -12754,7 +12754,7 @@
 },
 "20373": {
 "precio": 76441.43,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "PORTOBELLO-PORCE.AETERNA NAT BIANCO ST R ...",
@@ -13639,7 +13639,7 @@
 },
 "20639": {
 "precio": 76441.43,
-"agotado": false,
+"agotado": true,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "PORTOBELLO-PORCE.ZESTY OFF WHITE ST NAT ...",
@@ -16471,7 +16471,7 @@
 },
 "21209": {
 "precio": 5749.92,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "BOLSA",
 "descripcion": "TPLAST NIVELADOR ARCOS 3MM SLIM AZUL X10 ...",
@@ -16687,7 +16687,7 @@
 },
 "21242": {
 "precio": 75825.18,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "DELTA PORCE.OBELISCO OFF WHITE PULIDO",
