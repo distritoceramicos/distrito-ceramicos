@@ -13639,7 +13639,7 @@
 },
 "20639": {
 "precio": 76441.43,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "PORTOBELLO-PORCE.ZESTY OFF WHITE ST NAT ...",
@@ -16687,7 +16687,7 @@
 },
 "21242": {
 "precio": 75825.18,
-"agotado": false,
+"agotado": true,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "DELTA PORCE.OBELISCO OFF WHITE PULIDO",
@@ -16732,7 +16732,7 @@
 },
 "21252": {
 "precio": 26621.82,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "CAÑUELAS IBIZA AZUL",
