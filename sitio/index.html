@@ -322,9 +322,11 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 .brand .logow{position:relative;display:inline-block;max-width:100%}
 .brand .dlogo{position:absolute;pointer-events:none;height:auto;max-width:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
 /* apoyado con el codo en el final de la palabra DISTRITO, a la derecha del logo */
-.brand .dlogo{left:97%;top:-42%;height:140%}
-@media(min-width:601px){header .head{padding-top:calc(34px + clamp(64px,9vw,96px) * .4)}}
-@media(max-width:600px){.head{padding-top:calc(18px + 22px)}.brand img{height:54px}.brand .dlogo{height:140%}}
+header{--lh:clamp(72px,10.5vw,132px);--dh:calc(clamp(64px,9vw,96px) * 1.4)}
+.brand img{height:var(--lh)}
+.brand .dlogo{left:97%;height:var(--dh);top:calc(var(--lh) * .15 - var(--dh) * .44)}
+@media(min-width:601px){header .head{padding-top:calc(34px + max(0px, var(--dh) * .44 - var(--lh) * .15))}}
+@media(max-width:600px){header{--lh:66px;--dh:76px}.head{padding-top:calc(12px + 18px);display:grid;grid-template-columns:1fr auto;column-gap:8px;row-gap:8px;align-items:center}.head .brand{grid-row:1 / span 2}.head .igbtn,.head .wabtn{width:42px;height:42px;grid-column:2}}
 </style>
 </head>
 <body>
