@@ -237,3 +237,6 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
   tránsito intenso, pulido, rectificado (descripción), símil madera. Y al agregar un cerámico al pedido: pegamento y pastina.
 - Cada consejo tiene su pose en sitio/distri/<pose>.webp. El código está al final del script de sitio/index.html ("DISTRI: consejos").
 - Por pedido del dueño, DISTRI NO va sobre el botón de WhatsApp por ahora.
+- (25/12) Con mouse: aparece a 1 s de dejar el mouse quieto sobre el producto, sin pausa de 20 s, y se va al sacarlo.
+  Consejos también para griferías, sanitarios, piletas, campanas, mamparas, hidromasajes, muebles, adhesivos, guardas,
+  piezas de terminación y refractarios (función otros()), solo con filtros del catálogo o lo que el producto es por definición.

@@ -986,7 +986,7 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
 
 // ===== DISTRI: consejos automáticos =====
 // Solo usa datos confirmados del catálogo (uso, tránsito, textura, estilo, descripción del fabricante/proveedor).
-// Si no hay un dato seguro, no dice nada. Máximo un consejo cada 20 segundos (se cierra con la ✕, no se puede apagar).
+// Si no hay un dato seguro, no dice nada. Celular: máximo un consejo cada 20 s. Compu: 1 s con el mouse quieto encima. Se cierra con la ✕, no se puede apagar.
 (() => {
   const CERAMICAS = ['Porcelanatos', 'Cerámicos', 'Revestimientos', 'Otros revestimientos'];
   const PAUSA = 20000, MIRANDO = 2500, DURA = 9000;
@@ -1000,7 +1000,8 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
     if (p.agotado) return { pose: 'agotado', t: '¡Este se agotó! 😕 Si te gustó, <b>escribinos y te avisamos cuando vuelva</b>.',
       a: `<a href="${wa(`${saludo()}, me interesa el ${nom(p)} (cód. ${p.codigo}) que figura agotado. ¿Me avisan cuando vuelva a ingresar? ${enlaceDe(p.codigo)}`)}" target="_blank" rel="noopener">Avisame por WhatsApp</a>` };
     if (p.consultar) return { pose: 'consultar', t: 'Pedinos el precio por WhatsApp, <b>te respondemos enseguida</b>.', a: `<a href="${consultaWa(p)}" target="_blank" rel="noopener">Consultar precio</a>` };
-    if (!CERAMICAS.includes((p.categorias || [])[0])) return null;
+    const cat0 = (p.categorias || [])[0];
+    if (!CERAMICAS.includes(cat0)) return otros(p, cat0);
     const f = facetas(p), uso = f.Uso || [], fl = p.filtros || {}, d = String(p.descripcion || '').toLowerCase();
     const op = [];
     const piso = uso.includes('Piso'), pared = uso.includes('Pared'), ext = uso.includes('Patio / exterior');
@@ -1012,6 +1013,30 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
     if ((fl.Textura || []).includes('Pulido') || (fl.Estilo || []).includes('Pulido')) op.push(['pulido', 'Queda <b>muy elegante</b>. Ojo: en baños o exterior puede ser resbaladizo.']);
     if (/rectificad/.test(d)) op.push(['rectificado', 'Es <b>rectificado</b>: se coloca con junta mínima y queda más prolijo.']);
     if ((fl.Estilo || []).includes('Símil madera')) op.push(['madera', 'Tiene el <b>look de la madera</b>, sin el mantenimiento de la madera.']);
+    if (!op.length) return null;
+    const [pose, t] = op[Math.floor(Math.random() * op.length)]; return { pose, t };
+  }
+
+  // consejos para el resto de las categorías: solo con datos del catálogo o lo que el producto es por definición
+  const asesor = (p, txt) => `<a href="${wa(`${saludo()}, ${txt} ${nom(p)} (cód. ${p.codigo}). ${enlaceDe(p.codigo)}`)}" target="_blank" rel="noopener">Escribinos</a>`;
+  function otros(p, cat) {
+    const fl = p.filtros || {}, tiene = (g, v) => (fl[g] || []).includes(v), op = [];
+    if (cat === 'Griferías') {
+      if (tiene('Tipo', 'Monocomando')) op.push(['senala', 'Es <b>monocomando</b>: regulás el agua fría y la caliente con una sola palanca.']);
+      if (tiene('Tipo', 'Dos Llaves')) op.push(['senala', 'Tiene <b>dos llaves</b>: una para el agua fría y otra para la caliente.']);
+      if (tiene('Mecanismo', 'Cierre Ceramico')) op.push(['brazos', 'Tiene <b>cierre cerámico</b>: dura más y se gasta menos que el de cuerito.']);
+      if (tiene('Tipo', 'Automaticas') || tiene('Mecanismo', 'Automaticas')) op.push(['pulido', 'Es <b>automática</b>: se cierra sola y <b>ahorra agua</b>.']);
+    }
+    if ((cat === 'Griferías' || cat === 'Accesorios de baño') && tiene('Color', 'Negro') && tiene('Textura', 'Mate')) op.push(['aplaude', 'El <b>negro mate</b> está muy de moda: queda espectacular en baños modernos.']);
+    if (cat === 'Sanitarios' && tiene('Material', 'Loza Sanitaria')) op.push(['brazos', 'Es de <b>loza sanitaria</b>: resistente y muy fácil de limpiar.']);
+    if ((cat === 'Piletas y bachas' || cat === 'Campanas') && tiene('Material', 'Acero Inoxidable')) op.push(['brazos', 'Es de <b>acero inoxidable</b>: no se oxida y es muy fácil de limpiar.']);
+    if (cat === 'Hidromasajes' && tiene('Material', 'Acrilico')) op.push(['aplaude', 'Es de <b>acrílico</b>: liviano y fácil de limpiar.']);
+    if (cat === 'Mamparas' || cat === 'Hidromasajes' || cat === 'Muebles de baño')
+      return { pose: 'cinta', t: op.length ? op[0][1] + ' ¿Dudas con las medidas? <b>Escribinos y te asesoramos.</b>' : '¿Dudas con las medidas de tu baño? <b>Escribinos y te asesoramos.</b>', a: asesor(p, 'quisiera asesoramiento sobre las medidas de') };
+    if (cat === 'Adhesivos y pastinas') return { pose: 'consultar', t: '¿No sabés cuánto necesitás? <b>Escribinos con los m² y te lo calculamos.</b>', a: asesor(p, 'quisiera saber cuánto necesito de') };
+    if (cat === 'Mallas, lápices y guardas') op.push(['cuchara', 'Ideal para darle <b>un detalle distinto</b> a tu pared, combinado con un revestimiento liso.']);
+    if (cat === 'Piezas de terminación') op.push(['martillo', 'Sirve para <b>terminar prolijo</b> esquinas y bordes del revestimiento.']);
+    if (cat === 'Refractarios') op.push(['pisoparedext', 'Ideal para <b>parrillas, hornos y hogares</b>: aguanta altas temperaturas.']);
     if (!op.length) return null;
     const [pose, t] = op[Math.floor(Math.random() * op.length)]; return { pose, t };
   }
@@ -1044,7 +1069,29 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
 
   // qué producto está mirando: en compu el que tiene el mouse encima; en celular el que está en el medio de la pantalla
   addEventListener('scroll', () => { quieto = Date.now(); if (abierto && !abierto.classList.contains('flot')) { const r = abierto.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) cerrar(); } }, { passive: true });
-  document.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') { const c = e.target.closest('#grid .card'); if (c !== encima) { encima = c; quieto = Date.now(); } } });
+  // con mouse: si queda quieto 1 segundo sobre un producto aparece DISTRI (sin la pausa de 20 s); al sacar el mouse se va
+  const conMouse = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let hoverT = 0, yaEn = null;   // yaEn: en este producto ya habló mientras el mouse sigue encima
+  function mirarConMouse(card) {
+    clearTimeout(hoverT);
+    if (!card) return;
+    hoverT = setTimeout(() => {
+      if (encima !== card || document.hidden || $('#detalle').open || document.querySelector('dialog[open]')) return;
+      if (yaEn === card || (abierto && abierto.parentElement === card)) return;
+      if (abierto && abierto.classList.contains('flot')) return;
+      const p = porCodigo[card.dataset.cod]; if (!p) return;
+      const c = consejo(p); yaEn = card; if (c) mostrar(c, card);
+    }, 1000);
+  }
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse') return;
+    const c = e.target.closest('#grid .card');
+    if (c !== encima) {
+      if (abierto && !abierto.classList.contains('flot') && abierto.parentElement === encima) cerrar();
+      encima = c; quieto = Date.now(); yaEn = null;
+    }
+  });
+  document.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && encima && yaEn !== encima) mirarConMouse(encima); }, { passive: true });
   function enElMedio() {
     let mejor = null, dist = Infinity; const m = innerHeight / 2;
     for (const c of document.querySelectorAll('#grid .card')) {
@@ -1057,7 +1104,8 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
   setInterval(() => {
     if (abierto || document.hidden || Date.now() - ultimo < PAUSA || Date.now() - quieto < MIRANDO) return;
     if ($('#detalle').open || document.querySelector('dialog[open]')) return;
-    const card = matchMedia('(hover: hover) and (pointer: fine)').matches ? encima : enElMedio();
+    if (conMouse()) return;           // con mouse se encarga mirarConMouse
+    const card = enElMedio();
     if (!card || vistos.has(card.dataset.cod)) return;
     const p = porCodigo[card.dataset.cod]; if (!p) return;
     vistos.add(p.codigo);
