@@ -250,6 +250,10 @@ for r in salida:
         r['tipo'] = 'Porcelanato' if m_['material'] == 'Porcelanato' else 'Cerámico'
     if m_.get('uso'):
         r['uso'] = USO_D[m_['uso']] + (['Exterior'] if 'Exterior' in (r.get('uso') or []) else [])
+# Línea Tendenza de Cañuelas: se muestra como "Cerámica Cañuelas / Tendenza" (pedido del dueño).
+for r in salida:
+    if r.get('marca') == 'Cerámica Cañuelas' and re.match(r'tendenza\b', r.get('nombre') or '', re.I):
+        r['marca'] = 'Cerámica Cañuelas / Tendenza'
 # Productos propios (de otros proveedores) de la planilla del dueño: propios.json (scraper/propios.py).
 pr_f = BASE / 'propios.json'
 ya = {r['codigo'] for r in salida}
