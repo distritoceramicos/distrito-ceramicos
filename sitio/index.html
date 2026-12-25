@@ -321,17 +321,17 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 .brand{position:relative}
 .brand .logow{position:relative;display:inline-block;max-width:100%}
 .brand .dlogo{position:absolute;pointer-events:none;height:auto;max-width:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
-body.logo-a .head{padding-top:calc(clamp(64px,9vw,96px) * 1.05 + 10px)}
-body.logo-a .brand .dlogo{left:12.2%;bottom:89%;height:calc(clamp(64px,9vw,96px) * 1.15);transform:translateX(-50%)}
-body.logo-b .head{padding-top:calc(clamp(64px,9vw,96px) * 1.05 + 10px)}
-body.logo-b .brand .dlogo{left:89%;bottom:87%;height:calc(clamp(64px,9vw,96px) * 1.15);transform:translateX(-50%)}
+/* apoyado con el codo en el final de la palabra DISTRITO, a la derecha del logo */
+.brand .dlogo{left:97%;top:-42%;height:140%}
+@media(min-width:601px){header .head{padding-top:calc(34px + clamp(64px,9vw,96px) * .4)}}
+@media(max-width:600px){.head{padding-top:calc(18px + 22px)}.brand img{height:54px}.brand .dlogo{height:140%}}
 </style>
 </head>
 <body>
 <header>
   <div class="amb" id="amb" aria-hidden="true" hidden></div>
   <div class="wrap head">
-    <a class="brand" href="#"><span class="logow"><img src="logo.png" alt="Distrito Cerámicos — Porcelanatos, griferías, sanitarios" width="900" height="232"><img class="dlogo" src="distri/parado.webp" alt="" aria-hidden="true"></span></a>
+    <a class="brand" href="#"><span class="logow"><img src="logo.png" alt="Distrito Cerámicos — Porcelanatos, griferías, sanitarios" width="900" height="232"><img class="dlogo" src="distri/apoyado.webp" alt="" aria-hidden="true"></span></a>
     <h1 class="vh" id="negocio">Distrito Cerámicos</h1>
     <a class="igbtn" id="ighead" href="#" target="_blank" rel="noopener" aria-label="Seguinos en Instagram" title="Seguinos en Instagram" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>
     <a class="wabtn" id="wahead" href="#" target="_blank" rel="noopener" aria-label="Consultanos por WhatsApp" title="Consultanos por WhatsApp" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
@@ -1023,7 +1023,6 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
   if (pInicial && porCodigo[pInicial]) abrirDetalle(pInicial, false);
 })).catch(() => { $('#count').textContent = 'No se pudo cargar productos.json. Abrí el catálogo desde un servidor web (no como archivo local).'; });
 
-{ const L = new URLSearchParams(location.search).get('logo') || 'a'; document.body.classList.add('logo-' + L); if (L === 'b') document.querySelector('.dlogo').src = 'distri/apoyado.webp'; }
 // ===== DISTRI: consejos automáticos =====
 // Solo usa datos confirmados del catálogo (uso, tránsito, textura, estilo, descripción del fabricante/proveedor).
 // Si no hay un dato seguro, no dice nada. Celular: máximo un consejo cada 20 s. Compu: 1 s con el mouse quieto encima. Se cierra con la ✕, no se puede apagar.
