@@ -228,3 +228,12 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - `scraper/propios.py` la lee en cada actualización → `propios.json` → `preparar_sitio.py` los agrega (marcados `propio: true`). El precio es el final (no se le suma nada).
 - Filas con errores no se publican y se avisan en el mail de la mañana. Si no se puede bajar la planilla, queda la lista anterior.
 - Fotos: `sitio/fotos/<CÓDIGO>.jpg` (si no hay, el logo). Solo fotos de páginas oficiales, mostradas antes al dueño.
+
+## DISTRI, consejos automáticos (25/12)
+- La mascota DISTRI (imágenes que dio el dueño, fondo recortado) aparece sola al lado del producto que el cliente está mirando
+  (celular: 2,5 s quieto con el producto en el medio; compu: mouse encima). Máximo 1 consejo cada 20 s, uno por producto,
+  "No mostrar más" lo apaga (localStorage distriSinConsejos).
+- Consejos solo con datos confirmados: agotado (avisar por WhatsApp), consultar precio, uso piso/pared/exterior,
+  tránsito intenso, pulido, rectificado (descripción), símil madera. Y al agregar un cerámico al pedido: pegamento y pastina.
+- Cada consejo tiene su pose en sitio/distri/<pose>.webp. El código está al final del script de sitio/index.html ("DISTRI: consejos").
+- Por pedido del dueño, DISTRI NO va sobre el botón de WhatsApp por ahora.
