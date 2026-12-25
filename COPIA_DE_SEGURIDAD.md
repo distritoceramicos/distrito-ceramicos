@@ -14,6 +14,9 @@
 | Todo lo que decidimos y por qué | GitHub: `NOTAS.md` | Sí |
 | Dominios y redirecciones | Cloudflare y nic.ar (fuera de GitHub) | Anotado abajo para rehacerlo |
 | Correo de los avisos | GitHub → Settings → Notifications | Anotado abajo |
+| Usuario y clave de la página de pedidos | GitHub → Settings → Secrets → Actions: `PEDIDOS_USUARIO`, `PEDIDOS_CLAVE` | No (secretos: guardarlos aparte) |
+| Productos propios | Planilla de Google del dueño; su link en el secreto `PLANILLA_PROPIOS` | La planilla está en Google Drive; `propios.json` en GitHub |
+| Mascota DISTRI (frases, poses) | GitHub: `sitio/index.html` y `sitio/distri/` | Sí (originales de las imágenes en la copia ZIP del 25/12) |
 
 Además, en cualquier momento se puede bajar una copia completa: entrar a
 https://github.com/distritoceramicos/distrito-ceramicos → botón verde **Code** → **Download ZIP**.
@@ -33,6 +36,7 @@ Conviene hacerlo de vez en cuando y guardarla en la compu y en Google Drive (o s
    - Settings → Pages → Source: **GitHub Actions**.
    - Settings → Pages → Custom domain: `www.distritoceramicos.com.ar` y marcar **Enforce HTTPS**.
    - Settings → Actions → General: permitir que las tareas escriban (Read and write permissions).
+   - Settings → Secrets and variables → Actions: cargar `PEDIDOS_USUARIO`, `PEDIDOS_CLAVE` y `PLANILLA_PROPIOS`.
    - Correr a mano la tarea "Actualizar precios y publicar catálogo" (Actions → Run workflow).
 2. **Cloudflare — distritoceramicos.com.ar** (nameservers `chase` y `liz` en nic.ar):
    - `CNAME` `www` → `distritoceramicos.github.io` (nube **gris**)
