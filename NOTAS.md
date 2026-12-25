@@ -243,4 +243,3 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - (25/12) Opción D elegida por el dueño: DISTRI va AFUERA del producto (compu: al costado con flecha; celular: desde abajo de la pantalla), el producto se ilumina con borde dorado y el resto se oscurece (#dfondo, .dfoco). No tapar el producto.
 - (25/12) Al abrir Mi pedido: si tiene cerámicos y no tiene adhesivos/pastinas, DISTRI grande (clase .carro) al costado del panel (celular: abajo, sobre el panel). Observa la clase 'on' de #cart.
 - (25/12) DISTRI apoyado con el codo a la derecha del logo (sitio/distri/apoyado.webp, imagen del dueño). En celular el logo baja a 54 px de alto para que entre sin chocar con Instagram/WhatsApp.
-- (25/12) Logo más grande (compu hasta 132 px, celular 66 px) con DISTRI del mismo tamaño (variables --lh/--dh en header). En celular Instagram y WhatsApp quedan uno arriba del otro.
