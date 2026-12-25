@@ -303,6 +303,19 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 #dfondo{position:fixed;inset:0;background:rgba(20,28,45,.45);z-index:24;opacity:0;pointer-events:none;transition:opacity .3s}
 #dfondo.on{opacity:1}
 .card.dfoco{z-index:26;box-shadow:0 0 0 3px #c9a36a,0 12px 40px rgba(0,0,0,.35);transform:scale(1.02);transition:transform .3s,box-shadow .3s}
+
+/* DISTRI al abrir Mi pedido: grande, al costado del panel (en celular, abajo sobre el panel) */
+.dtip.carro{position:fixed;left:auto;top:auto;right:calc(min(460px,100%) + 12px);bottom:24px;z-index:33;flex-direction:row-reverse;align-items:flex-end;gap:4px;transform:translateX(30px)}
+.dtip.carro.on{transform:none}
+.dtip.carro img{height:300px;max-width:230px;margin:0}
+.dtip.carro .b{flex:none;width:300px;font-size:16px;border-radius:16px;margin-bottom:150px;padding:14px 34px 14px 16px}
+.dtip.carro .b::before{content:'';position:absolute;right:-19px;bottom:26px;border:10px solid transparent;border-left-color:var(--cob)}
+@media(max-width:820px){
+  .dtip.carro{right:auto;left:6px;bottom:96px;flex-direction:row;transform:translateY(30px)}
+  .dtip.carro img{height:190px;max-width:150px}
+  .dtip.carro .b{width:min(250px,calc(100vw - 160px));font-size:15px;margin-bottom:70px}
+  .dtip.carro .b::before{right:auto;left:-19px;border-left-color:transparent;border-right-color:var(--cob)}
+}
 </style>
 </head>
 <body>
@@ -1060,7 +1073,7 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
 
   function armar(c, flot) {
     const el = document.createElement('div');
-    el.className = 'dtip' + (flot ? ' flot' : '');
+    el.className = 'dtip' + (c.carro ? ' carro' : flot ? ' flot' : '');
     el.innerHTML = `<img src="distri/${c.pose || 'pisopared'}.webp" alt="DISTRI" height="130"><div class="b"><button class="x" type="button" aria-label="Cerrar">×</button>${c.t}${c.a ? `<div class="acc">${c.a}</div>` : ''}</div>`;
     el.addEventListener('click', e => {
       if (e.target.closest('.x')) cerrar();
@@ -1151,6 +1164,26 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
     const c = consejo(p); if (c) mostrar(c, card);
   }, 700);
 
+  // al abrir "Mi pedido": si tiene pisos o revestimientos y todavía no tiene pegamento ni pastina, DISTRI se lo recuerda
+  const faltaPegamento = () => {
+    const cods = Object.keys(carrito);
+    return cods.some(c => CERAMICAS.includes((porCodigo[c]?.categorias || [])[0])) && !cods.some(c => (porCodigo[c]?.categorias || [])[0] === 'Adhesivos y pastinas');
+  };
+  let carroT = 0;
+  new MutationObserver(() => {
+    const on = $('#cart').classList.contains('on');
+    clearTimeout(carroT);
+    if (!on) { if (abierto && abierto.classList.contains('carro')) cerrar(); return; }
+    carroT = setTimeout(() => {
+      if (!$('#cart').classList.contains('on') || !faltaPegamento()) return;
+      const ch = [...document.querySelectorAll('.chip')].find(x => x.dataset.cat === 'Adhesivos y pastinas');
+      mostrar({ pose: 'pedido', carro: true, dura: 14000,
+        t: '¡Antes de enviar tu pedido! 👍 ¿Ya tenés <b>el pegamento y la pastina</b> para colocarlo?',
+        a: ch ? '<button class="ir" type="button">Ver adhesivos y pastinas</button>' : '',
+        ir: () => { abrir(false); ch.click(); $('#grid').scrollIntoView({ behavior: 'smooth' }); } });
+    }, 700);
+  }).observe($('#cart'), { attributes: true, attributeFilter: ['class'] });
+
   // al agregar al pedido un piso o revestimiento: le recuerda el pegamento y la pastina
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-add]'); if (!a) return;
@@ -1158,6 +1191,7 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
     setTimeout(() => {
       const tiene = Object.keys(carrito).some(c => (porCodigo[c]?.categorias || [])[0] === 'Adhesivos y pastinas');
       if (tiene) return;
+      if ($('#cart').classList.contains('on')) return;   // con Mi pedido abierto ya habla DISTRI grande al costado
       const ch = [...document.querySelectorAll('.chip')].find(x => x.dataset.cat === 'Adhesivos y pastinas');
       mostrar({ pose: 'pedido', t: '¡Buena elección! 👍 ¿Ya tenés <b>el pegamento y la pastina</b>?', dura: 10000,
         a: ch ? '<button class="ir" type="button">Ver adhesivos y pastinas</button>' : '',

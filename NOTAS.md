@@ -241,3 +241,4 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
   Consejos también para griferías, sanitarios, piletas, campanas, mamparas, hidromasajes, muebles, adhesivos, guardas,
   piezas de terminación y refractarios (función otros()), solo con filtros del catálogo o lo que el producto es por definición.
 - (25/12) Opción D elegida por el dueño: DISTRI va AFUERA del producto (compu: al costado con flecha; celular: desde abajo de la pantalla), el producto se ilumina con borde dorado y el resto se oscurece (#dfondo, .dfoco). No tapar el producto.
+- (25/12) Al abrir Mi pedido: si tiene cerámicos y no tiene adhesivos/pastinas, DISTRI grande (clase .carro) al costado del panel (celular: abajo, sobre el panel). Observa la clase 'on' de #cart.
