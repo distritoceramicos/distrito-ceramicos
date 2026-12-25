@@ -231,8 +231,8 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 
 ## DISTRI, consejos automáticos (25/12)
 - La mascota DISTRI (imágenes que dio el dueño, fondo recortado) aparece sola al lado del producto que el cliente está mirando
-  (celular: 2,5 s quieto con el producto en el medio; compu: mouse encima). Máximo 1 consejo cada 20 s, uno por producto,
-  "No mostrar más" lo apaga (localStorage distriSinConsejos).
+  (celular: 2,5 s quieto con el producto en el medio; compu: mouse encima). Máximo 1 consejo cada 20 s, uno por producto.
+  Se cierra con la ✕; el dueño NO quiere opción de "No mostrar más" (no se puede apagar).
 - Consejos solo con datos confirmados: agotado (avisar por WhatsApp), consultar precio, uso piso/pared/exterior,
   tránsito intenso, pulido, rectificado (descripción), símil madera. Y al agregar un cerámico al pedido: pegamento y pastina.
 - Cada consejo tiene su pose en sitio/distri/<pose>.webp. El código está al final del script de sitio/index.html ("DISTRI: consejos").
