@@ -281,6 +281,22 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 @keyframes distriFlota{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-2deg)}50%{transform:translateY(-5px) rotate(0)}75%{transform:translateY(-3px) rotate(2deg)}}
 @keyframes distriGlobo{0%,6%{opacity:0;transform:scale(.7)}10%,48%{opacity:1;transform:scale(1)}54%,100%{opacity:0;transform:scale(.7)}}
 @media(prefers-reduced-motion:reduce){#wafloat .distri,#wafloat .globo{animation:none}#wafloat .globo{display:none}}
+
+/* DISTRI: consejos que aparecen solos al lado del producto que se está mirando */
+.card{position:relative}
+.dtip{position:absolute;left:8px;right:8px;top:8px;z-index:6;display:flex;align-items:flex-start;gap:6px;pointer-events:none;opacity:0;transform:translateX(-24px);transition:opacity .35s,transform .35s}
+.dtip.on{opacity:1;transform:none;pointer-events:auto}
+.dtip img{flex:none;width:50px;height:60px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+.dtip .b{position:relative;flex:1;background:var(--cob);color:#fff;font:400 14px/1.35 Jost,system-ui,sans-serif;padding:9px 30px 10px 12px;border-radius:4px 14px 14px 14px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.dtip .b b{color:#e2c48f;font-weight:600}
+.dtip .x{position:absolute;top:2px;right:4px;width:26px;height:26px;border:0;background:none;color:#fff;font-size:18px;line-height:1;cursor:pointer;opacity:.8}
+.dtip .acc{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px}
+.dtip .acc a,.dtip .acc button.ir{background:var(--wa);color:#fff;border:0;border-radius:999px;padding:6px 12px;font:600 13px Jost,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.dtip .acc button.ir{background:#c9a36a;color:#1b2a41}
+.dtip .acc .nomas{background:none;border:0;color:#cfd6e2;font:400 12px Jost,system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+.dtip.flot{position:fixed;left:auto;top:auto;right:14px;bottom:226px;width:min(300px,calc(100vw - 28px));z-index:25}.dtip.flot img{display:none}.dtip.flot .b{border-radius:14px 14px 4px 14px}
+body.dtip-on #wafloat .globo{display:none}
+@media(prefers-reduced-motion:reduce){.dtip{transition:none;transform:none}}
 </style>
 </head>
 <body>
@@ -978,7 +994,105 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
   filtrar(); pintarCarrito();
   if (pInicial && porCodigo[pInicial]) abrirDetalle(pInicial, false);
 })).catch(() => { $('#count').textContent = 'No se pudo cargar productos.json. Abrí el catálogo desde un servidor web (no como archivo local).'; });
+
+// ===== DISTRI: consejos automáticos =====
+// Solo usa datos confirmados del catálogo (uso, tránsito, textura, estilo, descripción del fabricante/proveedor).
+// Si no hay un dato seguro, no dice nada. Máximo un consejo cada 20 segundos; con "No mostrar más" se apaga.
+(() => {
+  const CERAMICAS = ['Porcelanatos', 'Cerámicos', 'Revestimientos', 'Otros revestimientos'];
+  const PAUSA = 20000, MIRANDO = 2500, DURA = 9000;
+  const apagado = () => localStorage.getItem('distriSinConsejos') === '1';
+  const vistos = new Set();               // un consejo por producto en cada visita
+  let ultimo = 0, quieto = 0, abierto = null, cierre = 0, encima = null;
+  const tel = () => String(CFG.whatsapp || '').replace(/\D/g, '');
+  const wa = t => `https://wa.me/${tel()}?text=${encodeURIComponent(t)}`;
+  const nom = p => `${p.nombre}${p.marca ? ' (' + p.marca + ')' : ''}`;
+
+  function consejo(p) {
+    if (p.agotado) return { t: '¡Este se agotó! 😕 Si te gustó, <b>escribinos y te avisamos cuando vuelva</b>.',
+      a: `<a href="${wa(`${saludo()}, me interesa el ${nom(p)} (cód. ${p.codigo}) que figura agotado. ¿Me avisan cuando vuelva a ingresar? ${enlaceDe(p.codigo)}`)}" target="_blank" rel="noopener">Avisame por WhatsApp</a>` };
+    if (p.consultar) return { t: 'Pedinos el precio por WhatsApp, <b>te respondemos enseguida</b>.', a: `<a href="${consultaWa(p)}" target="_blank" rel="noopener">Consultar precio</a>` };
+    if (!CERAMICAS.includes((p.categorias || [])[0])) return null;
+    const f = facetas(p), uso = f.Uso || [], fl = p.filtros || {}, d = String(p.descripcion || '').toLowerCase();
+    const op = [];
+    const piso = uso.includes('Piso'), pared = uso.includes('Pared'), ext = uso.includes('Patio / exterior');
+    if (piso && pared && ext) op.push('Sirve para <b>piso y pared</b>, y aguanta <b>exterior</b>: ideal para patios y galerías.');
+    else if (piso && ext) op.push('Es para piso y aguanta <b>exterior</b>: ideal para patios, galerías y veredas internas.');
+    else if (pared && !piso) op.push('Es <b>para pared</b>: ideal para baños y cocinas. <b>No va en piso.</b>');
+    else if (piso && pared) op.push('Lo podés usar <b>en piso y en pared</b>: así combinás todo el ambiente con el mismo material.');
+    if ((fl['Tránsito'] || []).includes('Intenso')) op.push('Aguanta <b>mucho tránsito</b>: va bien en locales, pasillos o entradas.');
+    if ((fl.Textura || []).includes('Pulido') || (fl.Estilo || []).includes('Pulido')) op.push('Queda <b>muy elegante</b>. Ojo: en baños o exterior puede ser resbaladizo.');
+    if (/rectificad/.test(d)) op.push('Es <b>rectificado</b>: se coloca con junta mínima y queda más prolijo.');
+    if ((fl.Estilo || []).includes('Símil madera')) op.push('Tiene el <b>look de la madera</b>, sin el mantenimiento de la madera.');
+    if (!op.length) return null;
+    return { t: op[Math.floor(Math.random() * op.length)] };
+  }
+
+  function armar(c, flot) {
+    const el = document.createElement('div');
+    el.className = 'dtip' + (flot ? ' flot' : '');
+    el.innerHTML = `<img src="distri-cara.webp" alt="DISTRI" width="50" height="60"><div class="b"><button class="x" type="button" aria-label="Cerrar">×</button>${c.t}<div class="acc">${c.a || ''}<button class="nomas" type="button">No mostrar más</button></div></div>`;
+    el.addEventListener('click', e => {
+      if (e.target.closest('.nomas')) { localStorage.setItem('distriSinConsejos', '1'); cerrar(); }
+      else if (e.target.closest('.x')) cerrar();
+      else if (e.target.closest('.ir')) { cerrar(); c.ir(); }
+      e.stopPropagation();
+    });
+    return el;
+  }
+  function mostrar(c, donde) {
+    cerrar(true);
+    const el = armar(c, !donde); (donde || ($('#detalle').open ? $('#detalle') : document.body)).append(el);
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
+    abierto = el; ultimo = Date.now(); document.body.classList.add('dtip-on');
+    clearTimeout(cierre); cierre = setTimeout(cerrar, c.dura || DURA);
+    el.addEventListener('pointerenter', () => clearTimeout(cierre));
+    el.addEventListener('pointerleave', () => { cierre = setTimeout(cerrar, 3000); });
+  }
+  function cerrar(ya) {
+    const el = abierto; abierto = null; if (!el) return; document.body.classList.remove('dtip-on');
+    if (ya === true) { el.remove(); return; }
+    el.classList.remove('on'); setTimeout(() => el.remove(), 400);
+  }
+
+  // qué producto está mirando: en compu el que tiene el mouse encima; en celular el que está en el medio de la pantalla
+  addEventListener('scroll', () => { quieto = Date.now(); if (abierto && !abierto.classList.contains('flot')) { const r = abierto.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) cerrar(); } }, { passive: true });
+  document.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') { const c = e.target.closest('#grid .card'); if (c !== encima) { encima = c; quieto = Date.now(); } } });
+  function enElMedio() {
+    let mejor = null, dist = Infinity; const m = innerHeight / 2;
+    for (const c of document.querySelectorAll('#grid .card')) {
+      const r = c.getBoundingClientRect(); if (r.bottom < 80 || r.top > innerHeight - 80) continue;
+      if (r.top > m || r.bottom < m) { const dd = Math.min(Math.abs(r.top - m), Math.abs(r.bottom - m)); if (dd < dist) { dist = dd; mejor = c; } } else return c;
+    }
+    return dist < 150 ? mejor : null;
+  }
+  quieto = Date.now();
+  setInterval(() => {
+    if (apagado() || abierto || document.hidden || Date.now() - ultimo < PAUSA || Date.now() - quieto < MIRANDO) return;
+    if ($('#detalle').open || document.querySelector('dialog[open]')) return;
+    const card = matchMedia('(hover: hover) and (pointer: fine)').matches ? encima : enElMedio();
+    if (!card || vistos.has(card.dataset.cod)) return;
+    const p = porCodigo[card.dataset.cod]; if (!p) return;
+    vistos.add(p.codigo);
+    const c = consejo(p); if (c) mostrar(c, card);
+  }, 700);
+
+  // al agregar al pedido un piso o revestimiento: le recuerda el pegamento y la pastina
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-add]'); if (!a || apagado()) return;
+    const p = porCodigo[a.dataset.add]; if (!p || !CERAMICAS.includes((p.categorias || [])[0])) return;
+    setTimeout(() => {
+      const tiene = Object.keys(carrito).some(c => (porCodigo[c]?.categorias || [])[0] === 'Adhesivos y pastinas');
+      if (tiene) return;
+      const ch = [...document.querySelectorAll('.chip')].find(x => x.dataset.cat === 'Adhesivos y pastinas');
+      mostrar({ t: '¡Buena elección! 👍 ¿Ya tenés <b>el pegamento y la pastina</b>?', dura: 10000,
+        a: ch ? '<button class="ir" type="button">Ver adhesivos y pastinas</button>' : '',
+        ir: () => { if ($('#detalle').open) $('#detalle').close(); ch.click(); $('#grid').scrollIntoView({ behavior: 'smooth' }); } });
+    }, 2200);
+  });
+})();
 }
 </script>
+
 </body>
 </html>
