@@ -286,6 +286,23 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 .dtip.flot{position:fixed;left:auto;top:auto;right:10px;bottom:140px;width:min(340px,calc(100vw - 20px));z-index:25;flex-direction:row-reverse;align-items:flex-end}.dtip.flot .b{border-radius:14px 14px 4px 14px;margin-bottom:40px}
 
 @media(prefers-reduced-motion:reduce){.dtip{transition:none;transform:none}}
+
+/* DISTRI afuera del producto, más grande, con flecha que apunta al producto */
+.dtip.fx{position:fixed;left:0;top:0;right:auto;width:auto;z-index:30;align-items:flex-end;gap:2px;transform:translateY(16px)}
+.dtip.fx.on{transform:none}
+.dtip.fx img{height:200px;max-width:170px;margin:0}
+.dtip.fx .b{flex:none;width:min(270px,calc(100vw - 170px));border-radius:14px;margin-bottom:96px}
+.dtip.fx .b::before{content:'';position:absolute;border:10px solid transparent}
+.dtip.fx.fl-izq .b::before{left:-19px;top:18px;border-right-color:var(--cob)}
+.dtip.fx.fl-der .b::before{right:-19px;top:18px;border-left-color:var(--cob)}
+.dtip.fx.fl-arr .b::before{left:26px;top:-19px;border-bottom-color:var(--cob)}
+.dtip.fx.fl-izq{flex-direction:row-reverse}
+@media(max-width:600px){.dtip.fx img{height:170px;max-width:140px}.dtip.fx .b{margin-bottom:80px}}
+
+/* DISTRI: el producto del que habla se ilumina y el resto de la página se oscurece */
+#dfondo{position:fixed;inset:0;background:rgba(20,28,45,.45);z-index:24;opacity:0;pointer-events:none;transition:opacity .3s}
+#dfondo.on{opacity:1}
+.card.dfoco{z-index:26;box-shadow:0 0 0 3px #c9a36a,0 12px 40px rgba(0,0,0,.35);transform:scale(1.02);transition:transform .3s,box-shadow .3s}
 </style>
 </head>
 <body>
@@ -1052,23 +1069,45 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
     });
     return el;
   }
+  // DISTRI va afuera del producto: al costado en la compu (flecha hacia el producto); en celular, desde abajo de la pantalla
+  let fxCard = null;
+  function ubicar() {
+    const el = abierto; if (!el || !fxCard || !el.classList.contains('fx')) return;
+    const r = fxCard.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight, W = innerWidth, H = innerHeight;
+    el.classList.remove('fl-izq', 'fl-der', 'fl-arr');
+    const abajoPantalla = () => { el.classList.add('fl-arr'); el.style.left = '4px'; el.style.top = (H - h - (W <= 600 ? 74 : 10)) + 'px'; };
+    if (W <= 600) return abajoPantalla();
+    const top = Math.max(8, Math.min(H - h - 8, r.top + 10));
+    if (W - r.right >= w + 6) { el.classList.add('fl-izq'); el.style.left = (r.right + 4) + 'px'; }      // a la derecha del producto, flecha hacia la izquierda
+    else if (r.left >= w + 6) { el.classList.add('fl-der'); el.style.left = (r.left - w - 4) + 'px'; }  // a la izquierda, flecha hacia la derecha
+    else if (W - r.right > r.left) { el.classList.add('fl-izq'); el.style.left = Math.min(W - w - 4, r.right - 30) + 'px'; }
+    else { el.classList.add('fl-der'); el.style.left = Math.max(4, r.left - w + 30) + 'px'; }
+    el.style.top = top + 'px';
+  }
+  addEventListener('scroll', () => requestAnimationFrame(ubicar), { passive: true });
+  addEventListener('resize', () => requestAnimationFrame(ubicar));
   function mostrar(c, donde) {
     cerrar(true);
-    const el = armar(c, !donde); (donde || ($('#detalle').open ? $('#detalle') : document.body)).append(el);
+    const el = armar(c, !donde);
+    if (donde) { el.classList.add('fx'); document.body.append(el); fxCard = donde; el.dataset.card = donde.dataset.cod; el.querySelector('img').addEventListener('load', () => ubicar()); }
+    else (($('#detalle').open ? $('#detalle') : document.body)).append(el);
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
     abierto = el; ultimo = Date.now(); document.body.classList.add('dtip-on');
+    if (donde) { let f = $('#dfondo'); if (!f) { f = document.createElement('div'); f.id = 'dfondo'; document.body.append(f); } f.classList.add('on'); donde.classList.add('dfoco'); }
+    if (donde) ubicar();
     clearTimeout(cierre); cierre = setTimeout(cerrar, c.dura || DURA);
     el.addEventListener('pointerenter', () => clearTimeout(cierre));
     el.addEventListener('pointerleave', () => { cierre = setTimeout(cerrar, 3000); });
   }
   function cerrar(ya) {
     const el = abierto; abierto = null; if (!el) return; document.body.classList.remove('dtip-on');
+    $('#dfondo')?.classList.remove('on'); document.querySelectorAll('.dfoco').forEach(x => x.classList.remove('dfoco'));
     if (ya === true) { el.remove(); return; }
     el.classList.remove('on'); setTimeout(() => el.remove(), 400);
   }
 
   // qué producto está mirando: en compu el que tiene el mouse encima; en celular el que está en el medio de la pantalla
-  addEventListener('scroll', () => { quieto = Date.now(); if (abierto && !abierto.classList.contains('flot')) { const r = abierto.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) cerrar(); } }, { passive: true });
+  addEventListener('scroll', () => { quieto = Date.now(); if (abierto && fxCard && abierto.classList.contains('fx')) { const r = fxCard.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) cerrar(); } }, { passive: true });
   // con mouse: si queda quieto 1 segundo sobre un producto aparece DISTRI (sin la pausa de 20 s); al sacar el mouse se va
   const conMouse = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
   let hoverT = 0, yaEn = null;   // yaEn: en este producto ya habló mientras el mouse sigue encima
@@ -1077,17 +1116,17 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
     if (!card) return;
     hoverT = setTimeout(() => {
       if (encima !== card || document.hidden || $('#detalle').open || document.querySelector('dialog[open]')) return;
-      if (yaEn === card || (abierto && abierto.parentElement === card)) return;
+      if (yaEn === card || (abierto && abierto.dataset.card === card.dataset.cod)) return;
       if (abierto && abierto.classList.contains('flot')) return;
       const p = porCodigo[card.dataset.cod]; if (!p) return;
       const c = consejo(p); yaEn = card; if (c) mostrar(c, card);
     }, 1000);
   }
   document.addEventListener('pointerover', e => {
-    if (e.pointerType !== 'mouse') return;
+    if (e.pointerType !== 'mouse' || e.target.closest('.dtip')) return;
     const c = e.target.closest('#grid .card');
     if (c !== encima) {
-      if (abierto && !abierto.classList.contains('flot') && abierto.parentElement === encima) cerrar();
+      if (abierto && !abierto.classList.contains('flot') && (encima && abierto.dataset.card === encima.dataset.cod)) cerrar();
       encima = c; quieto = Date.now(); yaEn = null;
     }
   });
