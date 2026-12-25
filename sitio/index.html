@@ -298,6 +298,18 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 .dtip.fx.fl-arr .b::before{left:26px;top:-19px;border-bottom-color:var(--cob)}
 .dtip.fx.fl-izq{flex-direction:row-reverse}
 @media(max-width:600px){.dtip.fx img{height:170px;max-width:140px}.dtip.fx .b{margin-bottom:80px}}
+
+/* Opción D: el producto se ilumina y el resto se oscurece */
+#dfondo{position:fixed;inset:0;background:rgba(20,28,45,.45);z-index:24;opacity:0;pointer-events:none;transition:opacity .3s}
+#dfondo.on{opacity:1}
+.card.dfoco{z-index:26;box-shadow:0 0 0 3px #c9a36a,0 12px 40px rgba(0,0,0,.35);transform:scale(1.02);transition:transform .3s,box-shadow .3s}
+/* Opción E: DISTRI asomado arriba del producto, cartel debajo de la foto */
+.card.dasoma{overflow:visible;z-index:5;box-shadow:0 0 0 2px #c9a36a}
+.dtip.asoma{position:absolute;left:8px;right:8px;top:auto;display:block;transform:translateY(10px)}
+.dtip.asoma.on{transform:none}
+.dtip.asoma img{position:absolute;right:6px;bottom:100%;height:150px;max-width:120px;margin:0 0 -6px}
+.dtip.asoma .b{border-radius:14px}
+.dtip.asoma .b::before{content:'';position:absolute;right:46px;top:-18px;border:10px solid transparent;border-bottom-color:var(--cob)}
 </style>
 </head>
 <body>
@@ -1065,7 +1077,8 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
     return el;
   }
   // MODO: 'costado' = al lado del producto (en celular, desde abajo de la pantalla); 'abajo' = siempre desde abajo a la izquierda
-  const MODO = new URLSearchParams(location.search).get('distri') === 'b' ? 'abajo' : 'costado';
+  const OP = new URLSearchParams(location.search).get('distri') || 'a';
+  const MODO = OP === 'b' ? 'abajo' : 'costado';
   let fxCard = null;
   function ubicar() {
     const el = abierto; if (!el || !fxCard || !el.classList.contains('fx')) return;
@@ -1085,10 +1098,14 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
   function mostrar(c, donde) {
     cerrar(true);
     const el = armar(c, !donde);
-    if (donde) { el.classList.add('fx'); document.body.append(el); fxCard = donde; el.dataset.card = donde.dataset.cod; el.querySelector('img').addEventListener('load', () => ubicar()); }
+    if (donde && OP === 'e') {   // asomado: dentro del producto, sobre el borde de arriba de la parte de texto
+      el.classList.add('asoma'); donde.classList.add('dasoma'); const inf = donde.querySelector('.info');
+      el.style.top = ((inf ? inf.offsetTop : 200) + 14) + 'px'; donde.append(el); el.dataset.card = donde.dataset.cod; fxCard = null;
+    } else if (donde) { el.classList.add('fx'); document.body.append(el); fxCard = donde; el.dataset.card = donde.dataset.cod; el.querySelector('img').addEventListener('load', () => ubicar()); }
     else (($('#detalle').open ? $('#detalle') : document.body)).append(el);
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
     abierto = el; ultimo = Date.now(); document.body.classList.add('dtip-on');
+    if (donde && OP === 'd') { let f = $('#dfondo'); if (!f) { f = document.createElement('div'); f.id = 'dfondo'; document.body.append(f); } f.classList.add('on'); donde.classList.add('dfoco'); }
     if (donde) ubicar();
     clearTimeout(cierre); cierre = setTimeout(cerrar, c.dura || DURA);
     el.addEventListener('pointerenter', () => clearTimeout(cierre));
@@ -1096,6 +1113,7 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
   }
   function cerrar(ya) {
     const el = abierto; abierto = null; if (!el) return; document.body.classList.remove('dtip-on');
+    $('#dfondo')?.classList.remove('on'); document.querySelectorAll('.dfoco,.dasoma').forEach(x => x.classList.remove('dfoco', 'dasoma'));
     if (ya === true) { el.remove(); return; }
     el.classList.remove('on'); setTimeout(() => el.remove(), 400);
   }
