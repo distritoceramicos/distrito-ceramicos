@@ -369,7 +369,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 </header>
 
 <main class="wrap">
-  <section class="banner" id="banner" aria-label="Ambientes" hidden>
+  <section class="banner va" id="banner" aria-label="Ambientes" hidden>
     <div class="fotos"></div>
     <div class="dots"></div>
     <div class="tx"><h2>Tu próximo <b>ambiente</b><br>empieza acá</h2><p>Porcelanatos, cerámicos, griferías y sanitarios con precios actualizados todos los días.</p><button class="ver" type="button"><span></span> →</button></div>
@@ -1057,38 +1057,30 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
 
 
 // ===== Banner de ambientes =====
-const V = new URLSearchParams(location.search).get('v') === 'b' ? 'b' : 'a';
+const POSES_BAN = ['senala', 'pisopared', 'brazos', 'pared', 'aplaude', 'pulido', 'madera', 'pisoext'];
 const iniciarBanner = () => {
   const ban = $('#banner'); if (!ban) return;
-  // solo fotos horizontales de productos disponibles, una por foto
-  // usa ambientes.json aunque el botón "Ver ambientes" esté apagado (fotosFabricante en config.js)
-  fetch('ambientes.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(amb => {
-  const vistas = new Set(), cand = [];
-  for (const p of productos) {
-    const f = amb[p.codigo] && amb[p.codigo].fotos && amb[p.codigo].fotos[0];
-    if (!f || vistas.has(f) || p.agotado || p.consultar) continue;
-    vistas.add(f); cand.push([p, f]);
-  }
-  const ok = [];
-  const probar = ([p, f]) => new Promise(r => { const im = new Image(); im.onload = () => r(im.naturalWidth > im.naturalHeight * 1.5 ? [p, f] : null); im.onerror = () => r(null); im.src = f; });
-  Promise.all(cand.slice(0, 40).map(probar)).then(rs => {
-    rs.forEach(x => x && ok.push(x));
-    const sl = ok.sort(() => Math.random() - .5).slice(0, 6); if (!sl.length) return;
+  // banner.json: fotos de ambientes de las páginas oficiales de los fabricantes (una por producto, ver NOTAS.md)
+  fetch('banner.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).catch(() => []).then(lista => {
+    // solo productos que están en el catálogo y disponibles; mezcla y va alternando fabricantes
+    const disp = lista.filter(x => porCodigo[x.c] && !porCodigo[x.c].agotado && !porCodigo[x.c].consultar).sort(() => Math.random() - .5);
+    const porFab = {}; disp.forEach(x => (porFab[x.m] = porFab[x.m] || []).push(x));
+    const fabs = Object.keys(porFab).sort(() => Math.random() - .5), sl = [];
+    for (let r = 0; sl.length < 8 && fabs.some(f => porFab[f][r]); r++) fabs.forEach(f => { if (porFab[f][r] && sl.length < 8) sl.push([porCodigo[porFab[f][r].c], porFab[f][r].f]); });
+    if (!sl.length) return;
     ban.querySelector('.fotos').innerHTML = sl.map(([, f]) => `<div style="background-image:url('${encodeURI(f)}')"></div>`).join('');
     ban.querySelector('.dots').innerHTML = sl.map((_, i) => `<button type="button" aria-label="Foto ${i + 1}"></button>`).join('');
     const fs = ban.querySelectorAll('.fotos div'), ds = ban.querySelectorAll('.dots button');
     let i = 0, t;
     const ir = n => { i = (n + sl.length) % sl.length; fs.forEach((x, k) => x.classList.toggle('on', k === i)); ds.forEach((x, k) => x.classList.toggle('on', k === i));
       const p = sl[i][0]; ban.querySelector('.ver span').textContent = 'Ver ' + p.nombre;
+      ban.querySelector('.dbn').src = 'distri/' + POSES_BAN[i % POSES_BAN.length] + '.webp';
       const cat = (p.categorias || [])[0] || ''; ban.querySelector('.glo b').textContent = /revest/i.test(cat) ? 'este revestimiento' : 'este piso'; };
     const auto = () => { clearInterval(t); t = setInterval(() => { if (!document.hidden) ir(i + 1); }, 6000); };
     ds.forEach((d, k) => d.addEventListener('click', () => { ir(k); auto(); }));
     ban.querySelector('.ver').addEventListener('click', () => abrirDetalle(sl[i][0].codigo, true));
     ir(0); auto(); ban.hidden = false;
   });
-  });
-  // vista previa: ?v=b muestra a DISTRI apoyado
-  ban.classList.add('v' + V); if (V === 'b') ban.querySelector('.dbn').src = 'distri/apoyado.webp';
 };
 // ===== DISTRI: consejos automáticos =====
 // Solo usa datos confirmados del catálogo (uso, tránsito, textura, estilo, descripción del fabricante/proveedor).
