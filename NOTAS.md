@@ -243,3 +243,10 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - (25/12) Opción D elegida por el dueño: DISTRI va AFUERA del producto (compu: al costado con flecha; celular: desde abajo de la pantalla), el producto se ilumina con borde dorado y el resto se oscurece (#dfondo, .dfoco). No tapar el producto.
 - (25/12) Al abrir Mi pedido: si tiene cerámicos y no tiene adhesivos/pastinas, DISTRI grande (clase .carro) al costado del panel (celular: abajo, sobre el panel). Observa la clase 'on' de #cart.
 - (25/12) DISTRI apoyado con el codo a la derecha del logo (sitio/distri/apoyado.webp, imagen del dueño). En celular el logo baja a 54 px de alto para que entre sin chocar con Instagram/WhatsApp.
+
+## Banner de ambientes con DISTRI (26/12)
+- Entre la barra azul y el buscador: fotos de ambientes que pasan solas cada 6 s (8 por visita, al azar, intercalando fabricantes), con DISTRI que cambia de pose en cada foto y botón "Ver <producto>" que abre la ficha.
+- Lista en sitio/banner.json (una foto por producto, ≥1000 px). Solo muestra productos del catálogo que no están agotados ni en "consultar".
+- Fotos nuevas en sitio/amb/ y sitio/ambientes.json: Alberdi, Cortines, San Lorenzo, Angelgres, Ribesalbes, Incepa (18 productos, 22 fotos), sacadas de la ficha oficial de cada producto y revisadas una por una (se descartaron las dudosas o compartidas entre colores). Se suman a las de Portobello.
+- No entran: Vite (fotos de 590 px), Grespania y Embramaco (sus servidores de fotos no están habilitados en la red), Cañuelas/Tendenza (sin foto segura del producto exacto).
+- DISTRI ya no está en el logo de arriba.
