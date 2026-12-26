@@ -252,3 +252,4 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - DISTRI ya no está en el logo de arriba.
 - (26/12) Poses de DISTRI regeneradas en más resolución (unos 600 px de alto, desde los recortes originales; agotado desde la imagen original). Antes eran de 260 px y se veían borrosas en el banner.
 - (26/12) DISTRI un poco más chico en el banner (compu 275 px, celular 170 px).
+- (26/12) Banner: la frase grande cambia con cada foto (8 frases elegidas por el dueño, FRASES_BAN en index.html). Texto fijo abajo: "Porcelanatos, cerámicos, griferías y sanitarios. Todo en un solo lugar." (sin lo de precios actualizados).
