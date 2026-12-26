@@ -326,7 +326,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 .banner .fotos div.on{opacity:1}
 .banner .fotos::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,22,38,.85),rgba(15,22,38,.3) 55%,transparent 80%)}
 .banner .tx{position:absolute;left:0;bottom:0;color:#fff;padding:26px 30px;max-width:560px}
-.banner h2{margin:0 0 6px;font:600 34px/1.1 'Cormorant Garamond',Georgia,serif}.banner h2 b{color:#e2c48f;font-weight:600}
+.banner h2{margin:0 0 8px;max-width:440px;font:600 36px/1.1 'Cormorant Garamond',Georgia,serif}.banner h2 b{color:#e2c48f;font-weight:600}
 .banner p{margin:0 0 14px;font:400 15px/1.35 Jost,sans-serif;opacity:.92}
 .banner .ver{display:inline-flex;gap:8px;align-items:center;background:#fff;color:#1b2a41;border:0;border-radius:999px;padding:9px 16px;font:600 14px Jost,sans-serif;cursor:pointer;max-width:100%;text-align:left}
 .banner .ver span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -372,7 +372,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
   <section class="banner va" id="banner" aria-label="Ambientes" hidden>
     <div class="fotos"></div>
     <div class="dots"></div>
-    <div class="tx"><h2>Tu próximo <b>ambiente</b><br>empieza acá</h2><p>Porcelanatos, cerámicos, griferías y sanitarios con precios actualizados todos los días.</p><button class="ver" type="button"><span></span> →</button></div>
+    <div class="tx"><h2>Inspirate para tu próxima <b>obra</b></h2><p>Porcelanatos, cerámicos, griferías y sanitarios. Todo en un solo lugar.</p><button class="ver" type="button"><span></span> →</button></div>
     <img class="dbn" src="distri/senala.webp" alt="" aria-hidden="true">
     <div class="glo">¡Mirá cómo queda <b>este piso</b> en un ambiente real! 👀</div>
   </section>
@@ -1057,6 +1057,9 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new 
 
 
 // ===== Banner de ambientes =====
+// frases del banner: van cambiando con cada foto (la palabra en <b> sale en dorado)
+const FRASES_BAN = ['Inspirate para tu próxima <b>obra</b>', 'Ideas para <b>renovar</b> tu casa', 'Así quedan <b>en tu casa</b>', 'Elegí el <b>piso</b> de tus sueños',
+  'Encontrá el <b>estilo</b> para tu hogar', 'Renová tus <b>espacios</b>', '<b>Diseño y calidad</b> para tu hogar', 'Hacé realidad tu <b>proyecto</b>'];
 const POSES_BAN = ['senala', 'pisopared', 'brazos', 'pared', 'aplaude', 'pulido', 'madera', 'pisoext'];
 const iniciarBanner = () => {
   const ban = $('#banner'); if (!ban) return;
@@ -1071,10 +1074,11 @@ const iniciarBanner = () => {
     ban.querySelector('.fotos').innerHTML = sl.map(([, f]) => `<div style="background-image:url('${encodeURI(f)}')"></div>`).join('');
     ban.querySelector('.dots').innerHTML = sl.map((_, i) => `<button type="button" aria-label="Foto ${i + 1}"></button>`).join('');
     const fs = ban.querySelectorAll('.fotos div'), ds = ban.querySelectorAll('.dots button');
-    let i = 0, t;
+    let i = 0, t; const f0 = Math.floor(Math.random() * FRASES_BAN.length);
     const ir = n => { i = (n + sl.length) % sl.length; fs.forEach((x, k) => x.classList.toggle('on', k === i)); ds.forEach((x, k) => x.classList.toggle('on', k === i));
       const p = sl[i][0]; ban.querySelector('.ver span').textContent = 'Ver ' + p.nombre;
       ban.querySelector('.dbn').src = 'distri/' + POSES_BAN[i % POSES_BAN.length] + '.webp';
+      ban.querySelector('h2').innerHTML = FRASES_BAN[(i + f0) % FRASES_BAN.length];
       const cat = (p.categorias || [])[0] || ''; ban.querySelector('.glo b').textContent = /revest/i.test(cat) ? 'este revestimiento' : 'este piso'; };
     const auto = () => { clearInterval(t); t = setInterval(() => { if (!document.hidden) ir(i + 1); }, 6000); };
     ds.forEach((d, k) => d.addEventListener('click', () => { ir(k); auto(); }));
