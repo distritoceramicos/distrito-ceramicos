@@ -251,3 +251,4 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - No entran: Vite (fotos de 590 px), Grespania y Embramaco (sus servidores de fotos no están habilitados en la red), Cañuelas/Tendenza (sin foto segura del producto exacto).
 - DISTRI ya no está en el logo de arriba.
 - (26/12) Poses de DISTRI regeneradas en más resolución (unos 600 px de alto, desde los recortes originales; agotado desde la imagen original). Antes eran de 260 px y se veían borrosas en el banner.
+- (26/12) DISTRI un poco más chico en el banner (compu 275 px, celular 170 px).
