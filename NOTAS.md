@@ -253,3 +253,4 @@ Sitios habilitados en la red de este entorno de Claude: ceramicoslaplata.com, ap
 - (26/12) Poses de DISTRI regeneradas en más resolución (unos 600 px de alto, desde los recortes originales; agotado desde la imagen original). Antes eran de 260 px y se veían borrosas en el banner.
 - (26/12) DISTRI un poco más chico en el banner (compu 275 px, celular 170 px).
 - (26/12) Banner: la frase grande cambia con cada foto (8 frases elegidas por el dueño, FRASES_BAN en index.html). Texto fijo abajo: "Porcelanatos, cerámicos, griferías y sanitarios. Todo en un solo lugar." (sin lo de precios actualizados).
+- (26/12) Banner: se suman 6 fotos de Embramaco (de grupoembramaco.com.br, donde la ficha oficial guarda las fotos; aprobadas por el dueño). Grespania no (el dueño no habilitó media.grespania.com). Siempre mostrarle al dueño las fotos antes de agregarlas.
