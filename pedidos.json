@@ -1,5 +1,5 @@
 {
-"fecha": "2026-12-25",
+"fecha": "2026-12-26",
 "precios": "de venta (costo + 8 %)",
 "articulos": {
 "00205": {
@@ -475,7 +475,7 @@
 },
 "00965": {
 "precio": 258342.7,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "PIEZA",
 "descripcion": "FERRUM DISCAPA.BARRAL REBATIBLE 80 CM.",
@@ -16687,7 +16687,7 @@
 },
 "21242": {
 "precio": 75825.18,
-"agotado": true,
+"agotado": false,
 "calidad": "1ra",
 "unidad": "CAJA",
 "descripcion": "DELTA PORCE.OBELISCO OFF WHITE PULIDO",
